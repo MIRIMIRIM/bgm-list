@@ -1,8 +1,10 @@
 title = "日本动画番组表"
 description = "日本动画当季与历季番组表，支持 30 小时制与多时区 24 小时制对照。"
-if !baseurl
-  baseurl = "http://localhost:4000"
-end
-if !app_basepath
-  app_basepath = ""
+
+if ghpages
+  baseurl = "https://mirimirim.github.io"
+  basepath = "/bgm-list"
+else
+  baseurl = baseurl ?? "http://localhost:4000"
+  basepath = basepath ?? ""
 end

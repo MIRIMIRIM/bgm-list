@@ -1,6 +1,6 @@
 {{- is_movies = page.page_mode == "movies" -}}
 {{- is_tba = page.page_mode == "tba" -}}
-{{- bp = site.app_basepath ?? "" -}}
+{{- bp = site.basepath ?? "" -}}
 {{- if is_movies -}}
   {{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
   {{- schedule_nav_url = bp + movie_group.schedule_url -}}
