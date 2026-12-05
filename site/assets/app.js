@@ -354,13 +354,10 @@ function renderSearchDropdown() {
     primary.textContent = item.title_zh || item.title_ja;
     left.append(primary);
 
-    const subs = [];
-    if (item.title_zh) subs.push(item.title_ja);
-    if (item.title_eng) subs.push(item.title_eng);
-    if (subs.length > 0) {
+    if (item.title_zh) {
       const sub = document.createElement('div');
       sub.className = 'sr-sub';
-      sub.textContent = subs.join(' / ');
+      sub.textContent = item.title_ja;
       left.append(sub);
     }
 

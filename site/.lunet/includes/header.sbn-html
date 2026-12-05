@@ -105,7 +105,7 @@
         <input
           id="global-search-input"
           type="search"
-          placeholder="全站搜索中 / 日 / 英文名…（按 / 聚焦）"
+          placeholder="全站搜索中 / 日文名…（按 / 聚焦）"
           autocomplete="off"
           spellcheck="false"
           role="combobox"

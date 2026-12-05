@@ -11,7 +11,6 @@ from scripts.export_schedule import (  # noqa: E402
     compute_schedule_view,
     month_to_season_code,
     normalize_category,
-    normalize_distinct_title_eng,
     normalize_url,
     parse_flexible_date,
     parse_time_begin,
@@ -103,12 +102,6 @@ class ExportScheduleTests(unittest.TestCase):
         self.assertEqual(normalize_url("verbara-movie.jp"), "https://verbara-movie.jp")
         with self.assertRaises(ValueError):
             normalize_url("javascript:alert(1)")
-        self.assertEqual(
-            normalize_distinct_title_eng("Cyberpunk: Edgerunners 2", "サイバーパンク", "赛博朋克"),
-            "Cyberpunk: Edgerunners 2",
-        )
-        self.assertIsNone(normalize_distinct_title_eng("Charisma", "Charisma", None))
-        self.assertIsNone(normalize_distinct_title_eng("Ghost Meets Gal!", "ごーすと", "Ghost Meets Gal!"))
 
     def test_sort_key_orders_time_only_before_fully_tbd(self) -> None:
         dated = {"title_ja": "A", "broadcast_date_jst": "2027-01-04", "broadcast_time_30h": None}

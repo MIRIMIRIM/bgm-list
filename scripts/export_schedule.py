@@ -88,21 +88,6 @@ def normalize_text(value: str | None) -> str | None:
     return cleaned if cleaned else None
 
 
-def normalize_distinct_title_eng(
-    title_eng: str | None, title_ja: str, title_zh: str | None
-) -> str | None:
-    """Keep title_eng unless it duplicates title_ja or title_zh verbatim (case-insensitive)."""
-    cleaned = normalize_text(title_eng)
-    if not cleaned:
-        return None
-    lowered = cleaned.casefold()
-    if lowered == title_ja.casefold():
-        return None
-    if title_zh and lowered == title_zh.casefold():
-        return None
-    return cleaned
-
-
 def normalize_category(value: str | None) -> str:
     cleaned = normalize_text(value)
     if not cleaned:
@@ -522,14 +507,14 @@ def export_site(
             disc_col_expr = "disc_release" if has_column(cur, "anime_list", "disc_release") else "NULL::date"
             cur.execute(
                 f"""
-                SELECT title, title_chi, title_eng, atype, time_begin, web, {disc_col_expr}, official_site, official_twi
+                SELECT title, title_chi, atype, time_begin, web, {disc_col_expr}, official_site, official_twi
                 FROM anime_list
                 ORDER BY time_begin ASC NULLS LAST, title ASC
                 """
             )
             rows = cur.fetchall()
 
-    for title, title_chi, title_eng, atype, time_begin, web, disc_release, official_site, official_twi in rows:
+    for title, title_chi, atype, time_begin, web, disc_release, official_site, official_twi in rows:
         title_ja = normalize_text(title)
         if not title_ja:
             continue
@@ -556,7 +541,6 @@ def export_site(
         date_str, time_str = parse_time_begin(time_begin, is_movie=(category in MOVIE_PAGE_CATEGORIES))
         view = compute_schedule_view(date_str, time_str)
         title_zh = normalize_text(title_chi)
-        title_en = normalize_distinct_title_eng(title_eng, title_ja, title_zh)
 
         site_url = normalize_url(official_site, strict=False)
         if official_site and official_site.strip() and site_url is None:
@@ -576,7 +560,6 @@ def export_site(
             "show_category_tag": category != "TVA",
             "title_ja": title_ja,
             "title_zh": title_zh,
-            "title_eng": title_en,
             "broadcast_date_jst": date_str,
             "broadcast_time_30h": time_str,
             "streaming_date_jst": streaming_date,
@@ -686,7 +669,6 @@ def export_site(
                     e["id"],
                     e["title_ja"],
                     e["title_zh"] or "",
-                    e["title_eng"] or "",
                     e["category_label"],
                     page_idx,
                     e["orig_display"],
@@ -732,7 +714,6 @@ def export_site(
                     e["id"],
                     e["title_ja"],
                     e["title_zh"] or "",
-                    e["title_eng"] or "",
                     e["category_label"],
                     page_idx,
                     e["movie_date_display"],
@@ -763,7 +744,6 @@ def export_site(
                 e["id"],
                 e["title_ja"],
                 e["title_zh"] or "",
-                e["title_eng"] or "",
                 e["category_label"],
                 tba_page_idx,
                 e["orig_display"],

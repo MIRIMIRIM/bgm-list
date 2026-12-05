@@ -151,11 +151,11 @@ export function normalizeQuery(text) {
   return (text || '').normalize('NFKC').trim().toLowerCase();
 }
 
-export function matchesSearch(titleJa, titleZh, titleEng, rawQuery) {
+export function matchesSearch(titleJa, titleZh, rawQuery) {
   const nq = normalizeQuery(rawQuery);
   if (!nq) return true;
   const tokens = nq.split(/\s+/).filter(Boolean);
-  const haystack = [titleZh, titleJa, titleEng]
+  const haystack = [titleZh, titleJa]
     .filter(Boolean)
     .map((s) => normalizeQuery(s))
     .join('\n');
@@ -166,14 +166,13 @@ export function expandSearchIndex(raw) {
   if (!raw || typeof raw !== 'object') return [];
   const rawItems = Array.isArray(raw.i)
     ? raw.i.map((row) => {
-        const [idHex, titleJa, titleZh, titleEng, catLabel, pageIdx, dateLabel] = row;
+        const [idHex, titleJa, titleZh, catLabel, pageIdx, dateLabel] = row;
         const page = (raw.p && raw.p[pageIdx]) || ['', '/'];
         const anchor = `item-${idHex}`;
         return {
           id: anchor,
           title_ja: titleJa || '',
           title_zh: titleZh || null,
-          title_eng: titleEng || null,
           category_label: catLabel || '',
           page_label: page[0] || '',
           date_label: dateLabel || '',
@@ -185,7 +184,7 @@ export function expandSearchIndex(raw) {
       : [];
 
   return rawItems.map((item) => {
-    const fields = [item.title_zh, item.title_ja, item.title_eng]
+    const fields = [item.title_zh, item.title_ja]
       .filter(Boolean)
       .map((s) => normalizeQuery(s));
     return {
@@ -206,7 +205,7 @@ export function searchIndexItems(items, rawQuery, limit = 15) {
   for (const item of items) {
     const fields =
       item._fields ??
-      [item.title_zh, item.title_ja, item.title_eng]
+      [item.title_zh, item.title_ja]
         .filter(Boolean)
         .map((s) => normalizeQuery(s));
     const joined = item._haystack ?? fields.join('\n');

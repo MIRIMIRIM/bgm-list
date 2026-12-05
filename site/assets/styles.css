@@ -475,13 +475,6 @@ body {
   word-break: break-word;
 }
 
-.title-eng {
-  margin-top: 1px;
-  font-size: 11.5px;
-  color: var(--text-muted);
-  word-break: break-word;
-}
-
 .cell-time {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

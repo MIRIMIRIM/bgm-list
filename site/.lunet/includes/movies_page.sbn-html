@@ -44,9 +44,6 @@
           {{- if e.title_zh -}}
           <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
           {{- end -}}
-          {{- if e.title_eng -}}
-          <div class="title-eng">{{ e.title_eng | html.escape }}</div>
-          {{- end -}}
         </td>
         <td class="cell-time cell-movie-date{{ if !e.has_date }} is-tbd{{ end }}">
           <span class="time-label">上映</span>{{ e.movie_date_display }}

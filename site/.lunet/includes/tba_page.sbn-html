@@ -42,9 +42,6 @@
           {{- if e.title_zh -}}
           <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
           {{- end -}}
-          {{- if e.title_eng -}}
-          <div class="title-eng">{{ e.title_eng | html.escape }}</div>
-          {{- end -}}
         </td>
         <td class="cell-time cell-tba-status{{ if !e.has_time }} is-tbd{{ end }}">{{ e.orig_display }}</td>
         <td class="cell-links{{ if !e.has_links }} is-empty{{ end }}">

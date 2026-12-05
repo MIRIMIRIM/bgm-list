@@ -61,9 +61,6 @@
           {{- if e.title_zh -}}
           <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
           {{- end -}}
-          {{- if e.title_eng -}}
-          <div class="title-eng">{{ e.title_eng | html.escape }}</div>
-          {{- end -}}
         </td>
         <td class="cell-time cell-orig{{ if !e.has_time }} is-tbd{{ end }}">
           {{- if e.has_time }}<span class="time-label">30h</span>{{ end -}}{{ e.orig_display }}
