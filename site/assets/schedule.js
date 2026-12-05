@@ -237,3 +237,20 @@ export function matchesCategory(rowCategory, filterKey) {
   if (filterKey === 'all') return true;
   return (rowCategory || 'OTHER') === filterKey;
 }
+
+const VALID_SEASON_RE = /^\d{4}-(?:01|04|07|10)$/;
+const VALID_YEAR_RE = /^\d{4}$/;
+
+/**
+ * Resolve remembered nav destination when returning from Movies or TBA pages.
+ * Returns a basepath-relative path (e.g. "/2026-04/") or null to keep the static fallback href.
+ */
+export function resolveNavPath(pageMode, navTarget, { savedSeason = '', savedMovieYear = '' } = {}) {
+  if (navTarget === 'schedule' && (pageMode === 'movies' || pageMode === 'tba')) {
+    return VALID_SEASON_RE.test(savedSeason) ? `/${savedSeason}/` : null;
+  }
+  if (navTarget === 'movies' && pageMode === 'tba') {
+    return VALID_YEAR_RE.test(savedMovieYear) ? `/movies/${savedMovieYear}/` : null;
+  }
+  return null;
+}

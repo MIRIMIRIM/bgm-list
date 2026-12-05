@@ -30,16 +30,19 @@
       <nav class="page-nav" aria-label="页面切换">
         <a
           class="nav-link{{ if !is_movies && !is_tba }} is-active{{ end }}"
+          data-nav="schedule"
           href="{{ schedule_nav_url }}"
           {{ if !is_movies && !is_tba }}aria-current="page"{{ end }}
         >新番表</a>
         <a
           class="nav-link{{ if is_movies }} is-active{{ end }}"
+          data-nav="movies"
           href="{{ movies_nav_url }}"
           {{ if is_movies }}aria-current="page"{{ end }}
         >剧场版</a>
         <a
           class="nav-link{{ if is_tba }} is-active{{ end }}"
+          data-nav="tba"
           href="{{ tba_nav_url }}"
           {{ if is_tba }}aria-current="page"{{ end }}
         >未定档</a>

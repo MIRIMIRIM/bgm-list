@@ -624,6 +624,7 @@ def export_site(
         yr = code[:4]
         if yr not in year_to_schedule_url:
             year_to_schedule_url[yr] = f"/{code}/"
+    year_to_schedule_url[chosen_default_season[:4]] = f"/{chosen_default_season}/"
 
     cleanup_stale_routes(site_dir, set(sorted_seasons), movie_year_set)
 

@@ -10,11 +10,16 @@ import {
   matchesCategory,
   matchesWeekday,
   normalizeQuery,
+  resolveNavPath,
   searchIndexItems,
 } from './schedule.js';
 
 const TZ_STORAGE_KEY = 'bgm-list-tz';
+const LAST_SEASON_STORAGE_KEY = 'bgm-list-last-season';
+const LAST_MOVIE_YEAR_STORAGE_KEY = 'bgm-list-last-movie-year';
 const PAGE_MODE = document.body.dataset.page || 'schedule';
+const SEASON_ID = document.body.dataset.season || '';
+const MOVIE_YEAR = document.body.dataset.movieYear || '';
 const REF_DATE_ISO = document.body.dataset.refDate || '2027-01-15';
 const BASE_PATH = (document.body.dataset.basepath || '').replace(/\/+$/, '');
 
@@ -470,7 +475,33 @@ function bindFilterStrip(container, onSelect) {
   });
 }
 
+function initNavMemory() {
+  let savedSeason = '';
+  let savedMovieYear = '';
+  try {
+    if (PAGE_MODE === 'schedule' && SEASON_ID) {
+      window.sessionStorage.setItem(LAST_SEASON_STORAGE_KEY, SEASON_ID);
+    } else if (PAGE_MODE === 'movies' && MOVIE_YEAR) {
+      window.sessionStorage.setItem(LAST_MOVIE_YEAR_STORAGE_KEY, MOVIE_YEAR);
+    }
+    savedSeason = window.sessionStorage.getItem(LAST_SEASON_STORAGE_KEY) || '';
+    savedMovieYear = window.sessionStorage.getItem(LAST_MOVIE_YEAR_STORAGE_KEY) || '';
+  } catch {
+    return;
+  }
+
+  for (const link of document.querySelectorAll('.page-nav a[data-nav]')) {
+    const target = link.dataset.nav || '';
+    const resolved = resolveNavPath(PAGE_MODE, target, { savedSeason, savedMovieYear });
+    if (resolved) {
+      link.href = withBasePath(resolved);
+    }
+  }
+}
+
 function init() {
+  initNavMemory();
+
   if (els.seasonSelect) {
     els.seasonSelect.addEventListener('change', () => {
       if (els.seasonSelect.value) {
