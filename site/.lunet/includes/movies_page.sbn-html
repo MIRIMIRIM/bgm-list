@@ -1,10 +1,28 @@
 {{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
 {{ include "header.sbn-html" }}
 
+{{- if movie_group.category_filters.size > 0 -}}
+<section class="toolbar" aria-label="按分类筛选">
+  <div class="filter-bars">
+    <nav id="category-filters" class="filter-strip" aria-label="按作品分类筛选">
+      {{- for c in movie_group.category_filters -}}
+      <button
+        type="button"
+        class="filter-btn"
+        data-key="{{ c.key }}"
+        aria-pressed="{{ if c.key == 'all' }}true{{ else }}false{{ end }}"
+      >{{ c.label }}{{ if c.show_count }}<span class="filter-count">{{ c.count }}</span>{{ end }}</button>
+      {{- end -}}
+    </nav>
+  </div>
+</section>
+{{- end -}}
+
 <main>
   {{- if movie_group.movie_entries.size == 0 -}}
   <div id="status-message" class="status-message">本年暂无剧场版数据。</div>
   {{- else -}}
+  <div id="status-message" class="status-message" hidden>当前分类下没有作品。</div>
   <table id="schedule-table" class="schedule-table is-movies">
     <thead>
       <tr>
@@ -17,10 +35,11 @@
     </thead>
     <tbody id="schedule-body">
       {{- for e in movie_group.movie_entries -}}
-      <tr id="{{ e.anchor }}">
+      <tr id="{{ e.anchor }}" data-category="{{ e.category }}">
         <td class="cell-title">
           <div class="title-primary">
             {{- if e.title_zh }}{{ e.title_zh | html.escape }}{{ else }}{{ e.title_ja | html.escape }}{{ end -}}
+            {{- if e.category == "OVA" }}<span class="cat-tag">{{ e.category_label }}</span>{{ end -}}
           </div>
           {{- if e.title_zh -}}
           <div class="title-secondary">{{ e.title_ja | html.escape }}</div>

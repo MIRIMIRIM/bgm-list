@@ -102,15 +102,15 @@ function resetScheduleFilters() {
 }
 
 function applyRowVisibility() {
-  if (PAGE_MODE !== 'schedule' && PAGE_MODE !== 'tba') return;
+  if (PAGE_MODE !== 'schedule' && PAGE_MODE !== 'tba' && PAGE_MODE !== 'movies') return;
   let visible = 0;
 
   for (const row of rows) {
     const catMatch = matchesCategory(row.dataset.category || 'OTHER', state.category);
     const show =
-      PAGE_MODE === 'tba'
-        ? catMatch
-        : catMatch && matchesWeekday(row.dataset.weekday || 'tbd', state.weekday);
+      PAGE_MODE === 'schedule'
+        ? catMatch && matchesWeekday(row.dataset.weekday || 'tbd', state.weekday)
+        : catMatch;
     row.hidden = !show;
     if (show) visible += 1;
   }

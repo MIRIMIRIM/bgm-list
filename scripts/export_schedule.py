@@ -64,7 +64,9 @@ CATEGORY_LABELS = {
     "OTHER": "其他",
 }
 
-SERIES_CATEGORY_ORDER = ["TVA", "WEB", "OVA", "SP", "OTHER"]
+SERIES_CATEGORY_ORDER = ["TVA", "WEB", "SP", "OTHER"]
+MOVIE_PAGE_CATEGORIES = {"MOV", "OVA"}
+MOVIE_CATEGORY_ORDER = ["MOV", "OVA"]
 TBA_CATEGORY_ORDER = ["TVA", "MOV", "WEB", "OVA", "SP", "OTHER"]
 
 WEEKDAY_FILTER_ORDER = [
@@ -241,8 +243,8 @@ def parse_time_begin(raw: str | None, *, is_movie: bool = False) -> tuple[str | 
 def classify_bucket(raw_time_begin: str | None, category: str) -> tuple[str, str] | None:
     """Assign a DB row to ('tba', 'tba'|YYYY) | ('movie', YYYY) | ('season', YYYY-MM) | None.
 
-    Date-only YYYY-12-31 on non-movie rows generally means 'year YYYY, season TBD'
-    rather than next year's winter, so route it to TBA with its year preserved.
+    MOV and OVA/OAD rows share the yearly movie view; date-only YYYY-12-31 on
+    seasonal series rows means 'year YYYY, season TBD' and routes to TBA.
     """
     cleaned = normalize_text(raw_time_begin)
     if not cleaned:
@@ -254,7 +256,7 @@ def classify_bucket(raw_time_begin: str | None, category: str) -> tuple[str, str
         mo = SEASON_TEXT_TO_MONTH[season_text.group(2)]
         if year >= 2099:
             return ("tba", "tba")
-        if category == "MOV":
+        if category in MOVIE_PAGE_CATEGORIES:
             return ("movie", f"{year:04d}")
         return ("season", f"{year:04d}-{mo}")
 
@@ -265,7 +267,7 @@ def classify_bucket(raw_time_begin: str | None, category: str) -> tuple[str, str
     has_time = bool(m.group(4).strip())
     if year >= 2099:
         return ("tba", "tba")
-    if category == "MOV":
+    if category in MOVIE_PAGE_CATEGORIES:
         return ("movie", f"{year:04d}")
     if not (1 <= month <= 12):
         return None
@@ -551,7 +553,7 @@ def export_site(
             raise ValueError(f"Duplicate entry ID {entry_id} for {title_ja!r}")
         seen_ids.add(entry_id)
 
-        date_str, time_str = parse_time_begin(time_begin, is_movie=(category == "MOV"))
+        date_str, time_str = parse_time_begin(time_begin, is_movie=(category in MOVIE_PAGE_CATEGORIES))
         view = compute_schedule_view(date_str, time_str)
         title_zh = normalize_text(title_chi)
         title_en = normalize_distinct_title_eng(title_eng, title_ja, title_zh)
@@ -719,6 +721,7 @@ def export_site(
             "label": f"{year} 年",
             "movie_count": len(movie_entries),
             "schedule_url": schedule_url,
+            "category_filters": build_category_filters(movie_entries, MOVIE_CATEGORY_ORDER),
             "movie_entries": movie_entries,
         }
 
@@ -730,7 +733,7 @@ def export_site(
                     e["title_ja"],
                     e["title_zh"] or "",
                     e["title_eng"] or "",
-                    "剧场版",
+                    e["category_label"],
                     page_idx,
                     e["movie_date_display"],
                 ]

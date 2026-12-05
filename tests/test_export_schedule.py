@@ -51,7 +51,10 @@ class ExportScheduleTests(unittest.TestCase):
         self.assertEqual(classify_bucket("2025-12-31 22:00:00", "TVA"), ("season", "2026-01"))
         self.assertEqual(classify_bucket("2026-12-11", "MOV"), ("movie", "2026"))
         self.assertEqual(classify_bucket("2027-12-31", "MOV"), ("movie", "2027"))
-        self.assertEqual(classify_bucket("2021夏", "OVA"), ("season", "2021-07"))
+        self.assertEqual(classify_bucket("2021夏", "OVA"), ("movie", "2021"))
+        self.assertEqual(classify_bucket("2025-03-19", "OVA"), ("movie", "2025"))
+        self.assertEqual(classify_bucket("2027-12-31", "OVA"), ("movie", "2027"))
+        self.assertEqual(classify_bucket("2099-12-31", "OVA"), ("tba", "tba"))
         self.assertEqual(normalize_url("＠Helck_anime", is_x=True, strict=False), "https://x.com/Helck_anime")
         self.assertIsNone(normalize_url("2020/7/29", strict=False))
 
