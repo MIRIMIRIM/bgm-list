@@ -239,7 +239,11 @@ def parse_time_begin(raw: str | None, *, is_movie: bool = False) -> tuple[str | 
 
 
 def classify_bucket(raw_time_begin: str | None, category: str) -> tuple[str, str] | None:
-    """Assign a DB row to ('tba', 'tba') | ('movie', YYYY) | ('season', YYYY-MM) | None."""
+    """Assign a DB row to ('tba', 'tba'|YYYY) | ('movie', YYYY) | ('season', YYYY-MM) | None.
+
+    Date-only YYYY-12-31 on non-movie rows generally means 'year YYYY, season TBD'
+    rather than next year's winter, so route it to TBA with its year preserved.
+    """
     cleaned = normalize_text(raw_time_begin)
     if not cleaned:
         return None
@@ -254,16 +258,19 @@ def classify_bucket(raw_time_begin: str | None, category: str) -> tuple[str, str
             return ("movie", f"{year:04d}")
         return ("season", f"{year:04d}-{mo}")
 
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", cleaned)
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(.*)$", cleaned)
     if not m:
         return None
-    year, month = int(m.group(1)), int(m.group(2))
+    year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    has_time = bool(m.group(4).strip())
     if year >= 2099:
         return ("tba", "tba")
     if category == "MOV":
         return ("movie", f"{year:04d}")
     if not (1 <= month <= 12):
         return None
+    if month == 12 and day == 31 and not has_time:
+        return ("tba", f"{year:04d}")
     return ("season", month_to_season_code(year, month))
 
 
@@ -583,6 +590,12 @@ def export_site(
         }
 
         if kind == "tba":
+            if key != "tba":
+                entry["tba_year"] = int(key)
+                entry["orig_display"] = f"{key}年 待定"
+                entry["actual_display_jst"] = f"{key}年 待定"
+            else:
+                entry["tba_year"] = 9999
             tba_entries.append(entry)
         elif kind == "movie":
             movie_buckets.setdefault(key, []).append(entry)
@@ -730,8 +743,15 @@ def export_site(
             movie_year=year,
         )
 
-    # 3. Build TBA (2099)
-    tba_entries.sort(key=lambda e: (TBA_CATEGORY_ORDER.index(e["category"]) if e["category"] in TBA_CATEGORY_ORDER else 99, compute_actual_sort_key(e)))
+    # 3. Build TBA (2099 + year-only YYYY-12-31 series)
+    tba_entries.sort(
+        key=lambda e: (
+            e.get("tba_year", 9999),
+            0 if e["has_time"] else 1,
+            TBA_CATEGORY_ORDER.index(e["category"]) if e["category"] in TBA_CATEGORY_ORDER else 99,
+            compute_actual_sort_key(e),
+        )
+    )
     tba_page_idx = add_search_page("未定档", "/tba/")
     for e in tba_entries:
         search_items.append(

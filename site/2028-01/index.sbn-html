@@ -1,7 +1,0 @@
----
-title: "2028 冬季 日本动画番组表"
-layout: _default
-page_mode: "schedule"
-season_id: "2028-01"
----
-{{ include "schedule_page.sbn-html" }}
