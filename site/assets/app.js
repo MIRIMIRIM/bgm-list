@@ -1,5 +1,6 @@
 import {
   PRESET_TIMEZONES,
+  expandSearchIndex,
   formatInstantInTimeZone,
   formatOffsetLabel,
   formatTimeOnlyInTimeZone,
@@ -13,7 +14,7 @@ import {
 } from './schedule.js';
 
 const TZ_STORAGE_KEY = 'bgm-list-tz';
-const PAGE_MODE = document.body.dataset.page === 'movies' ? 'movies' : 'schedule';
+const PAGE_MODE = document.body.dataset.page || 'schedule';
 const REF_DATE_ISO = document.body.dataset.refDate || '2027-01-15';
 const BASE_PATH = (document.body.dataset.basepath || '').replace(/\/+$/, '');
 
@@ -96,13 +97,15 @@ function resetScheduleFilters() {
 }
 
 function applyRowVisibility() {
-  if (PAGE_MODE !== 'schedule') return;
+  if (PAGE_MODE !== 'schedule' && PAGE_MODE !== 'tba') return;
   let visible = 0;
 
   for (const row of rows) {
+    const catMatch = matchesCategory(row.dataset.category || 'OTHER', state.category);
     const show =
-      matchesWeekday(row.dataset.weekday || 'tbd', state.weekday) &&
-      matchesCategory(row.dataset.category || 'OTHER', state.category);
+      PAGE_MODE === 'tba'
+        ? catMatch
+        : catMatch && matchesWeekday(row.dataset.weekday || 'tbd', state.weekday);
     row.hidden = !show;
     if (show) visible += 1;
   }
@@ -235,7 +238,7 @@ async function ensureSearchIndex() {
         return res.json();
       })
       .then((data) => {
-        state.searchIndex = data.items || [];
+        state.searchIndex = expandSearchIndex(data);
         state.searchError = null;
         return state.searchIndex;
       })

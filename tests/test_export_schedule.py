@@ -1,0 +1,116 @@
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from scripts.export_schedule import (  # noqa: E402
+    classify_bucket,
+    compute_actual_sort_key,
+    compute_schedule_view,
+    month_to_season_code,
+    normalize_category,
+    normalize_distinct_title_eng,
+    normalize_url,
+    parse_flexible_date,
+    parse_time_begin,
+)
+
+
+class ExportScheduleTests(unittest.TestCase):
+    def test_season_anchor_day31_without_time_is_date_tbd(self) -> None:
+        self.assertEqual(parse_time_begin("2027-01-31"), (None, None))
+        self.assertEqual(parse_time_begin("2026-04-31"), (None, None))
+        self.assertEqual(parse_time_begin("2026-07-31"), (None, None))
+        self.assertEqual(parse_time_begin("2026-10-31"), (None, None))
+        self.assertEqual(parse_time_begin("2026-12-31"), (None, None))
+
+    def test_day31_with_time_is_preserved(self) -> None:
+        self.assertEqual(parse_time_begin("2025-12-31 22:00:00"), ("2025-12-31", "22:00"))
+        self.assertEqual(parse_time_begin("2021-07-31 24:00:00"), ("2021-07-31", "24:00"))
+
+    def test_time_only_preserved_for_placeholder_dates(self) -> None:
+        self.assertEqual(parse_time_begin("2024-02-31 08:30:00"), (None, "08:30"))
+        self.assertEqual(parse_time_begin("2026-04-31 25:30:00"), (None, "25:30"))
+        self.assertEqual(parse_time_begin("2099-12-31 23:00:00"), (None, "23:00"))
+
+    def test_double_space_between_date_and_time(self) -> None:
+        self.assertEqual(parse_time_begin("2026-04-12  07:00:00"), ("2026-04-12", "07:00"))
+        self.assertEqual(parse_time_begin("2022-03-10 17:00;00"), ("2022-03-10", "17:00"))
+        self.assertEqual(parse_time_begin("2021-04-04 0.979166667"), ("2021-04-04", "23:30"))
+        self.assertEqual(parse_time_begin("2018-04-08 0.875:00"), ("2018-04-08", "21:00"))
+        self.assertEqual(parse_time_begin("2021夏"), (None, None))
+
+    def test_bucket_classification_and_x_handle_cleanup(self) -> None:
+        self.assertEqual(month_to_season_code(2017, 12), "2018-01")
+        self.assertEqual(month_to_season_code(2026, 3), "2026-04")
+        self.assertEqual(classify_bucket("2099-12-31", "TVA"), ("tba", "tba"))
+        self.assertEqual(classify_bucket("2099-12-31", "MOV"), ("tba", "tba"))
+        self.assertEqual(classify_bucket("2026-12-11", "MOV"), ("movie", "2026"))
+        self.assertEqual(classify_bucket("2021夏", "OVA"), ("season", "2021-07"))
+        self.assertEqual(normalize_url("＠Helck_anime", is_x=True, strict=False), "https://x.com/Helck_anime")
+        self.assertIsNone(normalize_url("2020/7/29", strict=False))
+
+    def test_schedule_view_30h_to_24h_and_utc_ms(self) -> None:
+        v = compute_schedule_view("2026-10-02", "25:53")
+        self.assertEqual(v["orig_display"], "10/02（周五）25:53")
+        self.assertEqual(v["actual_display_jst"], "10/03（周六）01:53")
+        self.assertEqual(v["day_shift_jst"], 1)
+        self.assertEqual(v["actual_weekday_jst"], "6")
+        expected_utc_ms = int(
+            dt.datetime(2026, 10, 2, 16, 53, tzinfo=dt.timezone.utc).timestamp() * 1000
+        )
+        self.assertEqual(v["actual_utc_ms"], expected_utc_ms)
+
+    def test_schedule_view_cross_year_and_time_only(self) -> None:
+        cross_year = compute_schedule_view("2026-12-31", "25:30")
+        self.assertTrue(cross_year["is_cross_year"])
+        self.assertEqual(cross_year["orig_display"], "2026/12/31（周四）25:30")
+        self.assertEqual(cross_year["actual_display_jst"], "2027/01/01（周五）01:30")
+
+        time_only = compute_schedule_view(None, "25:30")
+        self.assertFalse(time_only["has_date"])
+        self.assertTrue(time_only["has_time"])
+        self.assertEqual(time_only["orig_display"], "日期待定 25:30")
+        self.assertEqual(time_only["actual_display_jst"], "日期待定 01:30")
+        self.assertEqual(time_only["time_only_minutes_jst"], 25 * 60 + 30)
+        self.assertIsNone(time_only["actual_utc_ms"])
+
+    def test_category_normalization(self) -> None:
+        self.assertEqual(normalize_category("TVA"), "TVA")
+        self.assertEqual(normalize_category("MOV"), "MOV")
+        self.assertEqual(normalize_category("WEB"), "WEB")
+        self.assertEqual(normalize_category("OAD"), "OVA")
+        self.assertEqual(normalize_category("TVSP"), "SP")
+        self.assertEqual(normalize_category(None), "OTHER")
+
+    def test_movie_date_tbd_and_streaming_date_and_bare_url(self) -> None:
+        self.assertEqual(parse_time_begin("2027-12-31", is_movie=True), (None, None))
+        self.assertEqual(parse_time_begin("2026-02-31", is_movie=True), (None, None))
+        self.assertEqual(parse_time_begin("2026-12-11", is_movie=True), ("2026-12-11", None))
+        self.assertEqual(parse_flexible_date("2019/3/29"), "2019-03-29")
+        self.assertEqual(parse_flexible_date("2022-04-28"), "2022-04-28")
+        self.assertEqual(parse_flexible_date(dt.date(2026, 12, 23)), "2026-12-23")
+        self.assertIsNone(parse_flexible_date(dt.date(2099, 12, 31)))
+        self.assertIsNone(parse_flexible_date(""))
+        self.assertEqual(normalize_url("verbara-movie.jp"), "https://verbara-movie.jp")
+        with self.assertRaises(ValueError):
+            normalize_url("javascript:alert(1)")
+        self.assertEqual(
+            normalize_distinct_title_eng("Cyberpunk: Edgerunners 2", "サイバーパンク", "赛博朋克"),
+            "Cyberpunk: Edgerunners 2",
+        )
+        self.assertIsNone(normalize_distinct_title_eng("Charisma", "Charisma", None))
+        self.assertIsNone(normalize_distinct_title_eng("Ghost Meets Gal!", "ごーすと", "Ghost Meets Gal!"))
+
+    def test_sort_key_orders_time_only_before_fully_tbd(self) -> None:
+        dated = {"title_ja": "A", "broadcast_date_jst": "2027-01-04", "broadcast_time_30h": None}
+        time_only = {"title_ja": "B", "broadcast_date_jst": None, "broadcast_time_30h": "25:00"}
+        fully_tbd = {"title_ja": "C", "broadcast_date_jst": None, "broadcast_time_30h": None}
+        ordered = sorted([fully_tbd, time_only, dated], key=compute_actual_sort_key)
+        self.assertEqual([e["title_ja"] for e in ordered], ["A", "B", "C"])
+
+
+if __name__ == "__main__":
+    unittest.main()

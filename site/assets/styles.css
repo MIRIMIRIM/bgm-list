@@ -414,6 +414,10 @@ body {
   width: 152px;
 }
 
+.col-tba-status {
+  width: 150px;
+}
+
 .col-links {
   width: 88px;
 }
@@ -613,7 +617,8 @@ body {
 
   .cell-orig,
   .cell-actual,
-  .cell-movie-date {
+  .cell-movie-date,
+  .cell-tba-status {
     font-size: 13px;
     line-height: 1.55;
   }

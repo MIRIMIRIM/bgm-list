@@ -1,38 +1,52 @@
 {{- is_movies = page.page_mode == "movies" -}}
+{{- is_tba = page.page_mode == "tba" -}}
 {{- bp = site.app_basepath ?? "" -}}
 {{- if is_movies -}}
   {{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
   {{- schedule_nav_url = bp + movie_group.schedule_url -}}
   {{- movies_nav_url = bp + "/movies/" + movie_group.year + "/" -}}
+{{- else if is_tba -}}
+  {{- tba = site.data.schedule.tba -}}
+  {{- schedule_nav_url = bp + tba.schedule_url -}}
+  {{- movies_nav_url = bp + tba.movies_url -}}
 {{- else -}}
   {{- season = site.data.schedule.by_season[page.season_id] -}}
   {{- schedule_nav_url = bp + "/" + season.season + "/" -}}
   {{- movies_nav_url = bp + season.movies_url -}}
 {{- end -}}
+{{- tba_nav_url = bp + "/tba/" -}}
 <header class="header">
   <div class="header-top">
     <div class="header-left">
       <h1 class="title">
         {{- if is_movies -}}
           {{ movie_group.label }} 剧场版
+        {{- else if is_tba -}}
+          未定档
         {{- else -}}
           {{ season.label }} 新番表
         {{- end -}}
       </h1>
       <nav class="page-nav" aria-label="页面切换">
         <a
-          class="nav-link{{ if !is_movies }} is-active{{ end }}"
+          class="nav-link{{ if !is_movies && !is_tba }} is-active{{ end }}"
           href="{{ schedule_nav_url }}"
-          {{ if !is_movies }}aria-current="page"{{ end }}
+          {{ if !is_movies && !is_tba }}aria-current="page"{{ end }}
         >新番表</a>
         <a
           class="nav-link{{ if is_movies }} is-active{{ end }}"
           href="{{ movies_nav_url }}"
           {{ if is_movies }}aria-current="page"{{ end }}
         >剧场版</a>
+        <a
+          class="nav-link{{ if is_tba }} is-active{{ end }}"
+          href="{{ tba_nav_url }}"
+          {{ if is_tba }}aria-current="page"{{ end }}
+        >未定档</a>
       </nav>
     </div>
 
+    {{- if !is_tba -}}
     <div class="header-controls">
       {{- if !is_movies -}}
       <label class="control-picker" for="tz-select">
@@ -69,12 +83,15 @@
       </label>
       {{- end -}}
     </div>
+    {{- end -}}
   </div>
 
   <div class="header-sub">
     <p class="meta">
       {{- if is_movies -}}
         日本日期（JST）· 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ movie_group.movie_count }} 部
+      {{- else if is_tba -}}
+        日期未定作品汇总 · 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ tba.count }} 部
       {{- else -}}
         <span id="meta-tz-label">日本时间（JST）</span> · 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ season.schedule_count }} 部
       {{- end -}}

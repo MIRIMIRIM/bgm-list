@@ -1,0 +1,69 @@
+{{- tba = site.data.schedule.tba -}}
+{{ include "header.sbn-html" }}
+
+{{- if tba.category_filters.size > 0 -}}
+<section class="toolbar" aria-label="按分类筛选">
+  <div class="filter-bars">
+    <nav id="category-filters" class="filter-strip" aria-label="按作品分类筛选">
+      {{- for c in tba.category_filters -}}
+      <button
+        type="button"
+        class="filter-btn"
+        data-key="{{ c.key }}"
+        aria-pressed="{{ if c.key == 'all' }}true{{ else }}false{{ end }}"
+      >{{ c.label }}{{ if c.show_count }}<span class="filter-count">{{ c.count }}</span>{{ end }}</button>
+      {{- end -}}
+    </nav>
+  </div>
+</section>
+{{- end -}}
+
+<main>
+  {{- if tba.entries.size == 0 -}}
+  <div id="status-message" class="status-message">暂无未定档作品。</div>
+  {{- else -}}
+  <div id="status-message" class="status-message" hidden>当前分类下没有作品。</div>
+  <table id="schedule-table" class="schedule-table is-tba">
+    <thead>
+      <tr>
+        <th class="col-title">名称</th>
+        <th class="col-tba-status">排期</th>
+        <th class="col-links">链接</th>
+      </tr>
+    </thead>
+    <tbody id="schedule-body">
+      {{- for e in tba.entries -}}
+      <tr id="{{ e.anchor }}" data-category="{{ e.category }}">
+        <td class="cell-title">
+          <div class="title-primary">
+            {{- if e.title_zh }}{{ e.title_zh | html.escape }}{{ else }}{{ e.title_ja | html.escape }}{{ end -}}
+            <span class="cat-tag">{{ e.category_label }}</span>
+          </div>
+          {{- if e.title_zh -}}
+          <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
+          {{- end -}}
+          {{- if e.title_eng -}}
+          <div class="title-eng">{{ e.title_eng | html.escape }}</div>
+          {{- end -}}
+        </td>
+        <td class="cell-time cell-tba-status{{ if !e.has_time }} is-tbd{{ end }}">{{ e.orig_display }}</td>
+        <td class="cell-links{{ if !e.has_links }} is-empty{{ end }}">
+          {{- if e.official_site_url -}}
+          <a href="{{ e.official_site_url | html.escape }}" target="_blank" rel="noopener noreferrer">官网</a>
+          {{- end -}}
+          {{- if e.official_site_url && e.official_x_url -}}
+          <span class="link-sep">·</span>
+          {{- end -}}
+          {{- if e.official_x_url -}}
+          <a href="{{ e.official_x_url | html.escape }}" target="_blank" rel="noopener noreferrer">X</a>
+          {{- end -}}
+          {{- if !e.has_links -}}
+          <span class="link-empty">—</span>
+          {{- end -}}
+        </td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+  {{- end -}}
+</main>

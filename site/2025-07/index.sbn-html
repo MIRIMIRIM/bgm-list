@@ -1,0 +1,7 @@
+---
+title: "2025 夏季 日本动画番组表"
+layout: _default
+page_mode: "schedule"
+season_id: "2025-07"
+---
+{{ include "schedule_page.sbn-html" }}

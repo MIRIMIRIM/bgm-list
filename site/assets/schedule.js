@@ -162,6 +162,40 @@ export function matchesSearch(titleJa, titleZh, titleEng, rawQuery) {
   return tokens.every((tok) => haystack.includes(tok));
 }
 
+export function expandSearchIndex(raw) {
+  if (!raw || typeof raw !== 'object') return [];
+  const rawItems = Array.isArray(raw.i)
+    ? raw.i.map((row) => {
+        const [idHex, titleJa, titleZh, titleEng, catLabel, pageIdx, dateLabel] = row;
+        const page = (raw.p && raw.p[pageIdx]) || ['', '/'];
+        const anchor = `item-${idHex}`;
+        return {
+          id: anchor,
+          title_ja: titleJa || '',
+          title_zh: titleZh || null,
+          title_eng: titleEng || null,
+          category_label: catLabel || '',
+          page_label: page[0] || '',
+          date_label: dateLabel || '',
+          url: `${page[1] || '/'}#${anchor}`,
+        };
+      })
+    : Array.isArray(raw.items)
+      ? raw.items
+      : [];
+
+  return rawItems.map((item) => {
+    const fields = [item.title_zh, item.title_ja, item.title_eng]
+      .filter(Boolean)
+      .map((s) => normalizeQuery(s));
+    return {
+      ...item,
+      _fields: fields,
+      _haystack: fields.join('\n'),
+    };
+  });
+}
+
 export function searchIndexItems(items, rawQuery, limit = 15) {
   const nq = normalizeQuery(rawQuery);
   if (!nq) return { matches: [], total: 0 };
@@ -170,10 +204,12 @@ export function searchIndexItems(items, rawQuery, limit = 15) {
   const scored = [];
 
   for (const item of items) {
-    const fields = [item.title_zh, item.title_ja, item.title_eng]
-      .filter(Boolean)
-      .map((s) => normalizeQuery(s));
-    const joined = fields.join('\n');
+    const fields =
+      item._fields ??
+      [item.title_zh, item.title_ja, item.title_eng]
+        .filter(Boolean)
+        .map((s) => normalizeQuery(s));
+    const joined = item._haystack ?? fields.join('\n');
     if (!tokens.every((tok) => joined.includes(tok))) continue;
 
     let rank = 2;

@@ -1,5 +1,6 @@
 {{- is_movies = page.page_mode == "movies" -}}
-{{- ref_date = is_movies ? "" : site.data.schedule.by_season[page.season_id].ref_date_iso -}}
+{{- is_tba = page.page_mode == "tba" -}}
+{{- ref_date = (is_movies || is_tba) ? "" : site.data.schedule.by_season[page.season_id].ref_date_iso -}}
 {{- bp = site.app_basepath ?? "" -}}
 <!doctype html>
 <html lang="zh-CN">
@@ -9,6 +10,8 @@
     <title>{{ page.title }}</title>
     {{- if is_movies -}}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3E影%3C/text%3E%3C/svg%3E" />
+    {{- else if is_tba -}}
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3E待%3C/text%3E%3C/svg%3E" />
     {{- else -}}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3E番%3C/text%3E%3C/svg%3E" />
     {{- end -}}
@@ -17,7 +20,7 @@
   <body
     data-page="{{ page.page_mode }}"
     data-basepath="{{ bp }}"
-    {{- if !is_movies }} data-season="{{ page.season_id }}" data-ref-date="{{ ref_date }}"{{ else }} data-movie-year="{{ page.movie_year }}"{{ end -}}
+    {{- if !is_movies && !is_tba }} data-season="{{ page.season_id }}" data-ref-date="{{ ref_date }}"{{ else if is_movies }} data-movie-year="{{ page.movie_year }}"{{ end -}}
   >
     <div class="page">
       {{ content }}
