@@ -1,0 +1,60 @@
+{{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
+{{ include "header.sbn-html" }}
+
+<main>
+  {{- if movie_group.movie_entries.size == 0 -}}
+  <div id="status-message" class="status-message">本年暂无剧场版数据。</div>
+  {{- else -}}
+  <table id="schedule-table" class="schedule-table is-movies">
+    <thead>
+      <tr>
+        <th class="col-title">名称</th>
+        <th class="col-movie-date">上映日期</th>
+        <th class="col-movie-date">配信日期</th>
+        <th class="col-movie-date">发售日期</th>
+        <th class="col-links">链接</th>
+      </tr>
+    </thead>
+    <tbody id="schedule-body">
+      {{- for e in movie_group.movie_entries -}}
+      <tr id="{{ e.anchor }}">
+        <td class="cell-title">
+          <div class="title-primary">
+            {{- if e.title_zh }}{{ e.title_zh | html.escape }}{{ else }}{{ e.title_ja | html.escape }}{{ end -}}
+          </div>
+          {{- if e.title_zh -}}
+          <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
+          {{- end -}}
+          {{- if e.title_eng -}}
+          <div class="title-eng">{{ e.title_eng | html.escape }}</div>
+          {{- end -}}
+        </td>
+        <td class="cell-time cell-movie-date{{ if !e.has_date }} is-tbd{{ end }}">
+          <span class="time-label">上映</span>{{ e.movie_date_display }}
+        </td>
+        <td class="cell-time cell-movie-date{{ if !e.has_streaming_date }} is-tbd is-empty-mobile{{ end }}">
+          <span class="time-label">配信</span>{{ e.streaming_date_display }}
+        </td>
+        <td class="cell-time cell-movie-date{{ if !e.has_disc_release_date }} is-tbd is-empty-mobile{{ end }}">
+          <span class="time-label">发售</span>{{ e.disc_release_date_display }}
+        </td>
+        <td class="cell-links{{ if !e.has_links }} is-empty{{ end }}">
+          {{- if e.official_site_url -}}
+          <a href="{{ e.official_site_url | html.escape }}" target="_blank" rel="noopener noreferrer">官网</a>
+          {{- end -}}
+          {{- if e.official_site_url && e.official_x_url -}}
+          <span class="link-sep">·</span>
+          {{- end -}}
+          {{- if e.official_x_url -}}
+          <a href="{{ e.official_x_url | html.escape }}" target="_blank" rel="noopener noreferrer">X</a>
+          {{- end -}}
+          {{- if !e.has_links -}}
+          <span class="link-empty">—</span>
+          {{- end -}}
+        </td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+  {{- end -}}
+</main>

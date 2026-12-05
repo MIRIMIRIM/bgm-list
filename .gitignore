@@ -1,0 +1,10 @@
+env.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+.playwright-mcp/
+dist/
+site/.lunet/build/
+.cache/
+work/
+/.alta/plans

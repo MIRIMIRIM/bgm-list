@@ -1,0 +1,104 @@
+{{- is_movies = page.page_mode == "movies" -}}
+{{- bp = site.app_basepath ?? "" -}}
+{{- if is_movies -}}
+  {{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
+  {{- schedule_nav_url = bp + movie_group.schedule_url -}}
+  {{- movies_nav_url = bp + "/movies/" + movie_group.year + "/" -}}
+{{- else -}}
+  {{- season = site.data.schedule.by_season[page.season_id] -}}
+  {{- schedule_nav_url = bp + "/" + season.season + "/" -}}
+  {{- movies_nav_url = bp + season.movies_url -}}
+{{- end -}}
+<header class="header">
+  <div class="header-top">
+    <div class="header-left">
+      <h1 class="title">
+        {{- if is_movies -}}
+          {{ movie_group.label }} 剧场版
+        {{- else -}}
+          {{ season.label }} 新番表
+        {{- end -}}
+      </h1>
+      <nav class="page-nav" aria-label="页面切换">
+        <a
+          class="nav-link{{ if !is_movies }} is-active{{ end }}"
+          href="{{ schedule_nav_url }}"
+          {{ if !is_movies }}aria-current="page"{{ end }}
+        >新番表</a>
+        <a
+          class="nav-link{{ if is_movies }} is-active{{ end }}"
+          href="{{ movies_nav_url }}"
+          {{ if is_movies }}aria-current="page"{{ end }}
+        >剧场版</a>
+      </nav>
+    </div>
+
+    <div class="header-controls">
+      {{- if !is_movies -}}
+      <label class="control-picker" for="tz-select">
+        <span class="sr-only">选择 24h 显示时区</span>
+        <select id="tz-select" aria-label="选择 24h 显示时区">
+          <option value="Asia/Tokyo" selected>日本时间 (UTC+9)</option>
+          <option value="Asia/Shanghai">北京时间 (UTC+8)</option>
+          <option value="UTC">UTC (UTC+0)</option>
+        </select>
+      </label>
+
+      <label class="control-picker" for="season-select">
+        <span class="sr-only">选择季度</span>
+        <select id="season-select" aria-label="选择季度">
+          {{- for s in site.data.schedule.seasons -}}
+          <option
+            value="{{ bp }}{{ s.schedule_url }}"
+            {{ if s.season == season.season }}selected{{ end }}
+          >{{ s.label }}（{{ s.schedule_count }}）</option>
+          {{- end -}}
+        </select>
+      </label>
+      {{- else -}}
+      <label class="control-picker" for="season-select">
+        <span class="sr-only">选择年份</span>
+        <select id="season-select" aria-label="选择年份">
+          {{- for y in site.data.schedule.movie_years -}}
+          <option
+            value="{{ bp }}{{ y.movies_url }}"
+            {{ if y.year == movie_group.year }}selected{{ end }}
+          >{{ y.label }}（{{ y.movie_count }}）</option>
+          {{- end -}}
+        </select>
+      </label>
+      {{- end -}}
+    </div>
+  </div>
+
+  <div class="header-sub">
+    <p class="meta">
+      {{- if is_movies -}}
+        日本日期（JST）· 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ movie_group.movie_count }} 部
+      {{- else -}}
+        <span id="meta-tz-label">日本时间（JST）</span> · 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ season.schedule_count }} 部
+      {{- end -}}
+    </p>
+
+    <div class="global-search" id="global-search">
+      <div class="search-box">
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="全站搜索中 / 日 / 英文名…（按 / 聚焦）"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="global-search-results"
+        />
+        <button id="global-search-clear" class="search-clear" type="button" hidden aria-label="清空搜索">×</button>
+      </div>
+      <div id="global-search-panel" class="search-panel" hidden>
+        <ul id="global-search-results" class="search-results" role="listbox"></ul>
+        <div id="global-search-footer" class="search-footer"></div>
+      </div>
+    </div>
+  </div>
+</header>

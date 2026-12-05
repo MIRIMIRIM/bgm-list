@@ -1,0 +1,7 @@
+---
+title: "2026 秋季 日本动画番组表"
+layout: _default
+page_mode: "schedule"
+season_id: "2026-10"
+---
+{{ include "schedule_page.sbn-html" }}

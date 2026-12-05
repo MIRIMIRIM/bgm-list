@@ -1,0 +1,95 @@
+{{- season = site.data.schedule.by_season[page.season_id] -}}
+{{ include "header.sbn-html" }}
+
+<section class="toolbar" aria-label="筛选">
+  <div class="filter-bars">
+    <nav id="weekday-filters" class="filter-strip" aria-label="按实际播映星期筛选">
+      {{- for f in season.weekday_filters -}}
+      <button
+        type="button"
+        class="filter-btn"
+        data-key="{{ f.key }}"
+        aria-pressed="{{ if f.key == 'all' }}true{{ else }}false{{ end }}"
+      >{{ f.label }}{{ if f.show_count }}<span class="filter-count">{{ f.count }}</span>{{ end }}</button>
+      {{- end -}}
+    </nav>
+
+    {{- if season.category_filters.size > 0 -}}
+    <nav id="category-filters" class="filter-strip" aria-label="按作品分类筛选">
+      {{- for c in season.category_filters -}}
+      <button
+        type="button"
+        class="filter-btn"
+        data-key="{{ c.key }}"
+        aria-pressed="{{ if c.key == 'all' }}true{{ else }}false{{ end }}"
+      >{{ c.label }}{{ if c.show_count }}<span class="filter-count">{{ c.count }}</span>{{ end }}</button>
+      {{- end -}}
+    </nav>
+    {{- end -}}
+  </div>
+</section>
+
+<main>
+  {{- if season.schedule_entries.size == 0 -}}
+  <div id="status-message" class="status-message">本季暂无番组数据。</div>
+  {{- else -}}
+  <div id="status-message" class="status-message" hidden>当前筛选下没有番组。</div>
+  <table id="schedule-table" class="schedule-table">
+    <thead>
+      <tr>
+        <th class="col-title">名称</th>
+        <th class="col-orig">首播时间（30h · JST）</th>
+        <th class="col-actual">首播时间（24h · <span id="actual-tz-short">JST</span>）</th>
+        <th class="col-links">链接</th>
+      </tr>
+    </thead>
+    <tbody id="schedule-body">
+      {{- for e in season.schedule_entries -}}
+      <tr
+        id="{{ e.anchor }}"
+        data-category="{{ e.category }}"
+        data-weekday="{{ e.actual_weekday_jst }}"
+        data-orig-date="{{ e.broadcast_date_jst ?? '' }}"
+        data-utc-ms="{{ e.actual_utc_ms ?? '' }}"
+        data-time-only-min="{{ e.time_only_minutes_jst ?? '' }}"
+      >
+        <td class="cell-title">
+          <div class="title-primary">
+            {{- if e.title_zh }}{{ e.title_zh | html.escape }}{{ else }}{{ e.title_ja | html.escape }}{{ end -}}
+            {{- if e.show_category_tag }}<span class="cat-tag">{{ e.category_label }}</span>{{ end -}}
+          </div>
+          {{- if e.title_zh -}}
+          <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
+          {{- end -}}
+          {{- if e.title_eng -}}
+          <div class="title-eng">{{ e.title_eng | html.escape }}</div>
+          {{- end -}}
+        </td>
+        <td class="cell-time cell-orig{{ if !e.has_time }} is-tbd{{ end }}">
+          {{- if e.has_time }}<span class="time-label">30h</span>{{ end -}}{{ e.orig_display }}
+        </td>
+        <td class="cell-time cell-actual{{ if !e.has_time }} is-tbd is-same-tbd{{ end }}">
+          {{- if e.has_time }}<span class="time-label">24h</span>{{ end -}}
+          <span class="actual-text">{{ e.actual_display_jst }}</span>
+          <span class="cross-badge"{{ if e.day_shift_jst == 0 }} hidden{{ end }} title="相对原排期日期的跨日偏移">{{ if e.day_shift_jst > 0 }}+{{ e.day_shift_jst }}日{{ else if e.day_shift_jst < 0 }}{{ e.day_shift_jst }}日{{ end }}</span>
+        </td>
+        <td class="cell-links{{ if !e.has_links }} is-empty{{ end }}">
+          {{- if e.official_site_url -}}
+          <a href="{{ e.official_site_url | html.escape }}" target="_blank" rel="noopener noreferrer">官网</a>
+          {{- end -}}
+          {{- if e.official_site_url && e.official_x_url -}}
+          <span class="link-sep">·</span>
+          {{- end -}}
+          {{- if e.official_x_url -}}
+          <a href="{{ e.official_x_url | html.escape }}" target="_blank" rel="noopener noreferrer">X</a>
+          {{- end -}}
+          {{- if !e.has_links -}}
+          <span class="link-empty">—</span>
+          {{- end -}}
+        </td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+  {{- end -}}
+</main>

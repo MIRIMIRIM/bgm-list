@@ -1,0 +1,7 @@
+---
+title: "2027 年剧场版 - 日本动画番组表"
+layout: _default
+page_mode: "movies"
+movie_year: "2027"
+---
+{{ include "movies_page.sbn-html" }}
