@@ -69,6 +69,23 @@ MOVIE_PAGE_CATEGORIES = {"MOV", "OVA"}
 MOVIE_CATEGORY_ORDER = ["MOV", "OVA"]
 TBA_CATEGORY_ORDER = ["TVA", "MOV", "WEB", "OVA", "SP", "OTHER"]
 
+COUR_TYPE_META: dict[str, tuple[str, str]] = {
+    "2cour": ("连续半年", "cour"),
+    "split_2cour_1": ("分割半年·上", "split"),
+    "split_2cour_2": ("分割半年·下", "split"),
+    "3cour": ("连续三季", "cour"),
+    "split_3cour_1": ("分割三季·1", "split"),
+    "split_3cour_2": ("分割三季·2", "split"),
+    "split_3cour_3": ("分割三季·3", "split"),
+    "4cour": ("年番", "cour"),
+}
+
+RELEASE_MODE_META: dict[str, tuple[str, str]] = {
+    "binge": ("一举放送", "binge"),
+    "batch": ("分批上线", "binge"),
+    "daily": ("日更", "binge"),
+}
+
 WEEKDAY_FILTER_ORDER = [
     ("1", "周一"),
     ("2", "周二"),
@@ -271,6 +288,32 @@ def format_date_zh(date_obj: dt.date, include_year: bool = False) -> str:
 def format_datetime_zh(date_obj: dt.date, hour: int, minute: int) -> str:
     weekday = WEEKDAYS_ZH[date_obj.weekday()]
     return f"{date_obj.year}/{date_obj.month:02d}/{date_obj.day:02d} {hour:02d}:{minute:02d}（{weekday}）"
+
+
+def build_meta_tags(
+    *,
+    episode: int | None,
+    cour_type: str | None,
+    release_mode: str | None,
+    broadcast_slot: str | None,
+    stream_platform: str | None,
+) -> list[dict[str, str]]:
+    tags: list[dict[str, str]] = []
+    if cour_type and cour_type in COUR_TYPE_META:
+        label, tone = COUR_TYPE_META[cour_type]
+        tags.append({"label": label, "tone": tone})
+    if release_mode and release_mode in RELEASE_MODE_META:
+        label, tone = RELEASE_MODE_META[release_mode]
+        tags.append({"label": label, "tone": tone})
+    if isinstance(episode, int) and episode > 0:
+        tags.append({"label": f"{episode}话", "tone": "ep"})
+    slot = normalize_text(broadcast_slot)
+    if slot:
+        tags.append({"label": slot, "tone": "slot"})
+    platform = normalize_text(stream_platform)
+    if platform:
+        tags.append({"label": platform, "tone": "platform"})
+    return tags
 
 
 def format_optional_date_zh(iso_date: str | None, empty: str = "—") -> str:
@@ -510,16 +553,38 @@ def export_site(
     with connect_db(env_path, read_only=True) as conn:
         with conn.cursor() as cur:
             disc_col_expr = "disc_release" if has_column(cur, "anime_list", "disc_release") else "NULL::date"
+            cour_col_expr = "cour_type::text" if has_column(cur, "anime_list", "cour_type") else "NULL::text"
+            release_col_expr = "release_mode::text" if has_column(cur, "anime_list", "release_mode") else "NULL::text"
+            slot_col_expr = "broadcast_slot" if has_column(cur, "anime_list", "broadcast_slot") else "NULL::text"
+            plat_col_expr = "stream_platform" if has_column(cur, "anime_list", "stream_platform") else "NULL::text"
+            note_col_expr = "broadcast_note" if has_column(cur, "anime_list", "broadcast_note") else "NULL::text"
             cur.execute(
                 f"""
-                SELECT title, title_chi, atype, time_begin, web, {disc_col_expr}, official_site, official_twi
+                SELECT title, title_chi, atype, time_begin, web, {disc_col_expr},
+                       official_site, official_twi, episode,
+                       {cour_col_expr}, {release_col_expr}, {slot_col_expr}, {plat_col_expr}, {note_col_expr}
                 FROM anime_list
                 ORDER BY time_begin ASC NULLS LAST, title ASC
                 """
             )
             rows = cur.fetchall()
 
-    for title, title_chi, atype, time_begin, web, disc_release, official_site, official_twi in rows:
+    for (
+        title,
+        title_chi,
+        atype,
+        time_begin,
+        web,
+        disc_release,
+        official_site,
+        official_twi,
+        episode,
+        cour_type,
+        release_mode,
+        broadcast_slot,
+        stream_platform,
+        broadcast_note,
+    ) in rows:
         title_ja = normalize_text(title)
         if not title_ja:
             continue
@@ -556,6 +621,18 @@ def export_site(
 
         streaming_date = parse_flexible_date(web)
         disc_release_date = parse_flexible_date(disc_release)
+        meta_tags = (
+            []
+            if category in MOVIE_PAGE_CATEGORIES
+            else build_meta_tags(
+                episode=episode,
+                cour_type=cour_type,
+                release_mode=release_mode,
+                broadcast_slot=broadcast_slot,
+                stream_platform=stream_platform,
+            )
+        )
+        note_text = normalize_text(broadcast_note)
 
         entry = {
             "id": entry_id,
@@ -565,6 +642,8 @@ def export_site(
             "show_category_tag": category != "TVA",
             "title_ja": title_ja,
             "title_zh": title_zh,
+            "meta_tags": meta_tags,
+            "broadcast_note": note_text,
             "broadcast_date_jst": date_str,
             "broadcast_time_30h": time_str,
             "streaming_date_jst": streaming_date,

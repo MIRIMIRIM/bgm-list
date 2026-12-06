@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from scripts.export_schedule import (  # noqa: E402
+    build_meta_tags,
     classify_bucket,
     compute_actual_sort_key,
     compute_schedule_view,
@@ -84,6 +85,39 @@ class ExportScheduleTests(unittest.TestCase):
         self.assertEqual(time_only["actual_display_jst"], "日期待定 01:30")
         self.assertEqual(time_only["time_only_minutes_jst"], 25 * 60 + 30)
         self.assertIsNone(time_only["actual_utc_ms"])
+
+    def test_build_meta_tags(self) -> None:
+        tags = build_meta_tags(
+            episode=24,
+            cour_type="2cour",
+            release_mode="binge",
+            broadcast_slot="ノイタミナ",
+            stream_platform="Netflix",
+        )
+        self.assertEqual(
+            tags,
+            [
+                {"label": "连续半年", "tone": "cour"},
+                {"label": "一举放送", "tone": "binge"},
+                {"label": "24话", "tone": "ep"},
+                {"label": "ノイタミナ", "tone": "slot"},
+                {"label": "Netflix", "tone": "platform"},
+            ],
+        )
+        split_tags = build_meta_tags(
+            episode=12,
+            cour_type="split_2cour_1",
+            release_mode=None,
+            broadcast_slot=None,
+            stream_platform=None,
+        )
+        self.assertEqual(
+            split_tags,
+            [
+                {"label": "分割半年·上", "tone": "split"},
+                {"label": "12话", "tone": "ep"},
+            ],
+        )
 
     def test_category_normalization(self) -> None:
         self.assertEqual(normalize_category("TVA"), "TVA")

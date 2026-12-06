@@ -61,9 +61,17 @@
           {{- if e.title_zh -}}
           <div class="title-secondary">{{ e.title_ja | html.escape }}</div>
           {{- end -}}
+          {{- if e.meta_tags && e.meta_tags.size > 0 -}}
+          <div class="title-meta">
+            {{- for m in e.meta_tags -}}
+            <span class="meta-chip is-{{ m.tone }}">{{ m.label | html.escape }}</span>
+            {{- end -}}
+          </div>
+          {{- end -}}
         </td>
         <td class="cell-time cell-orig{{ if !e.has_time }} is-tbd{{ end }}">
           {{- if e.has_time }}<span class="time-label">30h</span>{{ end -}}{{ e.orig_display }}
+          {{- if e.broadcast_note }}<div class="broadcast-note">{{ e.broadcast_note | html.escape }}</div>{{ end -}}
         </td>
         <td class="cell-time cell-actual{{ if !e.has_time }} is-tbd is-same-tbd{{ end }}">
           {{- if e.has_time }}<span class="time-label">24h</span>{{ end -}}
