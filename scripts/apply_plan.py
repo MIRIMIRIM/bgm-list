@@ -44,11 +44,12 @@ EMPTY_GUARDED_COLUMNS: list[tuple[str, str, str]] = [
     ("syoboi_tid", "new_syoboi_tid", "int"),
 ]
 
-REPLACE_GUARDED_COLUMNS = [
-    ("official_site", "old_official_site", "replace_official_site"),
-    ("official_twi", "old_official_twi", "replace_official_twi"),
-    ("atype", "old_atype", "replace_atype"),
-    ("stream_platform", "old_stream_platform", "replace_stream_platform"),
+REPLACE_GUARDED_COLUMNS: list[tuple[str, str, str, str]] = [
+    ("official_site", "old_official_site", "replace_official_site", "text"),
+    ("official_twi", "old_official_twi", "replace_official_twi", "text"),
+    ("atype", "old_atype", "replace_atype", "text"),
+    ("stream_platform", "old_stream_platform", "replace_stream_platform", "text"),
+    ("episode", "old_episode", "replace_episode", "int"),
 ]
 
 ALL_VERIFY_COLS = [
@@ -99,7 +100,7 @@ def apply_plan(
 ) -> dict[str, Any]:
     rows = load_plan_rows(plan_path)
     counts: dict[str, int] = {col: 0 for col, _, _ in EMPTY_GUARDED_COLUMNS}
-    for col, _, _ in REPLACE_GUARDED_COLUMNS:
+    for col, _, _, _ in REPLACE_GUARDED_COLUMNS:
         counts[f"replace_{col}"] = 0
     counts["time_begin"] = 0
 
@@ -166,7 +167,7 @@ def apply_plan(
                             (title, val, dict(base_params, v=typed_val))
                         )
 
-                    for col, old_field, rep_field in REPLACE_GUARDED_COLUMNS:
+                    for col, old_field, rep_field, col_type in REPLACE_GUARDED_COLUMNS:
                         new_val = (row.get(rep_field) or "").strip()
                         if not new_val:
                             continue
@@ -177,10 +178,16 @@ def apply_plan(
                             )
                         planned_ops += 1
                         key = f"replace_{col}"
-                        target_val: Any = None if new_val == "__NULL__" else new_val
-                        sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND btrim({col}) = %(old_v)s"
+                        if col_type == "int":
+                            target_val: Any = None if new_val == "__NULL__" else int(new_val)
+                            old_typed: Any = int(old_val)
+                            sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND {col} = %(old_v)s"
+                        else:
+                            target_val = None if new_val == "__NULL__" else new_val
+                            old_typed = old_val
+                            sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND btrim({col}) = %(old_v)s"
                         replace_batches.setdefault(key, (sql, []))[1].append(
-                            (title, f"{old_val} -> {target_val}", dict(base_params, v=target_val, old_v=old_val))
+                            (title, f"{old_val} -> {target_val}", dict(base_params, v=target_val, old_v=old_typed))
                         )
 
                     if new_tb:
@@ -208,7 +215,7 @@ def apply_plan(
                     if col in empty_batches:
                         sql, batch = empty_batches[col]
                         run_batch(col, sql, batch)
-                for col, _, _ in REPLACE_GUARDED_COLUMNS:
+                for col, _, _, _ in REPLACE_GUARDED_COLUMNS:
                     key = f"replace_{col}"
                     if key in replace_batches:
                         sql, batch = replace_batches[key]
@@ -254,21 +261,28 @@ def apply_plan(
                         if want and is_empty:
                             print(f"!! VERIFY EMPTY {col} for {title}: want={want!r}")
                             mismatches += 1
-                    for col, _, rep_field in REPLACE_GUARDED_COLUMNS:
+                    for col, _, rep_field, col_type in REPLACE_GUARDED_COLUMNS:
                         want = (row.get(rep_field) or "").strip()
                         if want == "__NULL__":
-                            if (db_map[col] or "").strip():
+                            is_non_null = db_map[col] is not None if col_type == "int" else bool((db_map[col] or "").strip())
+                            if is_non_null:
                                 print(
                                     f"!! VERIFY NOT-NULL {col} for {title}: "
                                     f"got={db_map[col]!r}, want=NULL"
                                 )
                                 mismatches += 1
-                        elif want and (db_map[col] or "").strip() != want:
-                            print(
-                                f"!! VERIFY MISMATCH {col} for {title}: "
-                                f"got={db_map[col]!r}, want={want!r}"
+                        elif want:
+                            matched = (
+                                db_map[col] == int(want)
+                                if col_type == "int"
+                                else (db_map[col] or "").strip() == want
                             )
-                            mismatches += 1
+                            if not matched:
+                                print(
+                                    f"!! VERIFY MISMATCH {col} for {title}: "
+                                    f"got={db_map[col]!r}, want={want!r}"
+                                )
+                                mismatches += 1
                 print(f"VERIFIED {len(rows)} plan rows: mismatches={mismatches}")
             else:
                 for row in rows:
@@ -299,7 +313,7 @@ def apply_plan(
                             counts[col] += 1
                             emit_preview(f"[DRY-RUN {col}] {title} => {typed_val}")
 
-                    for col, old_field, rep_field in REPLACE_GUARDED_COLUMNS:
+                    for col, old_field, rep_field, col_type in REPLACE_GUARDED_COLUMNS:
                         new_val = (row.get(rep_field) or "").strip()
                         if not new_val:
                             continue
@@ -310,11 +324,19 @@ def apply_plan(
                             )
                         planned_ops += 1
                         key = f"replace_{col}"
+                        old_matches = (
+                            live is not None
+                            and (
+                                live[col] == int(old_val)
+                                if col_type == "int"
+                                else (live[col] or "").strip() == old_val
+                            )
+                        )
                         if live is None:
                             skipped.append((title, key, new_val, 0))
                         elif (live["time_begin"] or "") not in allowed_tbs:
                             skipped.append((title, f"{key}[tb-mismatch:{live['time_begin']}]", new_val, 0))
-                        elif (live[col] or "").strip() != old_val:
+                        elif not old_matches:
                             skipped.append((title, f"{key}[old-mismatch:{live[col]!r}]", new_val, 0))
                         else:
                             counts[key] += 1

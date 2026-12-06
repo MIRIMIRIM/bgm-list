@@ -99,8 +99,8 @@ class ExportScheduleTests(unittest.TestCase):
             tags,
             [
                 {"label": "连续半年", "tone": "cour"},
-                {"label": "一举放送", "tone": "binge"},
-                {"label": "24话", "tone": "ep"},
+                {"label": "全集上线", "tone": "binge"},
+                {"label": "24集", "tone": "ep"},
                 {"label": "ノイタミナ", "tone": "slot"},
                 {"label": "Netflix", "tone": "platform"},
             ],
@@ -117,12 +117,12 @@ class ExportScheduleTests(unittest.TestCase):
             [
                 {"label": "分割半年·上", "tone": "split"},
                 {"label": "月更", "tone": "binge"},
-                {"label": "12话", "tone": "ep"},
+                {"label": "12集", "tone": "ep"},
             ],
         )
         web_tags = build_meta_tags(
             episode=12,
-            cour_type=None,
+            cour_type="long",
             release_mode="binge",
             broadcast_slot=None,
             stream_platform="Netflix",
@@ -131,8 +131,9 @@ class ExportScheduleTests(unittest.TestCase):
         self.assertEqual(
             web_tags,
             [
-                {"label": "一举放送", "tone": "binge"},
-                {"label": "12话", "tone": "ep"},
+                {"label": "长期播出", "tone": "cour"},
+                {"label": "全集上线", "tone": "binge"},
+                {"label": "12集", "tone": "ep"},
             ],
         )
         self.assertEqual(build_category_tag_label("WEB", "Netflix"), "WEB · Netflix")

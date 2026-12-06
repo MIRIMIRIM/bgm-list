@@ -78,10 +78,11 @@ COUR_TYPE_META: dict[str, tuple[str, str]] = {
     "split_3cour_2": ("分割三季·2", "split"),
     "split_3cour_3": ("分割三季·3", "split"),
     "4cour": ("年番", "cour"),
+    "long": ("长期播出", "cour"),
 }
 
 RELEASE_MODE_META: dict[str, tuple[str, str]] = {
-    "binge": ("一举放送", "binge"),
+    "binge": ("全集上线", "binge"),
     "batch": ("分批上线", "binge"),
     "daily": ("日更", "binge"),
     "monthly": ("月更", "binge"),
@@ -316,7 +317,7 @@ def build_meta_tags(
         label, tone = RELEASE_MODE_META[release_mode]
         tags.append({"label": label, "tone": tone})
     if isinstance(episode, int) and episode > 0:
-        tags.append({"label": f"{episode}话", "tone": "ep"})
+        tags.append({"label": f"{episode}集", "tone": "ep"})
     slot = normalize_text(broadcast_slot)
     if slot:
         tags.append({"label": slot, "tone": "slot"})
