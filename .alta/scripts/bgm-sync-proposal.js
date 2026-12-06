@@ -1,0 +1,190 @@
+// Fetches the latest Bangumi Archive dump, matches anime_list rows in [time1, time2),
+// and presents a Markdown review report without writing to PostgreSQL.
+export const meta = {
+  name: "bgm-sync-proposal",
+  title: "Bangumi 离线数据拉取与匹配提案",
+  description: "从 Bangumi Archive 拉取最新 subject.jsonlines（自动缓存），匹配指定时间区间内的 anime_list 条目并生成提案 TSV 与复核报告（不自动写库）。",
+  whenToUse: "每季度准备补全中文名、开播日期、官网和官方 X 链接前，先生成待确认的匹配提案。",
+  params: {
+    time1: {
+      type: "string",
+      description: "起始日期（含，YYYY-MM-DD），例如 2026-12-01。",
+      required: true,
+    },
+    time2: {
+      type: "string",
+      description: "结束日期（不含，YYYY-MM-DD），例如 2027-04-01。",
+      required: true,
+    },
+    refresh: {
+      type: "boolean",
+      description: "是否强制重新下载最新 Bangumi Archive 压缩包。",
+      default: false,
+    },
+    dump: {
+      type: "string",
+      description: "可选：本地已有 dump 目录或 subject.jsonlines 路径；留空则自动拉取最新 Archive。",
+      default: "",
+    },
+    out: {
+      type: "string",
+      description: "提案 TSV 输出路径。",
+      default: "work/bgm_proposal.tsv",
+    },
+  },
+  steps: [
+    { id: "fetch", title: "拉取 Bangumi Archive" },
+    { id: "match", title: "匹配 anime_list 生成提案", after: ["fetch"] },
+    { id: "report", title: "汇总复核清单", after: ["match"] },
+  ],
+};
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const time1 = String(args.time1 ?? "").trim();
+const time2 = String(args.time2 ?? "").trim();
+if (!DATE_RE.test(time1) || !DATE_RE.test(time2)) {
+  throw new Error(`time1 和 time2 必须是 YYYY-MM-DD 格式，收到: time1=${time1}, time2=${time2}`);
+}
+
+const refresh = Boolean(args.refresh ?? meta.params.refresh.default);
+const dumpArg = String(args.dump ?? meta.params.dump.default).trim();
+const outPath = String(args.out ?? meta.params.out.default).trim() || "work/bgm_proposal.tsv";
+
+function psQuote(value) {
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+function commandText(res) {
+  if (typeof res === "string") return res;
+  if (!res || typeof res !== "object") return "";
+  return [res.stdout, res.output, res.stderr].filter(Boolean).join("\n");
+}
+
+function commandExitCode(res) {
+  if (!res || typeof res !== "object") return 0;
+  return res.exitCode ?? res.exit_code ?? 0;
+}
+
+function parseTsv(raw) {
+  const text = String(raw || "").replace(/^\uFEFF/, "");
+  const lines = text.split(/\r?\n/).filter((line) => line.length > 0);
+  if (lines.length === 0) return [];
+  const headers = lines[0].split("\t");
+  return lines.slice(1).map((line) => {
+    const cols = line.split("\t");
+    const row = {};
+    for (let i = 0; i < headers.length; i += 1) {
+      row[headers[i]] = cols[i] ?? "";
+    }
+    return row;
+  });
+}
+
+function escapeCell(value) {
+  return String(value ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+}
+
+const subjectPath = await step("fetch", async () => {
+  if (dumpArg) {
+    present(`使用指定离线数据：\`${dumpArg}\``);
+    return dumpArg;
+  }
+  const cmd = refresh ? "python scripts/bgm_archive.py --refresh" : "python scripts/bgm_archive.py";
+  const res = await tools.shell_command({ command: cmd });
+  const text = commandText(res);
+  if (commandExitCode(res) !== 0) {
+    throw new Error(`拉取 Bangumi Archive 失败:\n${text}`);
+  }
+  const m = text.match(/Ready:\s*(.+)/);
+  const resolved = m ? m[1].trim() : "";
+  present(`Bangumi Archive 已就绪：\`${resolved || ".cache/bgm-archive"}\``);
+  return resolved;
+});
+
+const matchOutput = await step("match", async () => {
+  const parts = [
+    "python",
+    "scripts/bgm_match.py",
+    psQuote(time1),
+    psQuote(time2),
+    "--out",
+    psQuote(outPath),
+  ];
+  if (subjectPath) {
+    parts.push("--dump", psQuote(subjectPath));
+  }
+  const res = await tools.shell_command({ command: parts.join(" ") });
+  const text = commandText(res);
+  if (commandExitCode(res) !== 0) {
+    throw new Error(`匹配脚本执行失败:\n${text}`);
+  }
+  return text.trim();
+});
+
+return step("report", async () => {
+  const fileRes = await tools.read_file({ path: outPath });
+  const rows = parseTsv(fileRes.content ?? fileRes);
+
+  const count = (pred) => rows.filter(pred).length;
+  const noMatch = rows.filter((r) => r.match === "NONE");
+  const dateChanges = rows.filter((r) => r.new_time_begin_date);
+  const nonExact = rows.filter((r) => r.match !== "exact" && r.match !== "NONE");
+  const needReview = rows.filter((r) => r.note);
+
+  const summary = {
+    range: [time1, time2],
+    outPath,
+    total: rows.length,
+    new_title_chi: count((r) => Boolean(r.new_title_chi)),
+    new_time_begin_date: dateChanges.length,
+    new_official_site: count((r) => Boolean(r.new_official_site)),
+    new_official_twi: count((r) => Boolean(r.new_official_twi)),
+    non_exact: nonExact.length,
+    no_match: noMatch.length,
+    need_review: needReview.length,
+  };
+
+  const md = [
+    `## Bangumi 匹配提案（\`${time1}\` ～ \`${time2}\`）`,
+    "",
+    `- 提案文件：[${outPath}](${outPath})`,
+    `- 总条目：**${summary.total}** · 补中文名 **+${summary.new_title_chi}** · 补日期 **+${summary.new_time_begin_date}** · 补官网 **+${summary.new_official_site}** · 补官 X **+${summary.new_official_twi}**`,
+    `- 未匹配：**${summary.no_match}** · 非精确匹配：**${summary.non_exact}** · 有备注需复核：**${summary.need_review}**`,
+  ];
+
+  if (noMatch.length > 0) {
+    md.push("", "### 未匹配条目", "", "| 原标题 | 原时间 | 类型 |", "| --- | --- | --- |");
+    for (const r of noMatch) {
+      md.push(`| ${escapeCell(r.db_title)} | \`${escapeCell(r.old_time_begin)}\` | ${escapeCell(r.atype)} |`);
+    }
+  }
+
+  if (dateChanges.length > 0) {
+    md.push("", "### 拟变更日期", "", "| 作品 | 原时间 | 提案日期 | Bangumi 条目 |", "| --- | --- | --- | --- |");
+    for (const r of dateChanges) {
+      md.push(`| ${escapeCell(r.db_title)} | \`${escapeCell(r.old_time_begin)}\` | \`${escapeCell(r.new_time_begin_date)}\` | #${escapeCell(r.bgm_id)} ${escapeCell(r.bgm_name)} |`);
+    }
+  }
+
+  if (nonExact.length > 0) {
+    md.push("", "### 非精确匹配（请复核）", "", "| 匹配方式 | 作品 | Bangumi 条目 | 提案中文名 |", "| --- | --- | --- | --- |");
+    for (const r of nonExact) {
+      md.push(`| \`${escapeCell(r.match)}\` | ${escapeCell(r.db_title)} | #${escapeCell(r.bgm_id)} ${escapeCell(r.bgm_name)} | ${escapeCell(r.new_title_chi || "—")} |`);
+    }
+  }
+
+  if (needReview.length > 0) {
+    md.push("", "### 复核备注", "");
+    for (const r of needReview) {
+      md.push(`- \`[${escapeCell(r.match)}]\` ${escapeCell(r.db_title)}：${escapeCell(r.note)}`);
+    }
+  }
+
+  md.push(
+    "",
+    "> 确认后整理为 `work/update_plan.tsv`，先运行 `python scripts/apply_plan.py` 预览，确认无误再执行 `python scripts/apply_plan.py --run` 与 `python scripts/export_schedule.py && lunet --input-dir=site --output-dir=dist build`。"
+  );
+
+  present(md.join("\n"));
+  return { summary, matchOutput };
+});
