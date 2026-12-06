@@ -19,28 +19,28 @@ test('late-night 25:00 JST converts accurately across Tokyo, Shanghai, UTC, and 
   const origDate = '2027-01-01';
 
   assert.deepEqual(formatInstantInTimeZone(utcMs, 'Asia/Tokyo', origDate), {
-    display: '01/02（周六）01:00',
+    display: '2027/01/02 01:00（周六）',
     weekday: '6',
     dayShift: 1,
     isoDate: '2027-01-02',
   });
 
   assert.deepEqual(formatInstantInTimeZone(utcMs, 'Asia/Shanghai', origDate), {
-    display: '01/02（周六）00:00',
+    display: '2027/01/02 00:00（周六）',
     weekday: '6',
     dayShift: 1,
     isoDate: '2027-01-02',
   });
 
   assert.deepEqual(formatInstantInTimeZone(utcMs, 'UTC', origDate), {
-    display: '01/01（周五）16:00',
+    display: '2027/01/01 16:00（周五）',
     weekday: '5',
     dayShift: 0,
     isoDate: '2027-01-01',
   });
 
   assert.deepEqual(formatInstantInTimeZone(utcMs, 'America/Los_Angeles', origDate), {
-    display: '01/01（周五）08:00',
+    display: '2027/01/01 08:00（周五）',
     weekday: '5',
     dayShift: 0,
     isoDate: '2027-01-01',
@@ -53,31 +53,31 @@ test('24:00 JST crosses day in Tokyo (+1) but stays same day in Beijing (0)', ()
   const origDate = '2027-01-07';
 
   const tokyo = formatInstantInTimeZone(utcMs, 'Asia/Tokyo', origDate);
-  assert.equal(tokyo.display, '01/08（周五）00:00');
+  assert.equal(tokyo.display, '2027/01/08 00:00（周五）');
   assert.equal(tokyo.dayShift, 1);
   assert.equal(tokyo.weekday, '5');
 
   const shanghai = formatInstantInTimeZone(utcMs, 'Asia/Shanghai', origDate);
-  assert.equal(shanghai.display, '01/07（周四）23:00');
+  assert.equal(shanghai.display, '2027/01/07 23:00（周四）');
   assert.equal(shanghai.dayShift, 0);
   assert.equal(shanghai.weekday, '4');
 });
 
-test('cross-year forward and backward shifts show YYYY/ prefix and signed dayShift', () => {
+test('cross-year forward and backward shifts show YYYY/MM/DD HH:MM（周X） and signed dayShift', () => {
   // Forward cross-year: 2026-12-31 25:30 JST == 2026-12-31T16:30:00Z
   const forwardMs = Date.parse('2026-12-31T16:30:00Z');
   const fwdCst = formatInstantInTimeZone(forwardMs, 'Asia/Shanghai', '2026-12-31');
-  assert.equal(fwdCst.display, '2027/01/01（周五）00:30');
+  assert.equal(fwdCst.display, '2027/01/01 00:30（周五）');
   assert.equal(fwdCst.dayShift, 1);
 
   const fwdUtc = formatInstantInTimeZone(forwardMs, 'UTC', '2026-12-31');
-  assert.equal(fwdUtc.display, '12/31（周四）16:30');
+  assert.equal(fwdUtc.display, '2026/12/31 16:30（周四）');
   assert.equal(fwdUtc.dayShift, 0);
 
   // Backward cross-year: 2027-01-01 01:00 JST == 2026-12-31T16:00:00Z
   const backwardMs = Date.parse('2026-12-31T16:00:00Z');
   const backLa = formatInstantInTimeZone(backwardMs, 'America/Los_Angeles', '2027-01-01');
-  assert.equal(backLa.display, '2026/12/31（周四）08:00');
+  assert.equal(backLa.display, '2026/12/31 08:00（周四）');
   assert.equal(backLa.dayShift, -1);
   assert.equal(backLa.weekday, '4');
 });
@@ -86,7 +86,7 @@ test('DST is respected automatically for summer vs winter IANA zones', () => {
   // 2026-07-10 25:00 JST == 2026-07-10T16:00:00Z (LA is PDT = UTC-7 -> 09:00)
   const summerMs = Date.parse('2026-07-10T16:00:00Z');
   const laSummer = formatInstantInTimeZone(summerMs, 'America/Los_Angeles', '2026-07-10');
-  assert.equal(laSummer.display, '07/10（周五）09:00');
+  assert.equal(laSummer.display, '2026/07/10 09:00（周五）');
 });
 
 test('time-only entries shift cleanly across timezones without a date', () => {

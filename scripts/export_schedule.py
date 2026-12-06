@@ -268,6 +268,11 @@ def format_date_zh(date_obj: dt.date, include_year: bool = False) -> str:
     return f"{date_obj.month:02d}/{date_obj.day:02d}（{weekday}）"
 
 
+def format_datetime_zh(date_obj: dt.date, hour: int, minute: int) -> str:
+    weekday = WEEKDAYS_ZH[date_obj.weekday()]
+    return f"{date_obj.year}/{date_obj.month:02d}/{date_obj.day:02d} {hour:02d}:{minute:02d}（{weekday}）"
+
+
 def format_optional_date_zh(iso_date: str | None, empty: str = "—") -> str:
     if not iso_date:
         return empty
@@ -309,7 +314,7 @@ def compute_schedule_view(date_str: str | None, time_str: str | None) -> dict[st
 
     orig_date = dt.date.fromisoformat(date_str)
     if not time_str:
-        label = f"{format_date_zh(orig_date)}时间待定"
+        label = f"{format_date_zh(orig_date, include_year=True)}时间待定"
         return {
             "has_date": True,
             "has_time": False,
@@ -339,8 +344,8 @@ def compute_schedule_view(date_str: str | None, time_str: str | None) -> dict[st
         "is_cross_day": day_offset > 0,
         "is_cross_year": is_cross_year,
         "day_shift_jst": day_offset,
-        "orig_display": f"{format_date_zh(orig_date, include_year=is_cross_year)}{hour:02d}:{minute:02d}",
-        "actual_display_jst": f"{format_date_zh(actual_date, include_year=is_cross_year)}{hour_24:02d}:{minute:02d}",
+        "orig_display": format_datetime_zh(orig_date, hour, minute),
+        "actual_display_jst": format_datetime_zh(actual_date, hour_24, minute),
         "movie_date_display": format_date_zh(actual_date, include_year=True),
         "actual_utc_ms": utc_ms,
         "time_only_minutes_jst": None,

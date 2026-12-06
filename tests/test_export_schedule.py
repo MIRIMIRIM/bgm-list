@@ -59,8 +59,8 @@ class ExportScheduleTests(unittest.TestCase):
 
     def test_schedule_view_30h_to_24h_and_utc_ms(self) -> None:
         v = compute_schedule_view("2026-10-02", "25:53")
-        self.assertEqual(v["orig_display"], "10/02（周五）25:53")
-        self.assertEqual(v["actual_display_jst"], "10/03（周六）01:53")
+        self.assertEqual(v["orig_display"], "2026/10/02 25:53（周五）")
+        self.assertEqual(v["actual_display_jst"], "2026/10/03 01:53（周六）")
         self.assertEqual(v["day_shift_jst"], 1)
         self.assertEqual(v["actual_weekday_jst"], "6")
         expected_utc_ms = int(
@@ -71,8 +71,11 @@ class ExportScheduleTests(unittest.TestCase):
     def test_schedule_view_cross_year_and_time_only(self) -> None:
         cross_year = compute_schedule_view("2026-12-31", "25:30")
         self.assertTrue(cross_year["is_cross_year"])
-        self.assertEqual(cross_year["orig_display"], "2026/12/31（周四）25:30")
-        self.assertEqual(cross_year["actual_display_jst"], "2027/01/01（周五）01:30")
+        self.assertEqual(cross_year["orig_display"], "2026/12/31 25:30（周四）")
+        self.assertEqual(cross_year["actual_display_jst"], "2027/01/01 01:30（周五）")
+
+        date_only = compute_schedule_view("2027-01-08", None)
+        self.assertEqual(date_only["orig_display"], "2027/01/08（周五）时间待定")
 
         time_only = compute_schedule_view(None, "25:30")
         self.assertFalse(time_only["has_date"])

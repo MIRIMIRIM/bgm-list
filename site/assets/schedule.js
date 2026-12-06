@@ -71,15 +71,12 @@ function isoDateToEpochDays(isoDate) {
  */
 export function formatInstantInTimeZone(utcMs, timeZone, origDateIso) {
   const p = extractParts(utcMs, timeZone);
-  const origYear = origDateIso ? Number(origDateIso.slice(0, 4)) : p.year;
-  const includeYear = p.year !== origYear;
   const dayShift = origDateIso
     ? isoDateToEpochDays(p.isoDate) - isoDateToEpochDays(origDateIso)
     : 0;
-  const prefix = includeYear ? `${p.year}/` : '';
 
   return {
-    display: `${prefix}${pad2(p.month)}/${pad2(p.day)}（${WEEKDAYS_ZH[p.weekdayIndex]}）${p.hour}:${p.minute}`,
+    display: `${p.year}/${pad2(p.month)}/${pad2(p.day)} ${p.hour}:${p.minute}（${WEEKDAYS_ZH[p.weekdayIndex]}）`,
     weekday: String(p.weekdayIndex),
     dayShift,
     isoDate: p.isoDate,
