@@ -56,7 +56,7 @@
         <td class="cell-title">
           <div class="title-primary">
             {{- if e.title_zh }}{{ e.title_zh | html.escape }}{{ else }}{{ e.title_ja | html.escape }}{{ end -}}
-            {{- if e.show_category_tag }}<span class="cat-tag">{{ e.category_label }}</span>{{ end -}}
+            {{- if e.show_category_tag }}<span class="cat-tag">{{ (e.category_tag_label ?? e.category_label) | html.escape }}</span>{{ end -}}
           </div>
           {{- if e.title_zh -}}
           <div class="title-secondary">{{ e.title_ja | html.escape }}</div>

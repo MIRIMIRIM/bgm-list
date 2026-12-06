@@ -48,6 +48,7 @@ REPLACE_GUARDED_COLUMNS = [
     ("official_site", "old_official_site", "replace_official_site"),
     ("official_twi", "old_official_twi", "replace_official_twi"),
     ("atype", "old_atype", "replace_atype"),
+    ("stream_platform", "old_stream_platform", "replace_stream_platform"),
 ]
 
 ALL_VERIFY_COLS = [
@@ -381,10 +382,16 @@ def apply_delete_plan(
                 old_tb = row["old_time_begin"]
                 keep_title = row.get("keep_title") or ""
                 if run:
-                    cur.execute(
-                        "DELETE FROM anime_list WHERE title = %(t)s AND time_begin = %(tb)s",
-                        {"t": title, "tb": old_tb},
-                    )
+                    if old_tb:
+                        cur.execute(
+                            "DELETE FROM anime_list WHERE title = %(t)s AND time_begin = %(tb)s",
+                            {"t": title, "tb": old_tb},
+                        )
+                    else:
+                        cur.execute(
+                            "DELETE FROM anime_list WHERE title = %(t)s AND (time_begin IS NULL OR time_begin = '')",
+                            {"t": title},
+                        )
                     if cur.rowcount == 1:
                         deleted += 1
                     else:

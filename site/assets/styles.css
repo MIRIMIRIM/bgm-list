@@ -478,6 +478,7 @@ body {
   background: var(--tag-bg);
   color: var(--tag-text);
   vertical-align: 1px;
+  white-space: nowrap;
 }
 
 .title-secondary {

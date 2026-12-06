@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from scripts.export_schedule import (  # noqa: E402
+    build_category_tag_label,
     build_meta_tags,
     classify_bucket,
     compute_actual_sort_key,
@@ -119,6 +120,24 @@ class ExportScheduleTests(unittest.TestCase):
                 {"label": "12话", "tone": "ep"},
             ],
         )
+        web_tags = build_meta_tags(
+            episode=12,
+            cour_type=None,
+            release_mode="binge",
+            broadcast_slot=None,
+            stream_platform="Netflix",
+            category="WEB",
+        )
+        self.assertEqual(
+            web_tags,
+            [
+                {"label": "一举放送", "tone": "binge"},
+                {"label": "12话", "tone": "ep"},
+            ],
+        )
+        self.assertEqual(build_category_tag_label("WEB", "Netflix"), "WEB · Netflix")
+        self.assertEqual(build_category_tag_label("WEB", None), "WEB")
+        self.assertEqual(build_category_tag_label("TVA", "Netflix"), "TV")
 
     def test_category_normalization(self) -> None:
         self.assertEqual(normalize_category("TVA"), "TVA")

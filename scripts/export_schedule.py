@@ -291,6 +291,14 @@ def format_datetime_zh(date_obj: dt.date, hour: int, minute: int) -> str:
     return f"{date_obj.year}/{date_obj.month:02d}/{date_obj.day:02d} {hour:02d}:{minute:02d}（{weekday}）"
 
 
+def build_category_tag_label(category: str, stream_platform: str | None) -> str:
+    base = CATEGORY_LABELS.get(category, category)
+    platform = normalize_text(stream_platform)
+    if category == "WEB" and platform:
+        return f"{base} · {platform}"
+    return base
+
+
 def build_meta_tags(
     *,
     episode: int | None,
@@ -298,6 +306,7 @@ def build_meta_tags(
     release_mode: str | None,
     broadcast_slot: str | None,
     stream_platform: str | None,
+    category: str | None = None,
 ) -> list[dict[str, str]]:
     tags: list[dict[str, str]] = []
     if cour_type and cour_type in COUR_TYPE_META:
@@ -312,7 +321,7 @@ def build_meta_tags(
     if slot:
         tags.append({"label": slot, "tone": "slot"})
     platform = normalize_text(stream_platform)
-    if platform:
+    if platform and category != "WEB":
         tags.append({"label": platform, "tone": "platform"})
     return tags
 
@@ -631,6 +640,7 @@ def export_site(
                 release_mode=release_mode,
                 broadcast_slot=broadcast_slot,
                 stream_platform=stream_platform,
+                category=category,
             )
         )
         note_text = normalize_text(broadcast_note)
@@ -640,6 +650,7 @@ def export_site(
             "anchor": f"item-{entry_id}",
             "category": category,
             "category_label": CATEGORY_LABELS.get(category, category),
+            "category_tag_label": build_category_tag_label(category, stream_platform),
             "show_category_tag": category != "TVA",
             "title_ja": title_ja,
             "title_zh": title_zh,
