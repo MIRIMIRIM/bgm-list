@@ -98,6 +98,28 @@ class BgmMatchTests(unittest.TestCase):
         self.assertEqual(proposals[1]["bgm_id"], 3)
         self.assertEqual(proposals[2]["bgm_id"], 5)
 
+    def test_stored_bgm_id_and_episode_extraction(self) -> None:
+        subjects = [
+            {
+                "id": 9999,
+                "name": "別名タイトル",
+                "name_cn": "测试存储ID",
+                "date": "2026-10-01",
+                "platform": 1,
+                "eps": 12,
+                "infobox": "",
+                "aliases": [],
+            }
+        ]
+        db_rows = [
+            ("完全不同的标题", None, None, "2026-10-01 23:00:00", None, "TVA", None, None, 9999, None),
+        ]
+        proposals, no_match = generate_proposals(db_rows, subjects)
+        self.assertEqual(len(no_match), 0)
+        self.assertEqual(proposals[0]["match"], "stored-id")
+        self.assertEqual(proposals[0]["new_bgm_id"], "")
+        self.assertEqual(proposals[0]["new_episode"], 12)
+
 
 if __name__ == "__main__":
     unittest.main()

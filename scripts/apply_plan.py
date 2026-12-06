@@ -35,11 +35,19 @@ EMPTY_GUARDED_COLUMNS: list[tuple[str, str, str]] = [
     ("episode", "new_episode", "int"),
     ("duration", "new_duration", "int"),
     ("comm", "new_comm", "text"),
+    ("cour_type", "new_cour_type", "enum"),
+    ("release_mode", "new_release_mode", "enum"),
+    ("broadcast_slot", "new_broadcast_slot", "text"),
+    ("stream_platform", "new_stream_platform", "text"),
+    ("broadcast_note", "new_broadcast_note", "text"),
+    ("bgm_id", "new_bgm_id", "int"),
+    ("syoboi_tid", "new_syoboi_tid", "int"),
 ]
 
 REPLACE_GUARDED_COLUMNS = [
     ("official_site", "old_official_site", "replace_official_site"),
     ("official_twi", "old_official_twi", "replace_official_twi"),
+    ("atype", "old_atype", "replace_atype"),
 ]
 
 ALL_VERIFY_COLS = [
@@ -55,6 +63,13 @@ ALL_VERIFY_COLS = [
     "episode",
     "duration",
     "comm",
+    "cour_type",
+    "release_mode",
+    "broadcast_slot",
+    "stream_platform",
+    "broadcast_note",
+    "bgm_id",
+    "syoboi_tid",
 ]
 
 
@@ -142,7 +157,7 @@ def apply_plan(
                         typed_val: Any = int(val) if col_type == "int" else val
                         empty_guard = (
                             f"{col} IS NULL"
-                            if col_type == "int"
+                            if col_type in ("int", "enum")
                             else f"({col} IS NULL OR {col} = '')"
                         )
                         sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND {empty_guard}"
@@ -232,7 +247,7 @@ def apply_plan(
                         want = (row.get(field) or "").strip()
                         is_empty = (
                             db_map[col] is None
-                            if col_type == "int"
+                            if col_type in ("int", "enum")
                             else not (db_map[col] or "").strip()
                         )
                         if want and is_empty:
@@ -275,7 +290,7 @@ def apply_plan(
                             skipped.append((title, f"{col}[tb-mismatch:{live['time_begin']}]", val, 0))
                         elif (
                             live[col] is not None
-                            if col_type == "int"
+                            if col_type in ("int", "enum")
                             else bool((live[col] or "").strip())
                         ):
                             skipped.append((title, f"{col}[non-empty]", val, 0))

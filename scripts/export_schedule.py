@@ -84,6 +84,7 @@ RELEASE_MODE_META: dict[str, tuple[str, str]] = {
     "binge": ("一举放送", "binge"),
     "batch": ("分批上线", "binge"),
     "daily": ("日更", "binge"),
+    "monthly": ("月更", "binge"),
 }
 
 WEEKDAY_FILTER_ORDER = [

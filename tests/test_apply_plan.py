@@ -136,8 +136,8 @@ class ApplyPlanTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             plan = Path(tmp) / "plan.tsv"
             plan.write_text(
-                "db_title\told_time_begin\tnew_episode\told_official_site\treplace_official_site\told_official_twi\treplace_official_twi\n"
-                "Demo\t2026-01-01\t1\texample.jp\thttps://example.jp\t2020/5/27\t__NULL__\n",
+                "db_title\told_time_begin\tnew_episode\tnew_cour_type\told_official_site\treplace_official_site\told_official_twi\treplace_official_twi\n"
+                "Demo\t2026-01-01\t1\t2cour\texample.jp\thttps://example.jp\t2020/5/27\t__NULL__\n",
                 encoding="utf-8-sig",
             )
             fake_rows = {
@@ -154,6 +154,7 @@ class ApplyPlanTests(unittest.TestCase):
                     "episode": 1,
                     "duration": None,
                     "comm": None,
+                    "cour_type": "2cour",
                 }
             }
             conn = FakeConn(fake_rows)
@@ -161,6 +162,7 @@ class ApplyPlanTests(unittest.TestCase):
                 ap.apply_plan(plan, Path("env.txt"), run=True)
             update_sqls = [sql for sql, _ in conn.cur.executed if sql.startswith("UPDATE")]
             self.assertTrue(any("episode IS NULL" in s and "episode = ''" not in s for s in update_sqls))
+            self.assertTrue(any("cour_type IS NULL" in s and "cour_type = ''" not in s for s in update_sqls))
             self.assertTrue(any("btrim(official_site) = %(old_v)s" in s for s in update_sqls))
             self.assertTrue(any("btrim(official_twi) = %(old_v)s" in s for s in update_sqls))
             twi_params = [p for sql, p in conn.cur.executed if "official_twi" in sql and sql.startswith("UPDATE")]

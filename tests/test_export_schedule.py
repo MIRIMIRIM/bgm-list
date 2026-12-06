@@ -107,7 +107,7 @@ class ExportScheduleTests(unittest.TestCase):
         split_tags = build_meta_tags(
             episode=12,
             cour_type="split_2cour_1",
-            release_mode=None,
+            release_mode="monthly",
             broadcast_slot=None,
             stream_platform=None,
         )
@@ -115,6 +115,7 @@ class ExportScheduleTests(unittest.TestCase):
             split_tags,
             [
                 {"label": "分割半年·上", "tone": "split"},
+                {"label": "月更", "tone": "binge"},
                 {"label": "12话", "tone": "ep"},
             ],
         )

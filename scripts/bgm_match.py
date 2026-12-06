@@ -34,6 +34,7 @@ SEASON_RE = re.compile(
 )
 SUBTITLE_SPLIT_RE = re.compile(r"[～〜~―ー\-－:：『「]")
 JP_DATE_RE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日")
+EP_INFOBOX_RE = re.compile(r"\|话数=\s*(\d+)")
 TB_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$")
 WD_NAMES = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
@@ -44,10 +45,12 @@ PROPOSAL_FIELDS = [
     "tv_scope",
     "match",
     "bgm_id",
+    "new_bgm_id",
     "bgm_name",
     "bgm_date",
     "weekday",
     "new_title_chi",
+    "new_episode",
     "new_time_begin_date",
     "new_official_site",
     "new_official_twi",
@@ -191,6 +194,12 @@ def load_anime_subjects(subject_file: Path) -> tuple[list[dict[str, Any]], int]:
             if obj.get("type") != 2:
                 continue
             infobox = obj.get("infobox") or ""
+            eps_raw = obj.get("eps")
+            eps = int(eps_raw) if isinstance(eps_raw, int) and eps_raw > 0 else None
+            if eps is None:
+                m_ep = EP_INFOBOX_RE.search(infobox)
+                if m_ep and int(m_ep.group(1)) > 0:
+                    eps = int(m_ep.group(1))
             subjects.append(
                 {
                     "id": obj["id"],
@@ -198,6 +207,7 @@ def load_anime_subjects(subject_file: Path) -> tuple[list[dict[str, Any]], int]:
                     "name_cn": obj.get("name_cn") or "",
                     "date": obj.get("date") or "",
                     "platform": obj.get("platform"),
+                    "eps": eps,
                     "infobox": infobox,
                     "aliases": extract_infobox_aliases(infobox),
                 }
@@ -355,10 +365,14 @@ def generate_proposals(
     subjects: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     primary_idx, alias_idx, head_idx, norm_list = build_subject_index(subjects)
+    by_id = {s["id"]: s for s in subjects}
     out: list[dict[str, Any]] = []
     no_match: list[dict[str, Any]] = []
 
-    for title, chi, eng, tb, _week, atype, site, twi in db_rows:
+    for raw_row in db_rows:
+        title, chi, eng, tb, _week, atype, site, twi = raw_row[:8]
+        db_bgm_id = raw_row[8] if len(raw_row) > 8 else None
+        db_episode = raw_row[9] if len(raw_row) > 9 else None
         chi = (chi or "").strip()
         eng = (eng or "").strip()
         site = (site or "").strip()
@@ -373,10 +387,12 @@ def generate_proposals(
             "tv_scope": 0 if atype_u in ("MOV", "OVA", "OAD") else 1,
             "match": "NONE",
             "bgm_id": "",
+            "new_bgm_id": "",
             "bgm_name": "",
             "bgm_date": "",
             "weekday": "",
             "new_title_chi": "",
+            "new_episode": "",
             "new_time_begin_date": "",
             "new_official_site": "",
             "new_official_twi": "",
@@ -384,8 +400,11 @@ def generate_proposals(
             "alts": "",
         }
 
-        cands = find_candidates(title, eng or None, subjects, primary_idx, alias_idx, head_idx, norm_list)
-        cands.sort(key=lambda item: rank_candidate(item, title, dbd, atype_u))
+        if db_bgm_id is not None and db_bgm_id in by_id:
+            cands = [(by_id[db_bgm_id], "stored-id")]
+        else:
+            cands = find_candidates(title, eng or None, subjects, primary_idx, alias_idx, head_idx, norm_list)
+            cands.sort(key=lambda item: rank_candidate(item, title, dbd, atype_u))
 
         if not cands:
             no_match.append(entry)
@@ -397,6 +416,7 @@ def generate_proposals(
         entry.update(
             match=mth,
             bgm_id=s["id"],
+            new_bgm_id="" if db_bgm_id == s["id"] else s["id"],
             bgm_name=s["name"],
             bgm_date=s["date"],
             weekday=info["weekday"],
@@ -411,6 +431,10 @@ def generate_proposals(
                 entry["new_title_chi"] = s["name_cn"]
             else:
                 entry["note"] += "bgm无中文名; "
+
+        bgm_eps = s.get("eps")
+        if db_episode is None and entry["tv_scope"] == 1 and isinstance(bgm_eps, int) and 1 <= bgm_eps <= 200:
+            entry["new_episode"] = bgm_eps
 
         bgm_iso = jp_date_to_iso(info["onair"]) or jp_date_to_iso(info["premiere"]) or s["date"]
         if tb_status in ("invalid-format", "invalid-date"):
@@ -468,7 +492,16 @@ def main() -> None:
         with conn.cursor() as cur:
             cur.execute(
                 """
-                SELECT title, title_chi, title_eng, time_begin, week, atype, official_site, official_twi
+                SELECT 1 FROM information_schema.columns
+                WHERE table_name = 'anime_list' AND column_name = 'bgm_id'
+                LIMIT 1
+                """
+            )
+            bgm_id_expr = "bgm_id" if cur.fetchone() is not None else "NULL::integer"
+            cur.execute(
+                f"""
+                SELECT title, title_chi, title_eng, time_begin, week, atype,
+                       official_site, official_twi, {bgm_id_expr}, episode
                 FROM anime_list
                 WHERE time_begin >= %s AND time_begin < %s
                 ORDER BY time_begin ASC, title ASC
@@ -490,13 +523,15 @@ def main() -> None:
         writer.writerows(proposals)
 
     n_chi = sum(1 for e in proposals if e["new_title_chi"])
+    n_ep = sum(1 for e in proposals if e["new_episode"])
+    n_bid = sum(1 for e in proposals if e["new_bgm_id"])
     n_tb = sum(1 for e in proposals if e["new_time_begin_date"])
     n_site = sum(1 for e in proposals if e["new_official_site"])
     n_twi = sum(1 for e in proposals if e["new_official_twi"])
     n_note = sum(1 for e in proposals if e["note"])
     print(
-        f"\nProposal -> {args.out}: rows={len(proposals)} new_chi={n_chi} "
-        f"new_tb_date={n_tb} site={n_site} twi={n_twi} need_review={n_note} no_match={len(no_match)}"
+        f"\nProposal -> {args.out}: rows={len(proposals)} bgm_id={n_bid} new_chi={n_chi} "
+        f"new_ep={n_ep} new_tb_date={n_tb} site={n_site} twi={n_twi} need_review={n_note} no_match={len(no_match)}"
     )
     if no_match:
         print("\n无匹配行:")
