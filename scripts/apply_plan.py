@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from db_config import connect_db  # noqa: E402
+from export_schedule import export_site  # noqa: E402
 
 EMPTY_GUARDED_COLUMNS: list[tuple[str, str, str]] = [
     ("title_chi", "new_title_chi", "text"),
@@ -119,12 +121,188 @@ def load_backup_titles(backup_json: Path) -> set[str]:
     return titles
 
 
+def parse_proposal_id_tokens(raw: str | None) -> tuple[dict[str, list[str]], list[str]]:
+    """Parse comma/whitespace-separated 'field:uuid' or 'uuid' tokens."""
+    by_field: dict[str, list[str]] = {}
+    unscoped: list[str] = []
+    if not raw:
+        return by_field, unscoped
+    for token in raw.replace(";", ",").replace(" ", ",").split(","):
+        tok = token.strip()
+        if not tok:
+            continue
+        if ":" in tok:
+            field_part, pid = tok.split(":", 1)
+            field_name = field_part.strip()
+            pid = pid.strip()
+            if field_name and pid:
+                by_field.setdefault(field_name, []).append(pid)
+        else:
+            unscoped.append(tok)
+    return by_field, unscoped
+
+
+def _normalize_db_scalar(val: Any) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, dt.date):
+        return val.isoformat()
+    return str(val).strip()
+
+
+def sync_anime_proposals_status(
+    cur: Any,
+    *,
+    approved_ids: list[str] | None = None,
+    rejected_ids: list[str] | None = None,
+    superseded_ids: list[str] | None = None,
+    decision_notes: dict[str, str] | None = None,
+    applied_fields_by_title: dict[str, dict[str, str]] | None = None,
+    inserted_titles: list[str] | None = None,
+    default_note: str | None = None,
+) -> dict[str, int]:
+    """Update feed_manager.anime_proposals statuses after apply_plan commits."""
+    cur.execute("SELECT to_regclass('feed_manager.anime_proposals')")
+    reg = cur.fetchone()
+    if not reg or reg[0] is None:
+        return {}
+
+    summary = {"approved": 0, "rejected": 0, "superseded": 0}
+    notes_map = decision_notes or {}
+
+    def apply_status(ids: list[str], target_status: str) -> None:
+        unique_ids = list(dict.fromkeys(i.strip() for i in ids if i and i.strip()))
+        if not unique_ids:
+            return
+        for pid in unique_ids:
+            note = notes_map.get(pid) or default_note or ""
+            cur.execute(
+                """
+                UPDATE feed_manager.anime_proposals
+                SET status = %(status)s,
+                    reviewed_at = now(),
+                    review_note = COALESCE(NULLIF(%(note)s, ''), review_note)
+                WHERE id = %(id)s::uuid
+                  AND status = 'pending'
+                """,
+                {"id": pid, "status": target_status, "note": note},
+            )
+            summary[target_status] += max(0, cur.rowcount)
+
+    # Order matters: explicit rejected/superseded first, then approved
+    apply_status(rejected_ids or [], "rejected")
+    apply_status(superseded_ids or [], "superseded")
+    apply_status(approved_ids or [], "approved")
+
+    for title, field_map in (applied_fields_by_title or {}).items():
+        for field_name, applied_val in field_map.items():
+            cur.execute(
+                """
+                UPDATE feed_manager.anime_proposals
+                SET status = CASE
+                        WHEN COALESCE(btrim(proposed_value), '') = %(applied_val)s THEN 'approved'
+                        ELSE 'superseded'
+                    END,
+                    reviewed_at = now(),
+                    review_note = COALESCE(NULLIF(%(note)s, ''), review_note)
+                WHERE status = 'pending'
+                  AND action = 'update'
+                  AND matched_anime_title = %(title)s
+                  AND field_name = %(field_name)s
+                RETURNING status
+                """,
+                {
+                    "title": title,
+                    "field_name": field_name,
+                    "applied_val": applied_val.strip(),
+                    "note": default_note or "",
+                },
+            )
+            for rec in cur.fetchall():
+                st = rec[0]
+                if st in summary:
+                    summary[st] += 1
+
+    unique_inserts = list(dict.fromkeys(t for t in (inserted_titles or []) if t))
+    if unique_inserts:
+        cur.execute(
+            """
+            UPDATE feed_manager.anime_proposals
+            SET status = 'approved',
+                reviewed_at = now(),
+                review_note = COALESCE(NULLIF(%(note)s, ''), review_note)
+            WHERE status = 'pending'
+              AND action = 'insert'
+              AND target_title = ANY(%(titles)s)
+            """,
+            {"titles": unique_inserts, "note": default_note or ""},
+        )
+        summary["approved"] += max(0, cur.rowcount)
+
+    return summary
+
+
+def apply_proposal_decisions(
+    decisions_path: Path | None,
+    env_path: Path,
+    *,
+    reject_ids: list[str] | None = None,
+    supersede_ids: list[str] | None = None,
+    approve_ids: list[str] | None = None,
+    run: bool = False,
+) -> dict[str, int]:
+    approved: list[str] = list(approve_ids or [])
+    rejected: list[str] = list(reject_ids or [])
+    superseded: list[str] = list(supersede_ids or [])
+    notes: dict[str, str] = {}
+
+    if decisions_path is not None:
+        for row in load_plan_rows(decisions_path):
+            raw_ids = (row.get("proposal_id") or row.get("proposal_ids") or "").strip()
+            status = (row.get("status") or row.get("resolution") or "").strip().lower()
+            note = (row.get("review_note") or row.get("reason") or "").strip()
+            _, ids = parse_proposal_id_tokens(raw_ids)
+            for pid in ids:
+                if note:
+                    notes[pid] = note
+                if status == "approved":
+                    approved.append(pid)
+                elif status == "rejected":
+                    rejected.append(pid)
+                elif status == "superseded":
+                    superseded.append(pid)
+
+    if not (approved or rejected or superseded):
+        return {}
+
+    if not run:
+        print(
+            f"[DRY-RUN PROPOSAL DECISIONS] approve={len(approved)}, "
+            f"reject={len(rejected)}, supersede={len(superseded)}"
+        )
+        return {"approved": len(approved), "rejected": len(rejected), "superseded": len(superseded)}
+
+    with connect_db(env_path, read_only=False) as conn:
+        with conn.cursor() as cur:
+            res = sync_anime_proposals_status(
+                cur,
+                approved_ids=approved,
+                rejected_ids=rejected,
+                superseded_ids=superseded,
+                decision_notes=notes,
+            )
+        conn.commit()
+    print(f"COMMITTED PROPOSAL DECISIONS: {res}")
+    return res
+
+
 def apply_plan(
     plan_path: Path,
     env_path: Path,
     *,
     run: bool = False,
     max_preview: int = 40,
+    reconcile_proposals: bool = False,
 ) -> dict[str, Any]:
     rows = load_plan_rows(plan_path)
     counts: dict[str, int] = {col: 0 for col, _, _ in EMPTY_GUARDED_COLUMNS}
@@ -133,6 +311,7 @@ def apply_plan(
     counts["time_begin"] = 0
 
     skipped: list[tuple[str, str, str, int]] = []
+    proposal_sync: dict[str, int] = {}
     planned_ops = 0
     previewed = 0
 
@@ -320,6 +499,56 @@ def apply_plan(
                                 )
                                 mismatches += 1
                 print(f"VERIFIED {len(rows)} plan rows: mismatches={mismatches}")
+                proposal_sync: dict[str, int] = {}
+                if reconcile_proposals and rows:
+                    approved_ids: list[str] = []
+                    superseded_ids: list[str] = []
+                    applied_fields_by_title: dict[str, dict[str, str]] = {}
+                    for row in rows:
+                        title = row["db_title"]
+                        db_map = verified_by_title.get(title)
+                        if db_map is None:
+                            continue
+                        by_field, unscoped = parse_proposal_id_tokens(row.get("proposal_ids"))
+                        _, sup_unscoped = parse_proposal_id_tokens(row.get("superseded_proposal_ids"))
+                        superseded_ids.extend(sup_unscoped)
+
+                        row_matched_fields: set[str] = set()
+                        new_tb = (row.get("new_time_begin") or "").strip()
+                        if new_tb and _normalize_db_scalar(db_map.get("time_begin")) == new_tb:
+                            row_matched_fields.add("time_begin")
+                            applied_fields_by_title.setdefault(title, {})["time_begin"] = new_tb
+                        for col, field, _ in EMPTY_GUARDED_COLUMNS:
+                            want = (row.get(field) or "").strip()
+                            if want and _normalize_db_scalar(db_map.get(col)) == want:
+                                row_matched_fields.add(col)
+                                applied_fields_by_title.setdefault(title, {})[col] = want
+                        for col, _, rep_field, _ in REPLACE_GUARDED_COLUMNS:
+                            want = (row.get(rep_field) or "").strip()
+                            if not want:
+                                continue
+                            expected = "" if want == "__NULL__" else want
+                            if _normalize_db_scalar(db_map.get(col)) == expected:
+                                row_matched_fields.add(col)
+                                applied_fields_by_title.setdefault(title, {})[col] = expected
+
+                        for f_name, pids in by_field.items():
+                            if f_name in row_matched_fields:
+                                approved_ids.extend(pids)
+                        if row_matched_fields:
+                            approved_ids.extend(unscoped)
+
+                    if approved_ids or superseded_ids or applied_fields_by_title:
+                        proposal_sync = sync_anime_proposals_status(
+                            cur,
+                            approved_ids=approved_ids,
+                            superseded_ids=superseded_ids,
+                            applied_fields_by_title=applied_fields_by_title,
+                            default_note=f"applied via {plan_path.name}",
+                        )
+                        conn.commit()
+                        if proposal_sync:
+                            print(f"SYNCED anime_proposals: {proposal_sync}")
             else:
                 for row in rows:
                     title = row["db_title"]
@@ -407,7 +636,12 @@ def apply_plan(
         if len(skipped) > 20:
             print(f"  ... ({len(skipped) - 20} more skipped items)")
 
-    return {"counts": counts, "planned_ops": planned_ops, "skipped": skipped}
+    return {
+        "counts": counts,
+        "planned_ops": planned_ops,
+        "skipped": skipped,
+        "proposal_sync": proposal_sync,
+    }
 
 
 def apply_delete_plan(
@@ -504,6 +738,7 @@ def apply_insert_plan(
     run: bool = False,
     confirm_insert: bool = False,
     max_preview: int = 40,
+    reconcile_proposals: bool = False,
 ) -> dict[str, Any]:
     rows = load_plan_rows(insert_plan_path)
     if run and not confirm_insert:
@@ -511,6 +746,7 @@ def apply_insert_plan(
 
     inserted = 0
     skipped: list[tuple[str, str]] = []
+    proposal_sync: dict[str, int] = {}
     previewed = 0
 
     def emit_preview(line: str) -> None:
@@ -602,6 +838,28 @@ def apply_insert_plan(
                     present = {r[0] for r in cur.fetchall()}
                     missing = [r["title"] for r in valid_records if r["title"] not in present]
                     print(f"VERIFIED INSERTS: present={len(present)}/{len(valid_records)}, missing={len(missing)}")
+                    if reconcile_proposals and present:
+                        ins_approved: list[str] = []
+                        ins_superseded: list[str] = []
+                        for row in rows:
+                            t = (row.get("title") or "").strip()
+                            if t in present:
+                                by_field, unscoped = parse_proposal_id_tokens(row.get("proposal_ids"))
+                                ins_approved.extend(unscoped)
+                                for pids in by_field.values():
+                                    ins_approved.extend(pids)
+                                _, sup_ids = parse_proposal_id_tokens(row.get("superseded_proposal_ids"))
+                                ins_superseded.extend(sup_ids)
+                        proposal_sync = sync_anime_proposals_status(
+                            cur,
+                            approved_ids=ins_approved,
+                            superseded_ids=ins_superseded,
+                            inserted_titles=sorted(present),
+                            default_note=f"inserted via {insert_plan_path.name}",
+                        )
+                        conn.commit()
+                        if proposal_sync:
+                            print(f"SYNCED insert anime_proposals: {proposal_sync}")
             else:
                 for rec in valid_records:
                     inserted += 1
@@ -623,7 +881,7 @@ def apply_insert_plan(
         if len(skipped) > 20:
             print(f"  ... ({len(skipped) - 20} more skipped items)")
 
-    return {"inserted": inserted, "planned": len(rows), "skipped": skipped}
+    return {"inserted": inserted, "planned": len(rows), "skipped": skipped, "proposal_sync": proposal_sync}
 
 
 def main() -> None:
@@ -650,29 +908,102 @@ def main() -> None:
         default=40,
         help="Max dry-run preview lines per plan (0 for unlimited)",
     )
+    parser.add_argument(
+        "--proposal-decisions",
+        type=Path,
+        default=None,
+        help="Optional TSV with columns (proposal_id, status=approved|rejected|superseded, review_note)",
+    )
+    parser.add_argument(
+        "--reject-proposals",
+        nargs="*",
+        default=[],
+        help="Explicit proposal UUIDs to mark status='rejected' when --run is passed",
+    )
+    parser.add_argument(
+        "--supersede-proposals",
+        nargs="*",
+        default=[],
+        help="Explicit proposal UUIDs to mark status='superseded' when --run is passed",
+    )
+    parser.add_argument(
+        "--no-sync-proposals",
+        action="store_true",
+        help="Skip writing back feed_manager.anime_proposals statuses after --run",
+    )
+    parser.add_argument(
+        "--site-dir",
+        type=Path,
+        default=Path("site"),
+        help="Lunet site directory for refreshing watchlist.json after --run",
+    )
+    parser.add_argument(
+        "--refresh-watchlist",
+        action="store_true",
+        help="Always re-export site/watchlist.json after --run even if 0 DB mutations occurred",
+    )
+    parser.add_argument(
+        "--no-refresh-watchlist",
+        action="store_true",
+        help="Do not automatically re-export site/watchlist.json after --run",
+    )
     args = parser.parse_args()
 
-    if args.plan is None and args.delete_plan is None and args.insert_plan is None:
+    has_decision_ops = bool(
+        args.proposal_decisions is not None or args.reject_proposals or args.supersede_proposals
+    )
+    if (
+        args.plan is None
+        and args.delete_plan is None
+        and args.insert_plan is None
+        and not has_decision_ops
+    ):
         args.plan = Path("work/update_plan.tsv")
 
+    mutations = 0
     if args.plan is not None:
-        apply_plan(args.plan, args.env, run=args.run, max_preview=args.max_preview)
+        res = apply_plan(
+            args.plan,
+            args.env,
+            run=args.run,
+            max_preview=args.max_preview,
+            reconcile_proposals=not args.no_sync_proposals,
+        )
+        mutations += sum(res["counts"].values())
     if args.insert_plan is not None:
-        apply_insert_plan(
+        res = apply_insert_plan(
             args.insert_plan,
             args.env,
             run=args.run,
             confirm_insert=args.confirm_insert,
             max_preview=args.max_preview,
+            reconcile_proposals=not args.no_sync_proposals,
         )
+        mutations += res["inserted"]
     if args.delete_plan is not None:
-        apply_delete_plan(
+        res = apply_delete_plan(
             args.delete_plan,
             args.env,
             backup_json=args.backup_json,
             run=args.run,
             confirm_delete=args.confirm_delete,
         )
+        mutations += res["deleted"]
+    if has_decision_ops:
+        apply_proposal_decisions(
+            args.proposal_decisions,
+            args.env,
+            reject_ids=args.reject_proposals,
+            supersede_ids=args.supersede_proposals,
+            run=args.run,
+        )
+    if (
+        args.run
+        and not args.no_refresh_watchlist
+        and args.site_dir.exists()
+        and (mutations > 0 or args.refresh_watchlist)
+    ):
+        export_site(args.env, args.site_dir)
 
 
 if __name__ == "__main__":
