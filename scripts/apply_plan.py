@@ -52,6 +52,8 @@ REPLACE_GUARDED_COLUMNS: list[tuple[str, str, str, str]] = [
     ("atype", "old_atype", "replace_atype", "text"),
     ("stream_platform", "old_stream_platform", "replace_stream_platform", "text"),
     ("episode", "old_episode", "replace_episode", "int"),
+    ("web", "old_web", "replace_web", "date"),
+    ("disc_release", "old_disc_release", "replace_disc_release", "date"),
 ]
 
 INSERT_COLUMNS: list[tuple[str, str]] = [
@@ -204,6 +206,10 @@ def apply_plan(
                             target_val: Any = None if new_val == "__NULL__" else int(new_val)
                             old_typed: Any = int(old_val)
                             sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND {col} = %(old_v)s"
+                        elif col_type == "date":
+                            target_val = None if new_val == "__NULL__" else new_val
+                            old_typed = old_val
+                            sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND {col} = %(old_v)s::date"
                         else:
                             target_val = None if new_val == "__NULL__" else new_val
                             old_typed = old_val
@@ -286,7 +292,7 @@ def apply_plan(
                     for col, _, rep_field, col_type in REPLACE_GUARDED_COLUMNS:
                         want = (row.get(rep_field) or "").strip()
                         if want == "__NULL__":
-                            is_non_null = db_map[col] is not None if col_type == "int" else bool((db_map[col] or "").strip())
+                            is_non_null = db_map[col] is not None if col_type in ("int", "date") else bool((db_map[col] or "").strip())
                             if is_non_null:
                                 print(
                                     f"!! VERIFY NOT-NULL {col} for {title}: "
@@ -297,7 +303,11 @@ def apply_plan(
                             matched = (
                                 db_map[col] == int(want)
                                 if col_type == "int"
-                                else (db_map[col] or "").strip() == want
+                                else (
+                                    str(db_map[col] or "") == want
+                                    if col_type == "date"
+                                    else (db_map[col] or "").strip() == want
+                                )
                             )
                             if not matched:
                                 print(
@@ -351,7 +361,11 @@ def apply_plan(
                             and (
                                 live[col] == int(old_val)
                                 if col_type == "int"
-                                else (live[col] or "").strip() == old_val
+                                else (
+                                    str(live[col] or "") == old_val
+                                    if col_type == "date"
+                                    else (live[col] or "").strip() == old_val
+                                )
                             )
                         )
                         if live is None:
