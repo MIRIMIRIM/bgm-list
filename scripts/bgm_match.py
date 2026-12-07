@@ -34,8 +34,18 @@ SEASON_RE = re.compile(
 )
 SUBTITLE_SPLIT_RE = re.compile(r"[～〜~―ー\-－:：『「]")
 JP_DATE_RE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日")
+JP_MONTH_RE = re.compile(r"(\d{4})年(\d{1,2})月")
+JP_SEASON_RE = re.compile(r"(\d{4})年?\s*([冬春夏秋])")
+JP_YEAR_RE = re.compile(r"(\d{4})年")
+SEASON_TO_PLACEHOLDER_MM = {"冬": "01", "春": "04", "夏": "07", "秋": "10"}
 EP_INFOBOX_RE = re.compile(r"\|话数=\s*(\d+)")
 TB_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$")
+def build_tba_sql_clause(min_year: int | None = None) -> str:
+    yr = min_year if min_year is not None else dt.date.today().year
+    return (
+        f"(time_begin LIKE '2099-%%' OR "
+        f"(time_begin >= '{yr:04d}-12-31' AND time_begin LIKE '%%-12-31' AND length(time_begin) = 10))"
+    )
 WD_NAMES = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
 PROPOSAL_FIELDS = [
@@ -166,6 +176,28 @@ def jp_date_to_iso(txt: str | None) -> str:
         return ""
 
 
+def jp_fuzzy_placeholder(txt: str | None, *, current_year: int | None = None) -> str:
+    """Extract YYYY-MM-31 or YYYY-12-31 placeholder from partial Japanese dates like '2027年4月' or '2027年春'."""
+    raw = txt or ""
+    m_mo = JP_MONTH_RE.search(raw)
+    if m_mo:
+        y, mo = int(m_mo.group(1)), int(m_mo.group(2))
+        if 2018 <= y <= 2050 and 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}-31"
+    m_se = JP_SEASON_RE.search(raw)
+    if m_se:
+        y = int(m_se.group(1))
+        if 2018 <= y <= 2050:
+            return f"{y:04d}-{SEASON_TO_PLACEHOLDER_MM[m_se.group(2)]}-31"
+    if current_year == 2099:
+        m_yr = JP_YEAR_RE.search(raw)
+        if m_yr:
+            y = int(m_yr.group(1))
+            if 2018 <= y <= 2050:
+                return f"{y:04d}-12-31"
+    return ""
+
+
 def classify_db_time_begin(tb: str | None) -> tuple[str, dt.date | None]:
     raw = (tb or "").strip()
     m = TB_RE.match(raw)
@@ -208,6 +240,8 @@ def load_anime_subjects(subject_file: Path) -> tuple[list[dict[str, Any]], int]:
                     "date": obj.get("date") or "",
                     "platform": obj.get("platform"),
                     "eps": eps,
+                    "nsfw": bool(obj.get("nsfw")),
+                    "meta_tags": obj.get("meta_tags") or [],
                     "infobox": infobox,
                     "aliases": extract_infobox_aliases(infobox),
                 }
@@ -341,11 +375,17 @@ def rank_candidate(
         base = float(re.sub(r"^fuzzy", "", mth) or 0.0)
 
     # Upcoming Bangumi entries often have empty date until airdate is announced;
-    # do not penalize them as harshly as entries from years ago.
+    # for 2099 TBA rows, penalize pre-2020 historical entries so remakes/sequels don't match ancient works.
     date_penalty = 8.0
-    if db_date and s["date"]:
+    if db_date and db_date.year < 2099 and s["date"]:
         try:
             date_penalty = min(abs((dt.date.fromisoformat(s["date"]) - db_date).days), 400) / 10.0
+        except ValueError:
+            pass
+    elif db_date and db_date.year >= 2099 and s["date"]:
+        try:
+            sy = int(s["date"][:4])
+            date_penalty = 2.0 if sy >= 2024 else (12.0 if sy >= 2018 else 30.0)
         except ValueError:
             pass
 
@@ -437,19 +477,41 @@ def generate_proposals(
             entry["new_episode"] = bgm_eps
 
         bgm_iso = jp_date_to_iso(info["onair"]) or jp_date_to_iso(info["premiere"]) or s["date"]
+        if not bgm_iso and tb_status == "placeholder-date" and dbd:
+            bgm_iso = jp_fuzzy_placeholder(
+                info["onair"] or info["premiere"],
+                current_year=dbd.year,
+            )
         if tb_status in ("invalid-format", "invalid-date"):
             entry["new_time_begin_date"] = bgm_iso
             entry["note"] += f"time_begin原值非法({tb_status}); "
         elif tb_status in ("date-only", "placeholder-date"):
             if bgm_iso and bgm_iso != (dbd.isoformat() if dbd else ""):
-                entry["new_time_begin_date"] = bgm_iso
-                if tb_status == "date-only" and dbd:
-                    try:
-                        diff_days = abs((dt.date.fromisoformat(bgm_iso) - dbd).days)
-                        if diff_days > 30:
-                            entry["note"] += f"日期相差{diff_days}天(db={dbd.isoformat()},bgm={bgm_iso}),需复核; "
-                    except ValueError:
-                        pass
+                is_ancient_false_hit = (
+                    tb_status == "placeholder-date"
+                    and mth not in ("stored-id", "exact")
+                    and bgm_iso < "2018-01-01"
+                )
+                if is_ancient_false_hit:
+                    entry["note"] += f"忽略过旧候选日期({bgm_iso}); "
+                elif tb_status == "placeholder-date" and dbd and dbd.year >= 2099:
+                    entry["new_time_begin_date"] = bgm_iso
+                    entry["note"] += "TBA定档转正; "
+                elif tb_status == "placeholder-date" and dbd and dbd.month == 12 and not bgm_iso.endswith("-12-31"):
+                    if mth not in ("stored-id", "exact") and bgm_iso[:4] < str(dbd.year):
+                        entry["note"] += f"候选年份早于占位年({bgm_iso}),需人工确认; "
+                    else:
+                        entry["new_time_begin_date"] = bgm_iso
+                        entry["note"] += "TBA年份定档细化; "
+                elif not bgm_iso.endswith("-31"):
+                    entry["new_time_begin_date"] = bgm_iso
+                    if tb_status == "date-only" and dbd:
+                        try:
+                            diff_days = abs((dt.date.fromisoformat(bgm_iso) - dbd).days)
+                            if diff_days > 30:
+                                entry["note"] += f"日期相差{diff_days}天(db={dbd.isoformat()},bgm={bgm_iso}),需复核; "
+                        except ValueError:
+                            pass
         else:
             if dbd and bgm_iso and dbd.isoformat() != bgm_iso:
                 entry["note"] += f"日期不一致(db={dbd.isoformat()},bgm={bgm_iso}),需人工判断; "
@@ -481,6 +543,7 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--env", type=Path, default=Path("env.txt"))
     parser.add_argument("--out", type=Path, default=Path("work/bgm_proposal.tsv"))
+    parser.add_argument("--include-tba", action="store_true", help="Also scan TBA/year-placeholder rows (2099-%% or YYYY-12-31)")
     parser.add_argument("--refresh", action="store_true", help="Force re-download latest Bangumi Archive")
     args = parser.parse_args()
 
@@ -498,18 +561,19 @@ def main() -> None:
                 """
             )
             bgm_id_expr = "bgm_id" if cur.fetchone() is not None else "NULL::integer"
+            tba_or = f" OR {build_tba_sql_clause()}" if args.include_tba else ""
             cur.execute(
                 f"""
                 SELECT title, title_chi, title_eng, time_begin, week, atype,
                        official_site, official_twi, {bgm_id_expr}, episode
                 FROM anime_list
-                WHERE time_begin >= %s AND time_begin < %s
+                WHERE (time_begin >= %s AND time_begin < %s){tba_or}
                 ORDER BY time_begin ASC, title ASC
                 """,
                 (args.time1, args.time2),
             )
             db_rows = cur.fetchall()
-    print(f"DB rows in [{args.time1}, {args.time2}): {len(db_rows)}")
+    print(f"DB rows in [{args.time1}, {args.time2}){' + TBA' if args.include_tba else ''}: {len(db_rows)}")
 
     subjects, n_lines = load_anime_subjects(subject_file)
     print(f"Scanned {n_lines} lines, anime subjects (type=2): {len(subjects)}")

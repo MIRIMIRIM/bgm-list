@@ -24,7 +24,12 @@ export const meta = {
     },
     include_syoboi: {
       type: "boolean",
-      description: "是否同时调用 cal.syoboi.jp/db.php 交叉验证集数并提取档期/半年/一举线索。",
+      description: "是否同时调用 cal.syoboi.jp/db.php（含 ProgLookup 30h 首播时间）交叉验证集数并提取档期/半年/一举线索。",
+      default: true,
+    },
+    include_tba: {
+      type: "boolean",
+      description: "是否顺带扫描 TBA（2099-12-31 / YYYY-12-31）条目，检测已定档转正项。",
       default: true,
     },
     dump: {
@@ -60,6 +65,7 @@ if (!DATE_RE.test(time1) || !DATE_RE.test(time2)) {
 
 const refresh = Boolean(args.refresh ?? meta.params.refresh.default);
 const includeSyoboi = Boolean(args.include_syoboi ?? meta.params.include_syoboi.default);
+const includeTba = Boolean(args.include_tba ?? meta.params.include_tba.default);
 const dumpArg = String(args.dump ?? meta.params.dump.default).trim();
 const outPath = String(args.out ?? meta.params.out.default).trim() || "work/bgm_proposal.tsv";
 const syoboiOutPath = String(args.syoboi_out ?? meta.params.syoboi_out.default).trim() || "work/syoboi_proposal.tsv";
@@ -124,6 +130,9 @@ const matchOutput = await step("match", async () => {
     "--out",
     psQuote(outPath),
   ];
+  if (includeTba) {
+    parts.push("--include-tba");
+  }
   if (subjectPath) {
     parts.push("--dump", psQuote(subjectPath));
   }
@@ -150,6 +159,9 @@ const syoboiOutput = await step("syoboi", async () => {
     "--out",
     psQuote(syoboiOutPath),
   ];
+  if (includeTba) {
+    parts.push("--include-tba");
+  }
   const res = await tools.shell_command({ command: parts.join(" ") });
   const text = commandText(res);
   if (commandExitCode(res) !== 0) {
@@ -178,6 +190,7 @@ return step("report", async () => {
   const needReview = rows.filter((r) => r.note);
 
   const epConflicts = [];
+  const syoboiTimes = [];
   let epBothAgree = 0;
   let syoboiSlots = 0;
   let syoboiTids = 0;
@@ -186,6 +199,14 @@ return step("report", async () => {
     if (!sr) continue;
     if (sr.new_syoboi_tid) syoboiTids += 1;
     if (sr.slot_hint) syoboiSlots += 1;
+    if (sr.new_time_begin) {
+      syoboiTimes.push({
+        db_title: r.db_title,
+        old_tb: r.old_time_begin,
+        new_tb: sr.new_time_begin,
+        ch: sr.prog_first_ch || sr.syoboi_first_ch || "",
+      });
+    }
     const bgmEp = r.new_episode ? Number(r.new_episode) : null;
     const syEp = sr.new_episode ? Number(sr.new_episode) : null;
     if (bgmEp && syEp) {
@@ -217,6 +238,7 @@ return step("report", async () => {
     new_official_site: count((r) => Boolean(r.new_official_site)),
     new_official_twi: count((r) => Boolean(r.new_official_twi)),
     new_syoboi_tid: syoboiTids,
+    syoboi_prog_times: syoboiTimes.length,
     syoboi_slots: syoboiSlots,
     non_exact: nonExact.length,
     no_match: noMatch.length,
@@ -228,8 +250,15 @@ return step("report", async () => {
     "",
     `- Bangumi 提案：[${outPath}](${outPath})${includeSyoboi ? ` · Syoboi 提案：[${syoboiOutPath}](${syoboiOutPath})` : ""}`,
     `- 总条目：**${summary.total}** · 补 \`bgm_id\` **+${summary.new_bgm_id}** · 补中文名 **+${summary.new_title_chi}** · 补集数 **+${summary.new_episode}**（双源一致 **${summary.ep_both_agree}** / 冲突 **${summary.ep_conflicts}**）· 补日期 **+${summary.new_time_begin_date}** · 补官网 **+${summary.new_official_site}** · 补官 X **+${summary.new_official_twi}**`,
-    `- Syoboi 补充：\`syoboi_tid\` **+${summary.new_syoboi_tid}** · TV 档期线索 **${summary.syoboi_slots}** · 未匹配：**${summary.no_match}** · 非精确匹配：**${summary.non_exact}** · 有备注需复核：**${summary.need_review}**`,
+    `- Syoboi 补充：\`syoboi_tid\` **+${summary.new_syoboi_tid}** · ProgLookup 30h 首播时间 **+${summary.syoboi_prog_times}** · TV 档期线索 **${summary.syoboi_slots}** · 未匹配：**${summary.no_match}** · 非精确匹配：**${summary.non_exact}** · 有备注需复核：**${summary.need_review}**`,
   ];
+
+  if (syoboiTimes.length > 0) {
+    md.push("", "### Syoboi ProgLookup 拟补全精确首播时间（30h JST）", "", "| 作品 | 原时间 | 提案 30h 时间 | 最速台 |", "| --- | --- | --- | --- |");
+    for (const t of syoboiTimes) {
+      md.push(`| ${escapeCell(t.db_title)} | \`${escapeCell(t.old_tb)}\` | \`${escapeCell(t.new_tb)}\` | ${escapeCell(t.ch)} |`);
+    }
+  }
 
   if (epConflicts.length > 0) {
     md.push("", "### 集数双源冲突（Bangumi ≠ Syoboi，请人工确认）", "", "| 作品 | Bangumi 集数 | Syoboi 集数 | 放送跨度 | 最速台 |", "| --- | ---: | ---: | --- | --- |");

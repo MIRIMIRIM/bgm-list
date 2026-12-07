@@ -25,7 +25,13 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bgm_match import loose_title, norm_title, season_norm_title  # noqa: E402
+from bgm_match import (  # noqa: E402
+    build_tba_sql_clause,
+    classify_db_time_begin,
+    loose_title,
+    norm_title,
+    season_norm_title,
+)
 from db_config import connect_db  # noqa: E402
 
 SYOBOI_DB_URL = "https://cal.syoboi.jp/db.php"
@@ -33,6 +39,8 @@ DEFAULT_CACHE_DIR = Path(".cache/syoboi")
 USER_AGENT = "bgm-list-syoboi-sync/1.0 (+https://github.com/MIRIMIRIM/bgm-list)"
 
 SUBTITLE_LINE_RE = re.compile(r"^\*(\d+)\*")
+PROG_STTIME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})$")
+PROG_SKIP_COMMENT_RE = re.compile(r"再放送|リピート|先行上映|舞台挨拶|振り返り")
 
 KNOWN_TV_SLOTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"ノイタミナ|noitaminA", re.I), "ノイタミナ"),
@@ -66,6 +74,9 @@ PROPOSAL_FIELDS = [
     "syoboi_title",
     "syoboi_span",
     "syoboi_first_ch",
+    "prog_first_30h",
+    "prog_first_ch",
+    "new_time_begin",
     "db_episode",
     "new_episode",
     "cour_hint",
@@ -101,6 +112,117 @@ def parse_title_items(root: ET.Element) -> list[dict[str, str]]:
         if rec.get("TID"):
             items.append(rec)
     return items
+
+
+def parse_prog_items(root: ET.Element) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+    for el in root.findall("./ProgItems/ProgItem"):
+        rec: dict[str, str] = {}
+        for child in el:
+            rec[child.tag] = (child.text or "").strip()
+        if rec.get("TID") and rec.get("StTime"):
+            items.append(rec)
+    return items
+
+
+def to_30h_jst(st_time: str) -> str:
+    """Convert 24h JST 'YYYY-MM-DD HH:MM:SS' to anime 30h format (00:00-05:59 -> prev day 24:00-29:59)."""
+    m = PROG_STTIME_RE.match((st_time or "").strip())
+    if not m:
+        return ""
+    year, month, day, hour, minute, sec = map(int, m.groups())
+    base = dt.date(year, month, day)
+    if hour < 6:
+        base = base - dt.timedelta(days=1)
+        hour += 24
+    return f"{base.isoformat()} {hour:02d}:{minute:02d}:{sec:02d}"
+
+
+def pick_fastest_premiere(
+    progs: list[dict[str, str]],
+    channels: dict[str, str] | None = None,
+) -> tuple[str, str, str]:
+    """Select the earliest non-deleted, non-rerun Episode 1 broadcast in 30h JST format.
+
+    Returns (time_30h, channel_name, note).
+    """
+    valid: list[tuple[str, int, dict[str, str]]] = []
+    for p in progs:
+        if p.get("Deleted") == "1":
+            continue
+        if (p.get("Count") or "1") != "1":
+            continue
+        try:
+            flag = int(p.get("Flag") or "0")
+        except ValueError:
+            flag = 0
+        if flag & 8:  # 再 (rerun)
+            continue
+        comment = p.get("ProgComment") or ""
+        if PROG_SKIP_COMMENT_RE.search(comment):
+            continue
+        st = (p.get("StTime") or "").strip()
+        if not PROG_STTIME_RE.match(st):
+            continue
+        # Prefer Flag&2 (新) slightly when exact same StTime
+        is_new_rank = 0 if (flag & 2) else 1
+        valid.append((st, is_new_rank, p))
+
+    if not valid:
+        return "", "", ""
+
+    valid.sort(key=lambda x: (x[0], x[1], int(x[2].get("ChID") or "99999")))
+    earliest_st, _, best = valid[0]
+    time_30h = to_30h_jst(earliest_st)
+    ch_id = best.get("ChID") or ""
+    ch_name = (channels or {}).get(ch_id) or (f"ChID:{ch_id}" if ch_id else "")
+    extra = ""
+    if best.get("ProgComment"):
+        extra = f"prog_comment={best['ProgComment']}"
+    return time_30h, ch_name, extra
+
+
+def sync_channels(cache_dir: Path, *, refresh_full: bool = False) -> dict[str, str]:
+    """Load or fetch Syoboi ChID -> ChName map cached in .cache/syoboi/channels.json."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    ch_path = cache_dir / "channels.json"
+    if ch_path.exists() and not refresh_full:
+        return json.loads(ch_path.read_text(encoding="utf-8"))
+
+    root = fetch_syoboi_xml({"Command": "ChLookup"})
+    channels: dict[str, str] = {}
+    for el in root.findall("./ChItems/ChItem"):
+        cid = (el.findtext("ChID") or "").strip()
+        cname = (el.findtext("ChName") or "").strip()
+        if cid and cname:
+            channels[cid] = cname
+    ch_path.write_text(json.dumps(channels, ensure_ascii=False, indent=1), encoding="utf-8")
+    return channels
+
+
+def fetch_episode1_programs(
+    tids: list[int],
+    *,
+    batch_size: int = 50,
+    delay_sec: float = 0.5,
+) -> dict[int, list[dict[str, str]]]:
+    """Fetch Episode 1 (Count=1) broadcast programs via Syoboi ProgLookup."""
+    by_tid: dict[int, list[dict[str, str]]] = {}
+    unique_tids = sorted(set(tids))
+    for i in range(0, len(unique_tids), batch_size):
+        chunk = unique_tids[i : i + batch_size]
+        root = fetch_syoboi_xml(
+            {
+                "Command": "ProgLookup",
+                "TID": ",".join(str(t) for t in chunk),
+                "Count": "1",
+            }
+        )
+        for item in parse_prog_items(root):
+            by_tid.setdefault(int(item["TID"]), []).append(item)
+        if i + batch_size < len(unique_tids) and delay_sec > 0:
+            time.sleep(delay_sec)
+    return by_tid
 
 
 def count_episodes_from_subtitles(subtitles_text: str | None) -> int | None:
@@ -309,6 +431,16 @@ def main() -> None:
     parser.add_argument("--prefix", type=str, default="", help="Filter DB time_begin prefix (e.g. 2027-01 or 2026-)")
     parser.add_argument("--time1", type=str, default="", help="Start date inclusive (YYYY-MM-DD)")
     parser.add_argument("--time2", type=str, default="", help="End date exclusive (YYYY-MM-DD)")
+    parser.add_argument(
+        "--include-tba",
+        action="store_true",
+        help="Also include TBA/year-placeholder rows (2099-%% or YYYY-12-31) when filtering by range",
+    )
+    parser.add_argument(
+        "--no-prog-lookup",
+        action="store_true",
+        help="Skip ProgLookup Episode 1 fastest 30h broadcast time extraction",
+    )
     parser.add_argument("--refresh-full", action="store_true", help="Force full TID=* title index refresh")
     parser.add_argument("--offline-index", action="store_true", help="Use cached titles_index.json without syncing")
     args = parser.parse_args()
@@ -319,16 +451,25 @@ def main() -> None:
     else:
         titles_index = sync_title_index(args.cache_dir, refresh_full=args.refresh_full)
 
+    channels: dict[str, str] = {}
+    if not args.no_prog_lookup:
+        ch_path = args.cache_dir / "channels.json"
+        if args.offline_index and ch_path.exists():
+            channels = json.loads(ch_path.read_text(encoding="utf-8"))
+        elif not args.offline_index:
+            channels = sync_channels(args.cache_dir, refresh_full=args.refresh_full)
+
     exact_map, season_map = build_title_lookup_map(titles_index)
 
     with connect_db(args.env, read_only=True) as conn:
         with conn.cursor() as cur:
+            tba_or = f" OR {build_tba_sql_clause()}" if args.include_tba else ""
             if args.time1 and args.time2:
                 cur.execute(
-                    """
+                    f"""
                     SELECT title, time_begin, atype, episode, syoboi_tid
                     FROM anime_list
-                    WHERE time_begin >= %s AND time_begin < %s
+                    WHERE ((time_begin >= %s AND time_begin < %s){tba_or})
                       AND coalesce(atype, '') NOT IN ('MOV', 'OVA', 'OAD')
                     ORDER BY time_begin, title
                     """,
@@ -336,10 +477,11 @@ def main() -> None:
                 )
             elif args.prefix:
                 cur.execute(
-                    """
+                    f"""
                     SELECT title, time_begin, atype, episode, syoboi_tid
                     FROM anime_list
-                    WHERE time_begin LIKE %s AND coalesce(atype, '') NOT IN ('MOV', 'OVA', 'OAD')
+                    WHERE (time_begin LIKE %s{tba_or})
+                      AND coalesce(atype, '') NOT IN ('MOV', 'OVA', 'OAD')
                     ORDER BY time_begin, title
                     """,
                     (f"{args.prefix}%",),
@@ -365,8 +507,15 @@ def main() -> None:
             tids_to_fetch.append(tid)
 
     details = fetch_title_details(tids_to_fetch) if tids_to_fetch else {}
+    progs_by_tid = (
+        fetch_episode1_programs(tids_to_fetch)
+        if (tids_to_fetch and not args.no_prog_lookup)
+        else {}
+    )
 
     out_rows: list[dict[str, str]] = []
+    n_prog_time = 0
+    n_new_tb = 0
     for (db_title, tb, atype, db_ep, existing_tid), tid, mtype in matched:
         det = details.get(tid) if tid is not None else None
         if not det:
@@ -389,6 +538,28 @@ def main() -> None:
         ep_count = count_episodes_from_subtitles(det.get("SubTitles"))
         hints = infer_broadcast_hints(det.get("Comment"), det.get("FirstCh"), span, title=db_title)
 
+        prog_30h, prog_ch, prog_extra = pick_fastest_premiere(progs_by_tid.get(tid, []), channels)
+        if prog_30h:
+            n_prog_time += 1
+
+        tb_status, _ = classify_db_time_begin(tb)
+        new_tb = ""
+        notes: list[str] = []
+        if prog_30h:
+            if tb_status in ("date-only", "placeholder-date", "invalid-format", "invalid-date"):
+                new_tb = prog_30h
+                n_new_tb += 1
+            elif (tb or "").strip() != prog_30h:
+                notes.append(f"time_diff(db={tb},sy={prog_30h})")
+        elif tb_status == "placeholder-date" and fy and fm and int(fy) < 2099:
+            # Syoboi has confirmed year+month for a TBA row even before ProgLookup is populated
+            notes.append(f"tba_month_hint={fy}-{fm.zfill(2)}")
+
+        if db_ep is not None and ep_count and db_ep != ep_count:
+            notes.append(f"syoboi_ep={ep_count}")
+        if prog_extra:
+            notes.append(prog_extra)
+
         out_rows.append(
             {
                 "db_title": db_title,
@@ -399,13 +570,16 @@ def main() -> None:
                 "syoboi_title": det.get("Title") or "",
                 "syoboi_span": span_str,
                 "syoboi_first_ch": det.get("FirstCh") or "",
+                "prog_first_30h": prog_30h,
+                "prog_first_ch": prog_ch,
+                "new_time_begin": new_tb,
                 "db_episode": "" if db_ep is None else str(db_ep),
                 "new_episode": str(ep_count) if (db_ep is None and ep_count is not None) else "",
                 "cour_hint": hints["cour_hint"],
                 "release_hint": hints["release_hint"],
                 "slot_hint": hints["slot_hint"],
                 "platform_hint": hints["platform_hint"],
-                "note": f"syoboi_ep={ep_count or ''}" if db_ep is not None and ep_count and db_ep != ep_count else "",
+                "note": "; ".join(notes),
             }
         )
 
@@ -417,7 +591,9 @@ def main() -> None:
             w.writerow(r)
 
     n_hit = sum(1 for _, tid, _ in matched if tid is not None)
-    print(f"Matched {n_hit}/{len(db_rows)} rows -> wrote {args.out}")
+    print(
+        f"Matched {n_hit}/{len(db_rows)} rows (prog_30h={n_prog_time}, new_time_begin={n_new_tb}) -> wrote {args.out}"
+    )
 
 
 if __name__ == "__main__":

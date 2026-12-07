@@ -26,7 +26,12 @@ class FakeCursor:
     def execute(self, sql: str, params: object = None) -> None:
         self.executed.append((sql, params))
         sql_up = sql.strip().upper()
-        if sql_up.startswith("SELECT TITLE,"):
+        if sql_up.startswith("SELECT TITLE, BGM_ID, SYOBOI_TID FROM ANIME_LIST"):
+            self._last_rows = [
+                (t, r.get("bgm_id"), r.get("syoboi_tid"))
+                for t, r in self.rows_by_title.items()
+            ]
+        elif sql_up.startswith("SELECT TITLE,"):
             titles = params[0]
             self._last_rows = []
             for t in titles:
@@ -48,6 +53,13 @@ class FakeCursor:
             )
         elif sql_up.startswith("UPDATE "):
             self.rowcount = 1
+        elif sql_up.startswith("INSERT INTO ANIME_LIST"):
+            title = params["title"]
+            if title not in self.rows_by_title:
+                self.rows_by_title[title] = dict(params)
+                self.rowcount = 1
+            else:
+                self.rowcount = 0
         elif sql_up.startswith("DELETE "):
             title = params["t"]
             if title in self.rows_by_title and self.rows_by_title[title]["time_begin"] == params["tb"]:

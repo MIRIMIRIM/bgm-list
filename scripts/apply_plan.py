@@ -52,6 +52,24 @@ REPLACE_GUARDED_COLUMNS: list[tuple[str, str, str, str]] = [
     ("episode", "old_episode", "replace_episode", "int"),
 ]
 
+INSERT_COLUMNS: list[tuple[str, str]] = [
+    ("title", "text"),
+    ("title_chi", "text"),
+    ("atype", "text"),
+    ("time_begin", "text"),
+    ("episode", "int"),
+    ("official_site", "text"),
+    ("official_twi", "text"),
+    ("broadcast_slot", "text"),
+    ("stream_platform", "text"),
+    ("cour_type", "enum"),
+    ("release_mode", "enum"),
+    ("broadcast_note", "text"),
+    ("bgm_id", "int"),
+    ("syoboi_tid", "int"),
+    ("comm", "text"),
+]
+
 ALL_VERIFY_COLS = [
     "time_begin",
     "title_chi",
@@ -457,13 +475,148 @@ def apply_delete_plan(
     return {"deleted": deleted, "planned": len(rows), "skipped": skipped}
 
 
+def apply_insert_plan(
+    insert_plan_path: Path,
+    env_path: Path,
+    *,
+    run: bool = False,
+    confirm_insert: bool = False,
+    max_preview: int = 40,
+) -> dict[str, Any]:
+    rows = load_plan_rows(insert_plan_path)
+    if run and not confirm_insert:
+        raise SystemExit("Refusing to INSERT without --confirm-insert alongside --run.")
+
+    inserted = 0
+    skipped: list[tuple[str, str]] = []
+    previewed = 0
+
+    def emit_preview(line: str) -> None:
+        nonlocal previewed
+        if max_preview <= 0 or previewed < max_preview:
+            print(line)
+        previewed += 1
+
+    with connect_db(env_path, read_only=not run) as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT title, bgm_id, syoboi_tid FROM anime_list")
+            existing_titles: set[str] = set()
+            existing_bgm: dict[int, str] = {}
+            existing_syoboi: dict[int, str] = {}
+            for t, bid, stid in cur.fetchall():
+                existing_titles.add(t)
+                if bid is not None:
+                    existing_bgm[int(bid)] = t
+                if stid is not None:
+                    existing_syoboi[int(stid)] = t
+
+            valid_records: list[dict[str, Any]] = []
+            seen_batch_titles: set[str] = set()
+            for row in rows:
+                title = (row.get("title") or "").strip()
+                if not title:
+                    skipped.append(("<EMPTY>", "missing title"))
+                    continue
+                if title in existing_titles:
+                    skipped.append((title, "title already exists in DB"))
+                    continue
+                if title in seen_batch_titles:
+                    skipped.append((title, "duplicate title in insert plan"))
+                    continue
+
+                rec: dict[str, Any] = {}
+                bad_int = False
+                for col, col_type in INSERT_COLUMNS:
+                    raw = (row.get(col) or "").strip()
+                    if not raw:
+                        rec[col] = None
+                    elif col_type == "int":
+                        try:
+                            rec[col] = int(raw)
+                        except ValueError:
+                            skipped.append((title, f"invalid int for {col}: {raw!r}"))
+                            bad_int = True
+                            break
+                    else:
+                        rec[col] = raw
+                if bad_int:
+                    continue
+
+                if not rec["atype"]:
+                    rec["atype"] = "TVA"
+                if not rec["time_begin"]:
+                    rec["time_begin"] = "2099-12-31"
+
+                if rec["bgm_id"] is not None and rec["bgm_id"] in existing_bgm:
+                    skipped.append((title, f"bgm_id={rec['bgm_id']} already on {existing_bgm[rec['bgm_id']]!r}"))
+                    continue
+                if rec["syoboi_tid"] is not None and rec["syoboi_tid"] in existing_syoboi:
+                    skipped.append(
+                        (title, f"syoboi_tid={rec['syoboi_tid']} already on {existing_syoboi[rec['syoboi_tid']]!r}")
+                    )
+                    continue
+
+                seen_batch_titles.add(title)
+                valid_records.append(rec)
+
+            if run:
+                cols = [c for c, _ in INSERT_COLUMNS]
+                col_sql = ", ".join(cols)
+                val_sql = ", ".join(f"%({c})s" for c in cols)
+                sql = f"INSERT INTO anime_list ({col_sql}) VALUES ({val_sql}) ON CONFLICT (title) DO NOTHING"
+                for rec in valid_records:
+                    cur.execute(sql, rec)
+                    if cur.rowcount == 1:
+                        inserted += 1
+                    else:
+                        skipped.append((rec["title"], "conflict on insert"))
+                conn.commit()
+                print(f"COMMITTED INSERTS ({insert_plan_path.name}): inserted={inserted}/{len(rows)}")
+                if valid_records:
+                    cur.execute(
+                        "SELECT title FROM anime_list WHERE title = ANY(%s)",
+                        ([r["title"] for r in valid_records],),
+                    )
+                    present = {r[0] for r in cur.fetchall()}
+                    missing = [r["title"] for r in valid_records if r["title"] not in present]
+                    print(f"VERIFIED INSERTS: present={len(present)}/{len(valid_records)}, missing={len(missing)}")
+            else:
+                for rec in valid_records:
+                    inserted += 1
+                    emit_preview(
+                        f"[DRY-RUN INSERT] {rec['atype']:3} | {rec['time_begin']:19} | {rec['title']}"
+                        f" ({rec['title_chi'] or '—'}) [bgm={rec['bgm_id'] or ''}, sy={rec['syoboi_tid'] or ''}]"
+                    )
+                if max_preview > 0 and previewed > max_preview:
+                    print(f"... ({previewed - max_preview} more preview lines omitted; pass --max-preview 0 for all)")
+                print(
+                    f"DRY-RUN INSERT ({insert_plan_path.name}): would insert {inserted}/{len(rows)} rows "
+                    f"(skipped={len(skipped)})"
+                )
+
+    if skipped:
+        print(f"!! 以下 {len(skipped)} 行新增跳过:")
+        for item in skipped[:20]:
+            print("  ", item)
+        if len(skipped) > 20:
+            print(f"  ... ({len(skipped) - 20} more skipped items)")
+
+    return {"inserted": inserted, "planned": len(rows), "skipped": skipped}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Apply reviewed plan TSVs to public.anime_list.")
     parser.add_argument("--plan", type=Path, default=None, help="Update plan TSV path")
+    parser.add_argument("--insert-plan", type=Path, default=None, help="New entries insert plan TSV path")
     parser.add_argument("--delete-plan", type=Path, default=None, help="Duplicate delete plan TSV path")
     parser.add_argument("--backup-json", type=Path, default=None, help="Pre-delete row snapshot JSON")
     parser.add_argument("--env", type=Path, default=Path("env.txt"))
     parser.add_argument("--run", action="store_true", help="Commit changes to PostgreSQL (default: dry-run)")
+    parser.add_argument(
+        "--confirm-insert",
+        action="store_true",
+        help="Required with --run and --insert-plan to execute INSERT statements",
+    )
     parser.add_argument(
         "--confirm-delete",
         action="store_true",
@@ -477,11 +630,19 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    if args.plan is None and args.delete_plan is None:
+    if args.plan is None and args.delete_plan is None and args.insert_plan is None:
         args.plan = Path("work/update_plan.tsv")
 
     if args.plan is not None:
         apply_plan(args.plan, args.env, run=args.run, max_preview=args.max_preview)
+    if args.insert_plan is not None:
+        apply_insert_plan(
+            args.insert_plan,
+            args.env,
+            run=args.run,
+            confirm_insert=args.confirm_insert,
+            max_preview=args.max_preview,
+        )
     if args.delete_plan is not None:
         apply_delete_plan(
             args.delete_plan,

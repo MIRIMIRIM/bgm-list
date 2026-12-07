@@ -12,6 +12,8 @@ from syoboi_sync import (  # noqa: E402
     infer_broadcast_hints,
     match_db_title,
     parse_title_items,
+    pick_fastest_premiere,
+    to_30h_jst,
 )
 
 
@@ -67,6 +69,23 @@ class SyoboiSyncTests(unittest.TestCase):
         self.assertEqual(match_db_title("シャーマンキング", None, idx, exact_map, season_map), (5900, "exact"))
         self.assertEqual(match_db_title("シャーマンキング", 100, idx, exact_map, season_map), (100, "stored-tid"))
         self.assertEqual(match_db_title("テスト 2期", None, idx, exact_map, season_map), (7200, "season-norm"))
+
+    def test_prog_lookup_30h_conversion_and_fastest_premiere(self) -> None:
+        self.assertEqual(to_30h_jst("2027-01-10 01:00:00"), "2027-01-09 25:00:00")
+        self.assertEqual(to_30h_jst("2027-01-10 00:00:00"), "2027-01-09 24:00:00")
+        self.assertEqual(to_30h_jst("2027-01-10 06:00:00"), "2027-01-10 06:00:00")
+        self.assertEqual(to_30h_jst("2027-01-09 23:30:00"), "2027-01-09 23:30:00")
+
+        progs = [
+            {"TID": "8112", "Count": "1", "StTime": "2027-01-09 20:00:00", "Flag": "8", "Deleted": "0", "ChID": "19", "ProgComment": ""},  # rerun -> skip
+            {"TID": "8112", "Count": "1", "StTime": "2027-01-09 19:00:00", "Flag": "2", "Deleted": "1", "ChID": "19", "ProgComment": ""},  # deleted -> skip
+            {"TID": "8112", "Count": "1", "StTime": "2027-01-09 18:00:00", "Flag": "2", "Deleted": "0", "ChID": "19", "ProgComment": "先行上映会"},  # screening -> skip
+            {"TID": "8112", "Count": "1", "StTime": "2027-01-10 01:00:00", "Flag": "2", "Deleted": "0", "ChID": "19", "ProgComment": ""},
+            {"TID": "8112", "Count": "1", "StTime": "2027-01-10 02:30:00", "Flag": "2", "Deleted": "0", "ChID": "128", "ProgComment": ""},
+        ]
+        t30, ch, _ = pick_fastest_premiere(progs, {"19": "TOKYO MX", "128": "BS11"})
+        self.assertEqual(t30, "2027-01-09 25:00:00")
+        self.assertEqual(ch, "TOKYO MX")
 
 
 if __name__ == "__main__":
