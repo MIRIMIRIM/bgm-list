@@ -1,0 +1,2826 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T11:23:21+09:00",
+  "default_season": "2027-01",
+  "window_seasons": [
+    "2027-01",
+    "2027-04",
+    "2027-07",
+    "2027-10"
+  ],
+  "total_items": 166,
+  "items": [
+    {
+      "id": "f5a002de0877",
+      "title": "マリマリマリーのマリマリうまリー",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-02 23:10:00",
+      "episode": 2,
+      "missing_fields": [
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": 8125,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "4fb978cca704",
+      "title": "カラダにイイ男",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-11",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_clock",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 699329,
+      "syoboi_tid": null,
+      "official_site": "https://karadaniiiotoko.af-original.com/",
+      "official_x": "https://x.com/karadanii_anime"
+    },
+    {
+      "id": "367b0e4c8780",
+      "title": "ワンダリングメイト",
+      "title_zh": null,
+      "category": "WEB",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-16",
+      "episode": 12,
+      "missing_fields": [
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 723204,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "73a8e04b563f",
+      "title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
+      "title_zh": "迪士尼 扭曲仙境 EPISODE of SAVANACLAW",
+      "category": "WEB",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-23",
+      "episode": 8,
+      "missing_fields": [
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 524988,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "eca92d893d7e",
+      "title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
+      "title_zh": "转生精灵精通魔法后踏上旅程，因为长寿而成为活生生的传说",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-30 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 609035,
+      "syoboi_tid": 8108,
+      "official_site": "https://tenseielf.asmik-ace.co.jp/",
+      "official_x": "https://x.com/tenseielf"
+    },
+    {
+      "id": "48b542d78862",
+      "title": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ",
+      "title_zh": "物语系列 外传季&怪物季：业物语 火怜逢我",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-31 21:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 567936,
+      "syoboi_tid": 8116,
+      "official_site": "https://www.monogatari-series.com/oms/",
+      "official_x": null
+    },
+    {
+      "id": "e3b2c9d44b88",
+      "title": "あたしンちNEXT 新エピソード",
+      "title_zh": "我们这一家NEXT 新系列",
+      "category": "WEB",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-01",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 699479,
+      "syoboi_tid": null,
+      "official_site": "https://atashinchi-next.com/",
+      "official_x": "https://x.com/atashinchimovie"
+    },
+    {
+      "id": "b4ad596eea30",
+      "title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+      "title_zh": "转生为胖恶女后，不知为何被最终BOSS王子大人迷恋",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-01 22:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 627283,
+      "syoboi_tid": 8113,
+      "official_site": "https://odebuakujo-anime.com/",
+      "official_x": "https://x.com/odebuakujo_pr"
+    },
+    {
+      "id": "8e1a04d7c867",
+      "title": "ゾンビのあふれた世界で俺だけが襲われない",
+      "title_zh": "在遍地都是丧尸的世界里唯独我不被袭击",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-01 25:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 478555,
+      "syoboi_tid": null,
+      "official_site": "https://zom-ore.com",
+      "official_x": "https://x.com/zom_ore"
+    },
+    {
+      "id": "2cbdfdf95640",
+      "title": "アニコミ「青春のやり直しは異世界で」",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-03",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_clock",
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 700276,
+      "syoboi_tid": null,
+      "official_site": "https://renta.papy.co.jp/renta/sc/frm/page/original/c_anicomitv-seishun.htm",
+      "official_x": null
+    },
+    {
+      "id": "258d13c8cc07",
+      "title": "姫騎士様のヒモ",
+      "title_zh": "公主骑士的小白脸",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-03 23:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 537727,
+      "syoboi_tid": 8132,
+      "official_site": "https://himehimo.jp/",
+      "official_x": "https://x.com/himehimo0410"
+    },
+    {
+      "id": "5330944ff755",
+      "title": "はぐれアイドル地獄変",
+      "title_zh": "迷途偶像地狱变",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-03 25:05:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 718899,
+      "syoboi_tid": null,
+      "official_site": "https://hagureidol.deregula.com/",
+      "official_x": "https://x.com/hagure_anime"
+    },
+    {
+      "id": "167685fe869a",
+      "title": "同居している剣聖の女師匠が可愛すぎて毎日幸せです",
+      "title_zh": "与可爱剑圣女师傅的幸福同居生活",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-03 25:05:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 622045,
+      "syoboi_tid": null,
+      "official_site": "https://onnashisho.deregula.com/",
+      "official_x": "https://x.com/shisho_anime"
+    },
+    {
+      "id": "8b586e3f38d8",
+      "title": "雑用付与術師が自分の最強に気付くまで",
+      "title_zh": "杂用赋与术师发现自己是最强之前",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-04",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_clock",
+        "episode"
+      ],
+      "bgm_id": 636493,
+      "syoboi_tid": null,
+      "official_site": "https://zatsuyofuyo-pr.com/",
+      "official_x": "https://x.com/zatsuyofuyo_pr"
+    },
+    {
+      "id": "7959d117109a",
+      "title": "アラフォー賢者の異世界生活日記",
+      "title_zh": "贤者大叔的异世界生活日记",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-04 21:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 643349,
+      "syoboi_tid": 8131,
+      "official_site": "https://arafo-kenja.com/",
+      "official_x": null
+    },
+    {
+      "id": "a503d8905292",
+      "title": "ハルとゲン ～70歳、はじめての子育て～",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-04 21:55:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 701566,
+      "syoboi_tid": null,
+      "official_site": "https://animationid.com/haruandgen/",
+      "official_x": "https://x.com/haruandgen"
+    },
+    {
+      "id": "c84fd101cbdd",
+      "title": "新 美味しんぼ",
+      "title_zh": "新美味大挑战",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-04 26:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 702455,
+      "syoboi_tid": null,
+      "official_site": "http://shin-oishinbo-anime.com/",
+      "official_x": "https://x.com/oishinbo_ch"
+    },
+    {
+      "id": "b16f7e5574b5",
+      "title": "メラ×デス　死神と僕の異常な恋",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-05 22:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 708167,
+      "syoboi_tid": null,
+      "official_site": "https://anime.monster-strike.com/meradeath/",
+      "official_x": "https://x.com/monst_animation"
+    },
+    {
+      "id": "ee6362ace735",
+      "title": "マリッジトキシン 2期",
+      "title_zh": "婚姻剧毒 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-05 23:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 664921,
+      "syoboi_tid": null,
+      "official_site": "https://marriagetoxin-anime.com/",
+      "official_x": "https://x.com/marritoxi_PR"
+    },
+    {
+      "id": "5aaee15c2636",
+      "title": "黒岩メダカに私の可愛いが通じない Season2",
+      "title_zh": "我的可爱对黑岩目高不管用 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-05 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 547036,
+      "syoboi_tid": 8119,
+      "official_site": "https://monaxmedaka.com/",
+      "official_x": "https://x.com/monaxmedaka"
+    },
+    {
+      "id": "ab68addae108",
+      "title": "わんぱく！刀剣乱舞",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-06 21:54:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 475065,
+      "syoboi_tid": null,
+      "official_site": "https://touken-ranbu.athree3pr.com/",
+      "official_x": "https://x.com/wnpk_tkrb_s"
+    },
+    {
+      "id": "15f77a23bbe2",
+      "title": "異世界転生騒動記",
+      "title_zh": "异世界转生骚动记",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-06 22:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 635060,
+      "syoboi_tid": 8099,
+      "official_site": "https://www.soudouki.com/",
+      "official_x": "https://x.com/soudouki_anime"
+    },
+    {
+      "id": "9c674b105528",
+      "title": "結界師の一輪華",
+      "title_zh": "结界师的一轮华",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-06 23:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 579425,
+      "syoboi_tid": null,
+      "official_site": "https://kekkaishi-ichirinka-anime.com/",
+      "official_x": "https://x.com/ichirinka_anime"
+    },
+    {
+      "id": "511378254450",
+      "title": "ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ",
+      "title_zh": "通过扭蛋增加同伴 建立最强美少女军团",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 21:25:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 561171,
+      "syoboi_tid": 8121,
+      "official_site": "https://gachanime.jp/",
+      "official_x": "https://x.com/gachanime_pr"
+    },
+    {
+      "id": "b8459bc3548a",
+      "title": "モブ顔令嬢～乙女ゲー世界の悪役令嬢に転生したのにどうしてこうなった～",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 21:55:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 735023,
+      "syoboi_tid": null,
+      "official_site": "https://mobugao-reijo.aniplex.co.jp/",
+      "official_x": null
+    },
+    {
+      "id": "00558db56da6",
+      "title": "虎鶫",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 23:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 668372,
+      "syoboi_tid": null,
+      "official_site": "https://toratsugumi.jp/",
+      "official_x": null
+    },
+    {
+      "id": "bc3c8c6c28a9",
+      "title": "カリスマ",
+      "title_zh": "CHARISMA",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 23:56:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 611884,
+      "syoboi_tid": null,
+      "official_site": "https://anime.charisma-house.com/",
+      "official_x": "https://x.com/charisma__house"
+    },
+    {
+      "id": "00f67bdb9d04",
+      "title": "冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する",
+      "title_zh": "被吊销冒险者执照的大叔，与爱女一起歌颂悠闲人生",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 619614,
+      "syoboi_tid": 8122,
+      "official_site": "https://boukensha-license-anime.com/",
+      "official_x": "https://x.com/BokenshaLicense"
+    },
+    {
+      "id": "d66a35e9abb2",
+      "title": "異世界道楽に飽きたら",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 720033,
+      "syoboi_tid": null,
+      "official_site": "https://isekai-douraku.aniplex.co.jp/",
+      "official_x": null
+    },
+    {
+      "id": "4a683ff9de78",
+      "title": "地雷なんですか？地原さん",
+      "title_zh": "你是地雷吗？地原同学",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 24:26:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 617493,
+      "syoboi_tid": 8133,
+      "official_site": "https://chiharasan-anime.com/",
+      "official_x": "https://x.com/chihara_anime"
+    },
+    {
+      "id": "5aa8759025c4",
+      "title": "異世界マンチキン ―HP1 のままで最強最速ダンジョン攻略―",
+      "title_zh": "异世界玩家 ー用HP1进行最强最快的迷宫攻略ー",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 24:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 523074,
+      "syoboi_tid": 8114,
+      "official_site": "https://isekai-munchkin.com/",
+      "official_x": "https://x.com/isekai_munchkin"
+    },
+    {
+      "id": "3a96d6749502",
+      "title": "気になってる人が男じゃなかった",
+      "title_zh": "在意的人不是他",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-08 23:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 538296,
+      "syoboi_tid": 8115,
+      "official_site": "https://kinioto-anime.com/",
+      "official_x": "https://x.com/kinioto_anime"
+    },
+    {
+      "id": "15951f7341e4",
+      "title": "BanG Dream! MyGO!!!!! // Ave Mujica",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-08 23:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 548133,
+      "syoboi_tid": 8123,
+      "official_site": "https://anime.bang-dream.com/mygo-avemujica/",
+      "official_x": "https://x.com/bang_dream_info"
+    },
+    {
+      "id": "d49623825c68",
+      "title": "ブレス",
+      "title_zh": "祝福",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-08 23:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 633697,
+      "syoboi_tid": null,
+      "official_site": "https://bless-anime.com/",
+      "official_x": "https://x.com/bless_anime"
+    },
+    {
+      "id": "7a97bce46178",
+      "title": "描くなるうえは",
+      "title_zh": "既然要画恋爱漫画",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-08 24:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 609634,
+      "syoboi_tid": 8111,
+      "official_site": "https://kakunaru-anime.com/",
+      "official_x": "https://x.com/kakunaru_anime/"
+    },
+    {
+      "id": "19bdaa5d533e",
+      "title": "ヒストリエ",
+      "title_zh": "历史之眼",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-08 25:23:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 619074,
+      "syoboi_tid": null,
+      "official_site": "https://www.historie.info/",
+      "official_x": "https://x.com/historie_off"
+    },
+    {
+      "id": "acbdfe58cb7a",
+      "title": "真･侍伝 YAIBA 2期",
+      "title_zh": "真･武士传 剑勇传说 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 17:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 589104,
+      "syoboi_tid": null,
+      "official_site": "https://www.yaiba-pr.com/",
+      "official_x": null
+    },
+    {
+      "id": "39a1d74f8025",
+      "title": "悠久の愚者アズリーの、賢者のすゝめ",
+      "title_zh": "悠久愚者阿兹利的贤者之道",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 22:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 625669,
+      "syoboi_tid": 8104,
+      "official_site": "https://asley-anime.com/",
+      "official_x": "https://x.com/asley_anime"
+    },
+    {
+      "id": "aac50a073d26",
+      "title": "MURCIÉLAGO-ムルシエラゴ-",
+      "title_zh": "蝙蝠杀手",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 22:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 665415,
+      "syoboi_tid": null,
+      "official_site": "https://murcielago-anime.com/",
+      "official_x": "https://x.com/murcielago_anm"
+    },
+    {
+      "id": "7b87ae2530dd",
+      "title": "あかね噺 2期",
+      "title_zh": "落语朱音 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 23:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 662388,
+      "syoboi_tid": 8110,
+      "official_site": "https://akane-banashi.com/",
+      "official_x": "https://x.com/akanebanashi_PR"
+    },
+    {
+      "id": "cadf7b703a34",
+      "title": "電撃デイジー",
+      "title_zh": "爱情接合器",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 23:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 658909,
+      "syoboi_tid": null,
+      "official_site": "https://dengeki-daisy.com/",
+      "official_x": "https://x.com/daisy_anime_pr"
+    },
+    {
+      "id": "34b0316cc0f6",
+      "title": "ひらやすみ",
+      "title_zh": "平屋小品",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 23:45:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 572435,
+      "syoboi_tid": null,
+      "official_site": "https://hirayasumi-anime.jp/",
+      "official_x": "https://x.com/hirayasumi0426"
+    },
+    {
+      "id": "6bd83fcb299c",
+      "title": "マッシュル-MASHLE- 3期 三魔対争神覚者最終試験編",
+      "title_zh": "物理魔法使马修 3期 三魔对争神觉者最终试验篇",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 496391,
+      "syoboi_tid": null,
+      "official_site": "https://mashle.pw/",
+      "official_x": null
+    },
+    {
+      "id": "719dbee3f375",
+      "title": "ザ・ファブル 2期",
+      "title_zh": "杀手寓言 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 24:55:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 639020,
+      "syoboi_tid": 8105,
+      "official_site": "https://www.vap.co.jp/the-fable-anime/",
+      "official_x": "https://x.com/the_fable_anime"
+    },
+    {
+      "id": "5f59897af1fb",
+      "title": "ペンと手錠と事実婚",
+      "title_zh": "笔、手铐和事实婚",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 25:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 642052,
+      "syoboi_tid": 8112,
+      "official_site": "https://pentowappa-anime.com/",
+      "official_x": "https://x.com/pentowappa_PR"
+    },
+    {
+      "id": "937fbf770297",
+      "title": "傷口と包帯",
+      "title_zh": "伤口和绷带",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 26:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 668211,
+      "syoboi_tid": null,
+      "official_site": "https://houtaidoumei.com/",
+      "official_x": "https://x.com/houtaidoumei"
+    },
+    {
+      "id": "7f9a299b3cdb",
+      "title": "ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～",
+      "title_zh": "游戏世界转生〈地职〉～玩家从〈New Game〉游玩【地下城就职指南】～",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 26:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 634466,
+      "syoboi_tid": 8130,
+      "official_site": "https://dankatsu.com/",
+      "official_x": "https://x.com/dankatsu_anime"
+    },
+    {
+      "id": "3272fbc3c074",
+      "title": "モモモ！ニニモ",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_clock",
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 664283,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-asahi.co.jp/momomo_ninimo/",
+      "official_x": null
+    },
+    {
+      "id": "ed4ea61629c0",
+      "title": "ペロペロ★スパ～クルズ",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 07:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 697602,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/",
+      "official_x": "https://x.com/peroperoanime"
+    },
+    {
+      "id": "0df7f515c385",
+      "title": "じょせまる",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 10:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 664276,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-asahi.co.jp/josemaru/",
+      "official_x": "https://x.com/josemaru_anime"
+    },
+    {
+      "id": "50ab8bfea74b",
+      "title": "欠けた月のメルセデス",
+      "title_zh": "残月下的梅赛德斯",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 16:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 576533,
+      "syoboi_tid": null,
+      "official_site": "https://mercedes-anime.com/",
+      "official_x": "https://x.com/mercedes_anime"
+    },
+    {
+      "id": "d56806790d5e",
+      "title": "シャングリラ・フロンティア 3rd season",
+      "title_zh": "香格里拉边境 3期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 17:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 548905,
+      "syoboi_tid": 8103,
+      "official_site": "https://anime.shangrilafrontier.com/",
+      "official_x": "https://x.com/ShanFro_Comic"
+    },
+    {
+      "id": "db9cf8d4fa0b",
+      "title": "ラーメン赤猫 其の二",
+      "title_zh": "拉面红猫 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 17:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 529756,
+      "syoboi_tid": 8120,
+      "official_site": "https://ramenakaneko.com/",
+      "official_x": "https://x.com/ramenakaneko"
+    },
+    {
+      "id": "f133681dc310",
+      "title": "風を継ぐもの",
+      "title_zh": "风之继承者",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 23:30:00",
+      "episode": 13,
+      "missing_fields": [
+        "official_x"
+      ],
+      "bgm_id": 584910,
+      "syoboi_tid": null,
+      "official_site": "https://kaze-tsugu.com/",
+      "official_x": null
+    },
+    {
+      "id": "39460c535c05",
+      "title": "赤ずきん、旅の途中で死体と出会う。",
+      "title_zh": "小红帽，在旅途中遇见尸体",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-11 23:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 694505,
+      "syoboi_tid": 8129,
+      "official_site": "https://akazukin-anime.com/",
+      "official_x": "https://x.com/akazukin_anime"
+    },
+    {
+      "id": "7bb9ec62981a",
+      "title": "ジャイアントお嬢様",
+      "title_zh": "巨人大小姐",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-11 25:30:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 541410,
+      "syoboi_tid": 8128,
+      "official_site": "https://giant-ojosama-anime.com/",
+      "official_x": "https://x.com/giant_ojosama"
+    },
+    {
+      "id": "2c015e53f8c1",
+      "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 第2期",
+      "title_zh": "狼与香辛料 行商邂逅贤狼 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-13 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 514926,
+      "syoboi_tid": null,
+      "official_site": "https://spice-and-wolf.com/",
+      "official_x": "https://x.com/Spicy_Wolf_Prj"
+    },
+    {
+      "id": "8160413786c2",
+      "title": "ねこねこ三国志",
+      "title_zh": "猫猫三国志",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-18 13:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 735501,
+      "syoboi_tid": null,
+      "official_site": "https://sangokushi.neco-neco.jp/",
+      "official_x": null
+    },
+    {
+      "id": "3253a03f7bc3",
+      "title": "SAKAMOTO DAYS 第2期",
+      "title_zh": "坂本日常 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-18 24:00:00",
+      "episode": null,
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 616760,
+      "syoboi_tid": null,
+      "official_site": "https://sakamotodays.jp/",
+      "official_x": "https://x.com/SAKAMOTODAYS_PR"
+    },
+    {
+      "id": "8890b1d84853",
+      "title": "SEKIRO: NO DEFEAT TV版",
+      "title_zh": "只狼：永不言败 TV版",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": 8,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 707262,
+      "syoboi_tid": null,
+      "official_site": "https://sekiro-anime.jp/",
+      "official_x": null
+    },
+    {
+      "id": "81199c725293",
+      "title": "えぶりでいホスト 続編",
+      "title_zh": "每日男公关 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 611890,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-tokyo.co.jp/anime/everydayhost/",
+      "official_x": "https://x.com/ebuhosu_anime"
+    },
+    {
+      "id": "7b0a101b4b5c",
+      "title": "こまどり モフモフパレード",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 620916,
+      "syoboi_tid": null,
+      "official_site": "https://mofmofparade.bn-ent.net/",
+      "official_x": "https://x.com/mofmof_parade"
+    },
+    {
+      "id": "229254efb9fe",
+      "title": "すだちの魔王城",
+      "title_zh": "离巢的魔王城",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 663525,
+      "syoboi_tid": null,
+      "official_site": "https://www.sudachi-anime.com/",
+      "official_x": "https://x.com/sudachi_anime"
+    },
+    {
+      "id": "7c4f4550b7f6",
+      "title": "ちいかわ 第3期",
+      "title_zh": "吉伊卡哇 第3期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 712545,
+      "syoboi_tid": null,
+      "official_site": "https://www.anime-chiikawa.jp/info.html",
+      "official_x": null
+    },
+    {
+      "id": "24ee692935f5",
+      "title": "ふつつかな悪女ではございますが ~雛宮蝶鼠とりかえ伝~ 第二幕 はじめての外遊編",
+      "title_zh": "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 705345,
+      "syoboi_tid": null,
+      "official_site": "https://futsutsuka.net/",
+      "official_x": "https://x.com/futsutsuka_PR"
+    },
+    {
+      "id": "f634ff447af8",
+      "title": "アオハル・ワンスモア",
+      "title_zh": "再一次的青春",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 699064,
+      "syoboi_tid": null,
+      "official_site": "https://animationid.com/aoharuoncemore/",
+      "official_x": "https://x.com/BALOON_project"
+    },
+    {
+      "id": "c0250e5cd3b2",
+      "title": "アルカナディア",
+      "title_zh": "阿尔卡纳蒂亚",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 529682,
+      "syoboi_tid": null,
+      "official_site": "https://www.arcanadea-anime.com/",
+      "official_x": "https://x.com/arcanadea_info/"
+    },
+    {
+      "id": "d83d8b8dd968",
+      "title": "ゴールデンカムイ 最終章「暴走列車編」",
+      "title_zh": "黄金神威 最终章 暴走列车篇",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 638700,
+      "syoboi_tid": null,
+      "official_site": "https://www.kamuy-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "09584c1cda96",
+      "title": "スピリットサークル",
+      "title_zh": "魂环",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": 18,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 718694,
+      "syoboi_tid": null,
+      "official_site": "https://www.spiritcircle.jp/",
+      "official_x": "https://x.com/spiritcircle_pr"
+    },
+    {
+      "id": "209f09ad1ac5",
+      "title": "一式さんは恋を知りたい。",
+      "title_zh": "一式小姐想要知晓恋爱。",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 598013,
+      "syoboi_tid": null,
+      "official_site": "https://isshikisan-anime.com/",
+      "official_x": "https://x.com/isshikisan_pr"
+    },
+    {
+      "id": "6b21f8c12f78",
+      "title": "世界最高の暗殺者、異世界貴族に転生する 2期",
+      "title_zh": "世界顶尖的暗杀者转生为异世界贵族 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 456077,
+      "syoboi_tid": null,
+      "official_site": "https://ansatsu-kizoku.jp/",
+      "official_x": "https://twitter.com/ansatsu_kizoku"
+    },
+    {
+      "id": "4636f3578d8a",
+      "title": "俺と悠兄",
+      "title_zh": "我与悠兄！",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 545967,
+      "syoboi_tid": null,
+      "official_site": "https://oretoyunii.com/",
+      "official_x": "https://x.com/oretoyunii"
+    },
+    {
+      "id": "70acf3439d4d",
+      "title": "死して生きるSSS級ハンター",
+      "title_zh": "SSS级重生猎人",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 700399,
+      "syoboi_tid": null,
+      "official_site": "https://sss-revival.com/",
+      "official_x": "https://x.com/SSShunter_anime"
+    },
+    {
+      "id": "d76b2496d31d",
+      "title": "猫と竜 2期",
+      "title_zh": "猫与龙 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 703539,
+      "syoboi_tid": null,
+      "official_site": "https://nekoryuu-pr.com/",
+      "official_x": "https://x.com/NekoRyuu_PR"
+    },
+    {
+      "id": "c9dbebbb81f3",
+      "title": "異世界でチート能力を手にした俺は、現実世界をも無双する～レベルアップは人生を変えた～ 2期",
+      "title_zh": "在异世界获得超强能力的我，在现实世界照样无敌～等级提升改变人生命运～ 第二季",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 638290,
+      "syoboi_tid": null,
+      "official_site": "https://www.iseleve.com/",
+      "official_x": "https://x.com/iseleve_anime"
+    },
+    {
+      "id": "e83fbc63e4ca",
+      "title": "真の聖女である私は追放されました。だからこの国はもう終わりです",
+      "title_zh": "我这个真正的圣女遭到放逐。所以这个国家要完蛋了",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 677162,
+      "syoboi_tid": null,
+      "official_site": "https://shinnoseijo-anime.com/",
+      "official_x": "https://x.com/shinnoseijo"
+    },
+    {
+      "id": "dc31d5060af7",
+      "title": "茉莉花官吏伝",
+      "title_zh": "茉莉花官吏传",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 590392,
+      "syoboi_tid": null,
+      "official_site": "https://matsurika-anime.com/",
+      "official_x": "https://x.com/matsurika_info"
+    },
+    {
+      "id": "17dca17b2bdb",
+      "title": "鍋に弾丸を受けながら",
+      "title_zh": "用锅子挡子弹的同时",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 663533,
+      "syoboi_tid": null,
+      "official_site": "https://nabetama.asmik-ace.co.jp/",
+      "official_x": "https://x.com/nabenitama"
+    },
+    {
+      "id": "948ed9a4a39f",
+      "title": "LONA",
+      "title_zh": "LONA",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 664369,
+      "syoboi_tid": null,
+      "official_site": "https://lona-animation.com/",
+      "official_x": "https://x.com/LONA_animation"
+    },
+    {
+      "id": "4ffd889cde64",
+      "title": "Maiden Blood",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 696864,
+      "syoboi_tid": null,
+      "official_site": "https://maiden-blood.com/",
+      "official_x": "https://x.com/maidenblood_x"
+    },
+    {
+      "id": "cdeed4bda482",
+      "title": "ぼくの好きな人が好きな人",
+      "title_zh": "我喜欢的她喜欢的人",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 697962,
+      "syoboi_tid": null,
+      "official_site": "https://bokusuki.com/",
+      "official_x": null
+    },
+    {
+      "id": "669754e78dfd",
+      "title": "みなみけ これから",
+      "title_zh": "南家三姐妹 从今以后",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 502928,
+      "syoboi_tid": null,
+      "official_site": "https://minami-ke-5.com/",
+      "official_x": "https://x.com/Minamike_YM"
+    },
+    {
+      "id": "704d8f36b6f8",
+      "title": "ゆらゆらQ",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 672301,
+      "syoboi_tid": null,
+      "official_site": "https://www.yurayura-queen.com/",
+      "official_x": "https://x.com/yurayuraQ_anime"
+    },
+    {
+      "id": "2bebb185f434",
+      "title": "ゆるキャン△ SEASON4",
+      "title_zh": "摇曳露营△ 第四季",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 523664,
+      "syoboi_tid": null,
+      "official_site": "https://yurucamp.jp/fourth/",
+      "official_x": "https://x.com/yurucamp_anime"
+    },
+    {
+      "id": "ab04129224b3",
+      "title": "エレキシード",
+      "title_zh": "觉醒吧，铲屎官！",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 567438,
+      "syoboi_tid": null,
+      "official_site": "https://eleceed-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "9ee99da73e01",
+      "title": "カグラバチ",
+      "title_zh": "神乐钵",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 526576,
+      "syoboi_tid": null,
+      "official_site": "https://anime.kagurabachi.jp/",
+      "official_x": "https://x.com/kb_anime_jp"
+    },
+    {
+      "id": "91e46a36aaf2",
+      "title": "スキップとローファー 2期",
+      "title_zh": "跃动青春 第二季",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 529367,
+      "syoboi_tid": null,
+      "official_site": "https://skip-and-loafer.com/",
+      "official_x": "https://x.com/skip_and_loafer"
+    },
+    {
+      "id": "6be483df1119",
+      "title": "テンカイチ 日本最強武芸者決定戦",
+      "title_zh": "天下第一日本最强武士选拔赛",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 551668,
+      "syoboi_tid": null,
+      "official_site": "https://tenkaichi-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "cbc5dba57a82",
+      "title": "ビブリア古書堂の事件手帖",
+      "title_zh": "古书堂事件手帖",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 208710,
+      "syoboi_tid": null,
+      "official_site": "https://biblia-anime.com/",
+      "official_x": "https://x.com/biblia_pr"
+    },
+    {
+      "id": "43de400d9c4a",
+      "title": "メガネ、時々、ヤンキーくん",
+      "title_zh": "眼镜仔、偶尔、是不良",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 643653,
+      "syoboi_tid": null,
+      "official_site": "https://otasukebu.com/",
+      "official_x": "https://x.com/otasukebu_anime"
+    },
+    {
+      "id": "0178eae17ac2",
+      "title": "ロメリア戦記 第2クール",
+      "title_zh": "罗梅莉亚战记 第2部分",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 717930,
+      "syoboi_tid": null,
+      "official_site": "https://romelia-senki.com/",
+      "official_x": "https://x.com/romelia_senki"
+    },
+    {
+      "id": "e83d90853019",
+      "title": "僕の心のヤバイやつ 3期",
+      "title_zh": "我心里危险的东西 第三季",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 635266,
+      "syoboi_tid": null,
+      "official_site": "https://bokuyaba-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "8882954618f3",
+      "title": "千恋＊万花",
+      "title_zh": "千恋＊万花",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 682708,
+      "syoboi_tid": null,
+      "official_site": "https://senren.deregula.com/",
+      "official_x": "https://x.com/senren_anime"
+    },
+    {
+      "id": "9dc34ea10253",
+      "title": "尚善",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 516073,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "939ab25ed26b",
+      "title": "幸せカナコの殺し屋生活",
+      "title_zh": "加奈子的幸福杀手生活",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 713148,
+      "syoboi_tid": null,
+      "official_site": "https://happy-kanako-anime.jp/",
+      "official_x": "https://x.com/kanako__anime"
+    },
+    {
+      "id": "cceab76eca3c",
+      "title": "幼稚園WARS",
+      "title_zh": "幼儿园战争",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 590685,
+      "syoboi_tid": null,
+      "official_site": "https://www.youchienwars.com/",
+      "official_x": "https://x.com/youchienwars"
+    },
+    {
+      "id": "8b32d8b8308a",
+      "title": "忘却バッテリー 2期",
+      "title_zh": "失忆投捕 第二季",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 523842,
+      "syoboi_tid": null,
+      "official_site": "https://boukyaku-battery.com/",
+      "official_x": null
+    },
+    {
+      "id": "7171f18ace76",
+      "title": "放課後のアイドルには秘密がある",
+      "title_zh": "放学后的偶像有一个秘密",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 708236,
+      "syoboi_tid": null,
+      "official_site": "https://idol-afterschool.com/",
+      "official_x": "https://x.com/idolafterschool"
+    },
+    {
+      "id": "c45c088f25f1",
+      "title": "放課後帰宅びより",
+      "title_zh": "放学后归宅日常",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 543876,
+      "syoboi_tid": null,
+      "official_site": "https://hokabiyo.com/",
+      "official_x": "https://x.com/hokabiyo_pr"
+    },
+    {
+      "id": "981aee68e453",
+      "title": "暴食のベルセルク 2期",
+      "title_zh": "暴食狂战士 第二季",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 645237,
+      "syoboi_tid": null,
+      "official_site": "https://bousyoku-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "6038317d0e52",
+      "title": "朱色の仮面 第2クール",
+      "title_zh": "朱色的面具 第2部分",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 637949,
+      "syoboi_tid": null,
+      "official_site": "https://the-vermilion-mask.com/",
+      "official_x": null
+    },
+    {
+      "id": "4c891d3337ec",
+      "title": "桃源暗鬼 ～日光・華厳の滝編～ 第2クール",
+      "title_zh": "桃源暗鬼 ～日光・华严之泷篇～ 第2部分",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": 12,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 702986,
+      "syoboi_tid": null,
+      "official_site": "https://tougenanki-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "ae5225268f5d",
+      "title": "楠木さんは高校デビューに失敗している",
+      "title_zh": "楠木同学高中出道失败了",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 677099,
+      "syoboi_tid": null,
+      "official_site": "https://kusunokisan-debut.com/",
+      "official_x": "https://x.com/kusunokisan_off"
+    },
+    {
+      "id": "8a1704a9c101",
+      "title": "機動戦士ガンダムRG XARX-ZERO",
+      "title_zh": "机动战士高达RG XARX-ZERO",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 677709,
+      "syoboi_tid": null,
+      "official_site": "https://gundam-official.com/titles/rg-project/xarx-zero/",
+      "official_x": null
+    },
+    {
+      "id": "cf6a5fc21a22",
+      "title": "涙雨とセレナーデ",
+      "title_zh": "泪雨和小夜曲",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 627172,
+      "syoboi_tid": null,
+      "official_site": "https://namidaame-anime.com/",
+      "official_x": "https://x.com/anime_namidaame"
+    },
+    {
+      "id": "3116e8b651b2",
+      "title": "緋弾のアリアCorto",
+      "title_zh": "绯弹的亚里亚 Corto",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 641484,
+      "syoboi_tid": null,
+      "official_site": "https://kadokawa-animation.jp/lineup/aria_corto",
+      "official_x": "https://x.com/ariaanniversary"
+    },
+    {
+      "id": "ceae8e5a45c7",
+      "title": "薬屋のひとりごと 3期 クール2",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "453de326c359",
+      "title": "薬屋のひとりごと 第3期 第2クール",
+      "title_zh": "药屋少女的呢喃 第三季 第2部分",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": 12,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 599893,
+      "syoboi_tid": null,
+      "official_site": "https://kusuriyanohitorigoto.jp/",
+      "official_x": null
+    },
+    {
+      "id": "15ad522ce66e",
+      "title": "転生したらスライムだった件 クレイマンREVENGE",
+      "title_zh": "关于我转生变成史莱姆这档事 克莱曼Revenge",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 707720,
+      "syoboi_tid": null,
+      "official_site": "https://www.ten-sura.com/anime/clayman-revenge",
+      "official_x": "https://x.com/ten_sura_anime"
+    },
+    {
+      "id": "547ba5a99e25",
+      "title": "運命の巻戻士",
+      "title_zh": "命运的倒带士",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 569450,
+      "syoboi_tid": null,
+      "official_site": "https://makimodosi.com/",
+      "official_x": "https://x.com/MAKIMODOSIanime"
+    },
+    {
+      "id": "7b994dbb9cc2",
+      "title": "魔女と傭兵",
+      "title_zh": "魔女与佣兵",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 641490,
+      "syoboi_tid": null,
+      "official_site": "https://www.anime-witch-mercenary-official.com/",
+      "official_x": "https://x.com/anime_majyohei"
+    },
+    {
+      "id": "35266dd5bc62",
+      "title": "シバつき物件",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-07",
+      "time_begin": "2027-07-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 718021,
+      "syoboi_tid": null,
+      "official_site": "https://shibatsukibukken.com/",
+      "official_x": "https://x.com/shiba_inu_muu"
+    },
+    {
+      "id": "840031a80aa2",
+      "title": "乙女ゲームのヒロインで最強サバイバル",
+      "title_zh": "身为女性向游戏的女主角挑战最强生存剧",
+      "category": "TVA",
+      "bucket": "2027-07",
+      "time_begin": "2027-07-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 532404,
+      "syoboi_tid": null,
+      "official_site": "https://otosaba-anime.com/",
+      "official_x": "https://x.com/otosaba_anime"
+    },
+    {
+      "id": "a42dad207327",
+      "title": "転生したらスライムだった件 4期 第3クール",
+      "title_zh": "关于我转生变成史莱姆这档事 第四季 第3部分",
+      "category": "TVA",
+      "bucket": "2027-07",
+      "time_begin": "2027-07-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 616596,
+      "syoboi_tid": null,
+      "official_site": "https://www.ten-sura.com/anime/tensura",
+      "official_x": "https://x.com/ten_sura_anime"
+    },
+    {
+      "id": "3775dc597d9f",
+      "title": "高度に発達した医学は魔法と区別がつかない",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-07",
+      "time_begin": "2027-07-31 23:45:00",
+      "episode": null,
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://koimaho-anime.com/",
+      "official_x": "https://x.com/koimaho_anime"
+    },
+    {
+      "id": "eab431fc89bf",
+      "title": "ダンジョン飯 2期",
+      "title_zh": "迷宫饭 第二季",
+      "category": "TVA",
+      "bucket": "2027-10",
+      "time_begin": "2027-10-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_x"
+      ],
+      "bgm_id": 499073,
+      "syoboi_tid": null,
+      "official_site": "https://delicious-in-dungeon.com/",
+      "official_x": null
+    },
+    {
+      "id": "dccc33aad5d5",
+      "title": "葬送のフリーレン 3期 黄金郷編",
+      "title_zh": "葬送的芙莉莲 第三季 黄金乡篇",
+      "category": "TVA",
+      "bucket": "2027-10",
+      "time_begin": "2027-10-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 638133,
+      "syoboi_tid": null,
+      "official_site": "https://frieren-anime.jp/",
+      "official_x": "https://x.com/Anime_Frieren"
+    },
+    {
+      "id": "07cee64a4d41",
+      "title": "劇場版 陰の実力者 になりたくて！ 残響編",
+      "title_zh": "剧场版 想要成为影之实力者！ 残响篇",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-05-31",
+      "episode": null,
+      "missing_fields": [
+        "release_date"
+      ],
+      "bgm_id": 471345,
+      "syoboi_tid": null,
+      "official_site": "https://shadow-garden.jp/",
+      "official_x": null
+    },
+    {
+      "id": "f3c48e5fc2b8",
+      "title": "鵺の陰陽師",
+      "title_zh": "鵺之阴阳师",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-07-31",
+      "episode": null,
+      "missing_fields": [
+        "release_date"
+      ],
+      "bgm_id": 712066,
+      "syoboi_tid": null,
+      "official_site": "https://www.nues-exorcist.com/",
+      "official_x": "https://x.com/NuesExorcist_PR"
+    },
+    {
+      "id": "1963d67f6b3d",
+      "title": "CHERRY AND VIRGIN",
+      "title_zh": "处男与处女",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "release_date",
+        "official_site"
+      ],
+      "bgm_id": 334271,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "b029e5eb842b",
+      "title": "WASTED CHEF",
+      "title_zh": null,
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "release_date"
+      ],
+      "bgm_id": 439068,
+      "syoboi_tid": null,
+      "official_site": "https://kadokawa-animation.jp/wasted-chef/",
+      "official_x": "https://x.com/wastedchef_pj"
+    },
+    {
+      "id": "0f6795820272",
+      "title": "ポケモン：ワイルドカード",
+      "title_zh": "宝可梦：狂野卡牌",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "release_date"
+      ],
+      "bgm_id": 698630,
+      "syoboi_tid": null,
+      "official_site": "https://www.pokemon.co.jp/ex/wildcard/",
+      "official_x": "https://x.com/pokemoncard_mov"
+    },
+    {
+      "id": "b8aa7e25036f",
+      "title": "怪獣デコード アイダラの指輪",
+      "title_zh": "怪兽解码 艾达拉的指环",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "release_date"
+      ],
+      "bgm_id": 584647,
+      "syoboi_tid": null,
+      "official_site": "https://www.kaiju-decode.com/",
+      "official_x": null
+    },
+    {
+      "id": "ce770d643780",
+      "title": "ぷちきゅあ シーズン5",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2026",
+      "time_begin": "2026-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": 8124,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "f5166170a553",
+      "title": "99回断罪されたループ令嬢ですが今世は「超絶愛されモード」ですって!?",
+      "title_zh": "99次被处决的炮灰女配今世坚拒「超绝爱模式」",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 568573,
+      "syoboi_tid": null,
+      "official_site": "https://99times-loop.com/",
+      "official_x": null
+    },
+    {
+      "id": "ca80614269b4",
+      "title": "Fate/kaleid liner プリズマ☆イリヤ FINALE",
+      "title_zh": "Fate/kaleid liner 魔法少女☆伊莉雅 FINALE",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 347191,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "d9f951fbb8a7",
+      "title": "SPY×FAMILY Season 4",
+      "title_zh": "间谍过家家 第四季",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 719314,
+      "syoboi_tid": null,
+      "official_site": "https://spy-family.net/",
+      "official_x": "https://twitter.com/spyfamily_anime"
+    },
+    {
+      "id": "c40028ed21a2",
+      "title": "おぼっちゃまくん REBORN",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 515087,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-asahi.co.jp/obocchamakun-reborn/",
+      "official_x": null
+    },
+    {
+      "id": "9a805d32b9fc",
+      "title": "のあ先輩はともだち。",
+      "title_zh": "望爱前辈是朋友",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 668250,
+      "syoboi_tid": null,
+      "official_site": "https://noasenpai-anime.com/",
+      "official_x": "https://x.com/noasenpai_anime"
+    },
+    {
+      "id": "092296b70f05",
+      "title": "ウィッチウォッチ 2期",
+      "title_zh": "魔女与使魔 2期",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 592175,
+      "syoboi_tid": null,
+      "official_site": "https://witchwatch-anime.com/",
+      "official_x": "https://x.com/WITCHWATCHanime"
+    },
+    {
+      "id": "f13df86d3e45",
+      "title": "カナン様はあくまでチョロい 2 EASY",
+      "title_zh": "迦楠大人的白给是恶魔级 第二季",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 662395,
+      "syoboi_tid": null,
+      "official_site": "https://kanachoro-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "f424c5d7af80",
+      "title": "コードギアス 星追いのアスパル",
+      "title_zh": "Code Geass 逐星的阿斯帕尔",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 613910,
+      "syoboi_tid": null,
+      "official_site": "https://geass.jp/aspal/",
+      "official_x": "https://x.com/GEASS_Aspal"
+    },
+    {
+      "id": "2c941078515c",
+      "title": "サンダー3 Season2",
+      "title_zh": "雷霆三人行 第二季",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 708896,
+      "syoboi_tid": null,
+      "official_site": "https://thunder3-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "a40343ef7c62",
+      "title": "スタジオカバナ",
+      "title_zh": "思密录音室",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 674574,
+      "syoboi_tid": null,
+      "official_site": "https://studio-cabana.com/",
+      "official_x": null
+    },
+    {
+      "id": "6f9d666074b6",
+      "title": "ソアラと魔物の家",
+      "title_zh": "索亚菈与魔物之家",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 665107,
+      "syoboi_tid": null,
+      "official_site": "https://soara-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "bbf0b5e2fe9e",
+      "title": "ダンダダン 3期",
+      "title_zh": "胆大党 3期",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 586108,
+      "syoboi_tid": null,
+      "official_site": "https://anime-dandadan.com/",
+      "official_x": null
+    },
+    {
+      "id": "3a738619ef05",
+      "title": "ダークギャザリング 2期",
+      "title_zh": "黑暗集会 第二季",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 601910,
+      "syoboi_tid": null,
+      "official_site": "https://darkgathering.jp/",
+      "official_x": null
+    },
+    {
+      "id": "e3f8155063d4",
+      "title": "デュアルシャドウ～Precure Villain Heroines～",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 716534,
+      "syoboi_tid": null,
+      "official_site": "https://www.toei-anim.co.jp/tv/dualshadow/",
+      "official_x": null
+    },
+    {
+      "id": "4317577619a2",
+      "title": "ハイキュー!! バケモノたちの行くところ",
+      "title_zh": "排球少年 怪物们的远征",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 541282,
+      "syoboi_tid": null,
+      "official_site": "https://haikyu.jp/",
+      "official_x": null
+    },
+    {
+      "id": "ec66161271f8",
+      "title": "ファントムバスターズ",
+      "title_zh": "幻影敢死队",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 706980,
+      "syoboi_tid": null,
+      "official_site": "https://phanbus-anime.jp/",
+      "official_x": "https://x.com/phanbus_anime"
+    },
+    {
+      "id": "481cfa3defce",
+      "title": "ブレイド＆バスタード",
+      "title_zh": "BLADE&BASTARD",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 520643,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "bef19247d7af",
+      "title": "モンスターの肉を食っていたら王位に就いた件",
+      "title_zh": "关于吃了魔兽肉就登上王位这档事",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 711277,
+      "syoboi_tid": null,
+      "official_site": "https://mon-niku.com/",
+      "official_x": null
+    },
+    {
+      "id": "46ec304e297b",
+      "title": "レベルロボチカ",
+      "title_zh": "RE:BEL ROBOTICA",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 663205,
+      "syoboi_tid": null,
+      "official_site": "https://rebelrobotica-anime.com/",
+      "official_x": "https://x.com/robotica_anime"
+    },
+    {
+      "id": "ab3bbe8fe67c",
+      "title": "ヴァンパイア十字界",
+      "title_zh": "吸血十字界",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 710386,
+      "syoboi_tid": null,
+      "official_site": "https://vampirex-anime.com/",
+      "official_x": "https://x.com/VampireX_anime"
+    },
+    {
+      "id": "2fdfb3ce229b",
+      "title": "七つ屋 志のぶの宝石匣",
+      "title_zh": "当铺千金的珠宝盒",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 719834,
+      "syoboi_tid": null,
+      "official_site": "https://nanatsuya-shinobu-anime.com/",
+      "official_x": "https://x.com/nanatsuya_pr"
+    },
+    {
+      "id": "0f49f73205f7",
+      "title": "不運からの最強男",
+      "title_zh": "来自厄运的最强男",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 585455,
+      "syoboi_tid": null,
+      "official_site": "https://fuunsaikyo.asmik-ace.co.jp/",
+      "official_x": null
+    },
+    {
+      "id": "868f66b991a0",
+      "title": "北斗の拳 -FIST OF THE NORTH STAR- 第２クール",
+      "title_zh": "北斗神拳 第2部分",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 663983,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "cff3c97ca880",
+      "title": "地元のいじめっ子達に仕返ししようとしたら、別の戦いが始まった。",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh"
+      ],
+      "bgm_id": 727596,
+      "syoboi_tid": null,
+      "official_site": "https://ijihaji-anime.com/",
+      "official_x": "https://x.com/ijihaji_anime"
+    },
+    {
+      "id": "b2bf12e8e95f",
+      "title": "性別「モナリザ」の君へ。",
+      "title_zh": "致性别为蒙娜丽莎的你。",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 567884,
+      "syoboi_tid": null,
+      "official_site": "https://monalisa-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "0850eb2ee5e7",
+      "title": "恋せよまやかし天使ども",
+      "title_zh": "恋爱吧，假面天使！",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 659613,
+      "syoboi_tid": null,
+      "official_site": "https://koidomo-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "fb25de4afd98",
+      "title": "悪役令嬢の中の人",
+      "title_zh": "恶役千金的真面目",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 561470,
+      "syoboi_tid": null,
+      "official_site": "https://nakanohito-pr.com/",
+      "official_x": null
+    },
+    {
+      "id": "505670ffd2aa",
+      "title": "悪役令嬢の追放後！教会改革ごはんで悠々シスター暮らし",
+      "title_zh": "反派千金流放后！利用教会改革美食过上悠然的修女生活",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": 576252,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "3ec5cadc8ed7",
+      "title": "戦奏教室",
+      "title_zh": "战奏教室",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 664757,
+      "syoboi_tid": null,
+      "official_site": "https://thebuglecall-anime.com/",
+      "official_x": "https://x.com/BugleCall_anime"
+    },
+    {
+      "id": "cd035f9511bf",
+      "title": "新こちら葛飾区亀有公園前派出所",
+      "title_zh": "新乌龙派出所",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 616671,
+      "syoboi_tid": null,
+      "official_site": "https://kochikame-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "266aa07b688b",
+      "title": "時々ボソッとロシア語でデレる隣のアーリャさん 2期",
+      "title_zh": "不时轻声地以俄语遮羞的邻座艾莉同学 第二季",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 513725,
+      "syoboi_tid": null,
+      "official_site": "https://roshidere.com/",
+      "official_x": "https://x.com/roshidere"
+    },
+    {
+      "id": "ebf9db720e4d",
+      "title": "最弱な僕は＜壁抜けバグ＞で成り上がる",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "aa404bb74e57",
+      "title": "最強魔法師の隠遁計画",
+      "title_zh": "最强魔法师的隐遁计划",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 659292,
+      "syoboi_tid": null,
+      "official_site": "https://saikyo-mahoushi.com/",
+      "official_x": null
+    },
+    {
+      "id": "ee4edd74d7ec",
+      "title": "狼と香辛料 2期",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    },
+    {
+      "id": "7e286ab5225a",
+      "title": "王様のプロポーズ",
+      "title_zh": "国王的求婚",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 600771,
+      "syoboi_tid": null,
+      "official_site": "https://kingpropose.com/",
+      "official_x": null
+    },
+    {
+      "id": "af1783c13efc",
+      "title": "盾の勇者の成り上がり 第5期",
+      "title_zh": "盾之勇者成名录 5期",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 588077,
+      "syoboi_tid": null,
+      "official_site": "http://shieldhero-anime.jp/",
+      "official_x": null
+    },
+    {
+      "id": "d4507697eb18",
+      "title": "真夜中ハートチューン 2期",
+      "title_zh": "午夜的倾心旋律 第二季",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 637518,
+      "syoboi_tid": null,
+      "official_site": "https://mayochu-anime.com/",
+      "official_x": null
+    },
+    {
+      "id": "e01bcf3541b2",
+      "title": "重兵装型女子高生",
+      "title_zh": "重兵装型女高中生",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 658111,
+      "syoboi_tid": null,
+      "official_site": "https://juheiso.jp/",
+      "official_x": null
+    },
+    {
+      "id": "de6eec1fef3a",
+      "title": "雨夜の月",
+      "title_zh": "雨夜之月",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date"
+      ],
+      "bgm_id": 524236,
+      "syoboi_tid": null,
+      "official_site": "https://amayonotsuki.jp/",
+      "official_x": "https://x.com/anime_amayo"
+    },
+    {
+      "id": "8da4956f89bd",
+      "title": "骨ドラゴンのマナ娘",
+      "title_zh": "骨龙的宝贝",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 633237,
+      "syoboi_tid": null,
+      "official_site": "https://honedora.com/",
+      "official_x": null
+    },
+    {
+      "id": "cb93185dd684",
+      "title": "７人の眠り姫",
+      "title_zh": "爱寐七公主",
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 666849,
+      "syoboi_tid": null,
+      "official_site": "https://7-sleepingbeauties.com/",
+      "official_x": null
+    },
+    {
+      "id": "ddd829d7db5a",
+      "title": "劇場版 ソードアート・オンライン - インテグラル・ドメイン -",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2028",
+      "time_begin": "2028-12-31",
+      "episode": null,
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null
+    }
+  ]
+}

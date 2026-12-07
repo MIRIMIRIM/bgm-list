@@ -1,0 +1,134 @@
+{
+  "season": "2027-10",
+  "label": "2027 秋季",
+  "ref_date_iso": "2027-10-15",
+  "schedule_count": 2,
+  "movies_url": "/movies/2027/",
+  "weekday_filters": [
+    {
+      "key": "all",
+      "label": "全部",
+      "count": 2,
+      "show_count": false
+    },
+    {
+      "key": "1",
+      "label": "周一",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "2",
+      "label": "周二",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "3",
+      "label": "周三",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "4",
+      "label": "周四",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "5",
+      "label": "周五",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "6",
+      "label": "周六",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "0",
+      "label": "周日",
+      "count": 0,
+      "show_count": true
+    },
+    {
+      "key": "tbd",
+      "label": "待定",
+      "count": 2,
+      "show_count": true
+    }
+  ],
+  "category_filters": [],
+  "schedule_entries": [
+    {
+      "id": "eab431fc89bf",
+      "anchor": "item-eab431fc89bf",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "ダンジョン飯 2期",
+      "title_zh": "迷宫饭 第二季",
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://delicious-in-dungeon.com/",
+      "official_x_url": null,
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
+    },
+    {
+      "id": "dccc33aad5d5",
+      "anchor": "item-dccc33aad5d5",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "葬送のフリーレン 3期 黄金郷編",
+      "title_zh": "葬送的芙莉莲 第三季 黄金乡篇",
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://frieren-anime.jp/",
+      "official_x_url": "https://x.com/Anime_Frieren",
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
+    }
+  ]
+}

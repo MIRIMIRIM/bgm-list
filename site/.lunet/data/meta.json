@@ -1,0 +1,360 @@
+{
+  "default_season": "2027-01",
+  "default_movie_year": "2027",
+  "updated_at": "2026-12-07T11:23:21+09:00",
+  "updated_at_display": "2026-12-07 11:23",
+  "seasons": [
+    {
+      "season": "2027-10",
+      "label": "2027 秋季",
+      "schedule_count": 2,
+      "schedule_url": "/2027-10/",
+      "movies_url": "/movies/2027/"
+    },
+    {
+      "season": "2027-07",
+      "label": "2027 夏季",
+      "schedule_count": 4,
+      "schedule_url": "/2027-07/",
+      "movies_url": "/movies/2027/"
+    },
+    {
+      "season": "2027-04",
+      "label": "2027 春季",
+      "schedule_count": 33,
+      "schedule_url": "/2027-04/",
+      "movies_url": "/movies/2027/"
+    },
+    {
+      "season": "2027-01",
+      "label": "2027 冬季",
+      "schedule_count": 82,
+      "schedule_url": "/2027-01/",
+      "movies_url": "/movies/2027/"
+    },
+    {
+      "season": "2026-10",
+      "label": "2026 秋季",
+      "schedule_count": 84,
+      "schedule_url": "/2026-10/",
+      "movies_url": "/movies/2026/"
+    },
+    {
+      "season": "2026-07",
+      "label": "2026 夏季",
+      "schedule_count": 76,
+      "schedule_url": "/2026-07/",
+      "movies_url": "/movies/2026/"
+    },
+    {
+      "season": "2026-04",
+      "label": "2026 春季",
+      "schedule_count": 83,
+      "schedule_url": "/2026-04/",
+      "movies_url": "/movies/2026/"
+    },
+    {
+      "season": "2026-01",
+      "label": "2026 冬季",
+      "schedule_count": 71,
+      "schedule_url": "/2026-01/",
+      "movies_url": "/movies/2026/"
+    },
+    {
+      "season": "2025-10",
+      "label": "2025 秋季",
+      "schedule_count": 59,
+      "schedule_url": "/2025-10/",
+      "movies_url": "/movies/2025/"
+    },
+    {
+      "season": "2025-07",
+      "label": "2025 夏季",
+      "schedule_count": 73,
+      "schedule_url": "/2025-07/",
+      "movies_url": "/movies/2025/"
+    },
+    {
+      "season": "2025-04",
+      "label": "2025 春季",
+      "schedule_count": 71,
+      "schedule_url": "/2025-04/",
+      "movies_url": "/movies/2025/"
+    },
+    {
+      "season": "2025-01",
+      "label": "2025 冬季",
+      "schedule_count": 57,
+      "schedule_url": "/2025-01/",
+      "movies_url": "/movies/2025/"
+    },
+    {
+      "season": "2024-10",
+      "label": "2024 秋季",
+      "schedule_count": 63,
+      "schedule_url": "/2024-10/",
+      "movies_url": "/movies/2024/"
+    },
+    {
+      "season": "2024-07",
+      "label": "2024 夏季",
+      "schedule_count": 56,
+      "schedule_url": "/2024-07/",
+      "movies_url": "/movies/2024/"
+    },
+    {
+      "season": "2024-04",
+      "label": "2024 春季",
+      "schedule_count": 61,
+      "schedule_url": "/2024-04/",
+      "movies_url": "/movies/2024/"
+    },
+    {
+      "season": "2024-01",
+      "label": "2024 冬季",
+      "schedule_count": 54,
+      "schedule_url": "/2024-01/",
+      "movies_url": "/movies/2024/"
+    },
+    {
+      "season": "2023-10",
+      "label": "2023 秋季",
+      "schedule_count": 73,
+      "schedule_url": "/2023-10/",
+      "movies_url": "/movies/2023/"
+    },
+    {
+      "season": "2023-07",
+      "label": "2023 夏季",
+      "schedule_count": 58,
+      "schedule_url": "/2023-07/",
+      "movies_url": "/movies/2023/"
+    },
+    {
+      "season": "2023-04",
+      "label": "2023 春季",
+      "schedule_count": 58,
+      "schedule_url": "/2023-04/",
+      "movies_url": "/movies/2023/"
+    },
+    {
+      "season": "2023-01",
+      "label": "2023 冬季",
+      "schedule_count": 66,
+      "schedule_url": "/2023-01/",
+      "movies_url": "/movies/2023/"
+    },
+    {
+      "season": "2022-10",
+      "label": "2022 秋季",
+      "schedule_count": 61,
+      "schedule_url": "/2022-10/",
+      "movies_url": "/movies/2022/"
+    },
+    {
+      "season": "2022-07",
+      "label": "2022 夏季",
+      "schedule_count": 59,
+      "schedule_url": "/2022-07/",
+      "movies_url": "/movies/2022/"
+    },
+    {
+      "season": "2022-04",
+      "label": "2022 春季",
+      "schedule_count": 70,
+      "schedule_url": "/2022-04/",
+      "movies_url": "/movies/2022/"
+    },
+    {
+      "season": "2022-01",
+      "label": "2022 冬季",
+      "schedule_count": 44,
+      "schedule_url": "/2022-01/",
+      "movies_url": "/movies/2022/"
+    },
+    {
+      "season": "2021-10",
+      "label": "2021 秋季",
+      "schedule_count": 59,
+      "schedule_url": "/2021-10/",
+      "movies_url": "/movies/2021/"
+    },
+    {
+      "season": "2021-07",
+      "label": "2021 夏季",
+      "schedule_count": 44,
+      "schedule_url": "/2021-07/",
+      "movies_url": "/movies/2021/"
+    },
+    {
+      "season": "2021-04",
+      "label": "2021 春季",
+      "schedule_count": 70,
+      "schedule_url": "/2021-04/",
+      "movies_url": "/movies/2021/"
+    },
+    {
+      "season": "2021-01",
+      "label": "2021 冬季",
+      "schedule_count": 61,
+      "schedule_url": "/2021-01/",
+      "movies_url": "/movies/2021/"
+    },
+    {
+      "season": "2020-10",
+      "label": "2020 秋季",
+      "schedule_count": 53,
+      "schedule_url": "/2020-10/",
+      "movies_url": "/movies/2020/"
+    },
+    {
+      "season": "2020-07",
+      "label": "2020 夏季",
+      "schedule_count": 33,
+      "schedule_url": "/2020-07/",
+      "movies_url": "/movies/2020/"
+    },
+    {
+      "season": "2020-04",
+      "label": "2020 春季",
+      "schedule_count": 54,
+      "schedule_url": "/2020-04/",
+      "movies_url": "/movies/2020/"
+    },
+    {
+      "season": "2020-01",
+      "label": "2020 冬季",
+      "schedule_count": 49,
+      "schedule_url": "/2020-01/",
+      "movies_url": "/movies/2020/"
+    },
+    {
+      "season": "2019-10",
+      "label": "2019 秋季",
+      "schedule_count": 59,
+      "schedule_url": "/2019-10/",
+      "movies_url": "/movies/2019/"
+    },
+    {
+      "season": "2019-07",
+      "label": "2019 夏季",
+      "schedule_count": 41,
+      "schedule_url": "/2019-07/",
+      "movies_url": "/movies/2019/"
+    },
+    {
+      "season": "2019-04",
+      "label": "2019 春季",
+      "schedule_count": 40,
+      "schedule_url": "/2019-04/",
+      "movies_url": "/movies/2019/"
+    },
+    {
+      "season": "2019-01",
+      "label": "2019 冬季",
+      "schedule_count": 43,
+      "schedule_url": "/2019-01/",
+      "movies_url": "/movies/2019/"
+    },
+    {
+      "season": "2018-10",
+      "label": "2018 秋季",
+      "schedule_count": 58,
+      "schedule_url": "/2018-10/",
+      "movies_url": "/movies/2018/"
+    },
+    {
+      "season": "2018-07",
+      "label": "2018 夏季",
+      "schedule_count": 56,
+      "schedule_url": "/2018-07/",
+      "movies_url": "/movies/2018/"
+    },
+    {
+      "season": "2018-04",
+      "label": "2018 春季",
+      "schedule_count": 85,
+      "schedule_url": "/2018-04/",
+      "movies_url": "/movies/2018/"
+    },
+    {
+      "season": "2018-01",
+      "label": "2018 冬季",
+      "schedule_count": 58,
+      "schedule_url": "/2018-01/",
+      "movies_url": "/movies/2018/"
+    }
+  ],
+  "movie_years": [
+    {
+      "year": "2027",
+      "label": "2027 年",
+      "movie_count": 19,
+      "movies_url": "/movies/2027/",
+      "schedule_url": "/2027-01/"
+    },
+    {
+      "year": "2026",
+      "label": "2026 年",
+      "movie_count": 37,
+      "movies_url": "/movies/2026/",
+      "schedule_url": "/2026-10/"
+    },
+    {
+      "year": "2025",
+      "label": "2025 年",
+      "movie_count": 31,
+      "movies_url": "/movies/2025/",
+      "schedule_url": "/2025-10/"
+    },
+    {
+      "year": "2024",
+      "label": "2024 年",
+      "movie_count": 32,
+      "movies_url": "/movies/2024/",
+      "schedule_url": "/2024-10/"
+    },
+    {
+      "year": "2023",
+      "label": "2023 年",
+      "movie_count": 49,
+      "movies_url": "/movies/2023/",
+      "schedule_url": "/2023-10/"
+    },
+    {
+      "year": "2022",
+      "label": "2022 年",
+      "movie_count": 73,
+      "movies_url": "/movies/2022/",
+      "schedule_url": "/2022-10/"
+    },
+    {
+      "year": "2021",
+      "label": "2021 年",
+      "movie_count": 84,
+      "movies_url": "/movies/2021/",
+      "schedule_url": "/2021-10/"
+    },
+    {
+      "year": "2020",
+      "label": "2020 年",
+      "movie_count": 76,
+      "movies_url": "/movies/2020/",
+      "schedule_url": "/2020-10/"
+    },
+    {
+      "year": "2019",
+      "label": "2019 年",
+      "movie_count": 68,
+      "movies_url": "/movies/2019/",
+      "schedule_url": "/2019-10/"
+    },
+    {
+      "year": "2018",
+      "label": "2018 年",
+      "movie_count": 15,
+      "movies_url": "/movies/2018/",
+      "schedule_url": "/2018-10/"
+    }
+  ]
+}
