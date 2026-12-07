@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T14:50:59+09:00",
+  "generated_at": "2026-12-07T15:57:12+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 247,
+  "total_items": 234,
   "items": [
     {
       "id": "f5a002de0877",
@@ -26,7 +26,9 @@
       "syoboi_tid": 8125,
       "official_site": null,
       "official_x": null,
-      "episode": 4
+      "episode": 4,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "4fb978cca704",
@@ -34,9 +36,8 @@
       "title_zh": null,
       "category": "TVA",
       "bucket": "2027-01",
-      "time_begin": "2026-12-11",
+      "time_begin": "2026-12-11 17:00:00",
       "missing_fields": [
-        "time_begin_clock",
         "episode",
         "title_zh"
       ],
@@ -44,7 +45,9 @@
       "syoboi_tid": null,
       "official_site": "https://karadaniiiotoko.af-original.com/",
       "official_x": "https://x.com/karadanii_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "AnimeFesta"
     },
     {
       "id": "367b0e4c8780",
@@ -62,7 +65,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": 12
+      "episode": 12,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "73a8e04b563f",
@@ -79,7 +84,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": 8
+      "episode": 8,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "eca92d893d7e",
@@ -95,7 +102,9 @@
       "syoboi_tid": 8108,
       "official_site": "https://tenseielf.asmik-ace.co.jp/",
       "official_x": "https://x.com/tenseielf",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "48b542d78862",
@@ -112,7 +121,9 @@
       "syoboi_tid": 8116,
       "official_site": "https://www.monogatari-series.com/oms/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "e3b2c9d44b88",
@@ -128,7 +139,9 @@
       "syoboi_tid": null,
       "official_site": "https://atashinchi-next.com/",
       "official_x": "https://x.com/atashinchimovie",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "b4ad596eea30",
@@ -144,7 +157,9 @@
       "syoboi_tid": 8113,
       "official_site": "https://odebuakujo-anime.com/",
       "official_x": "https://x.com/odebuakujo_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8e1a04d7c867",
@@ -160,26 +175,9 @@
       "syoboi_tid": null,
       "official_site": "https://zom-ore.com",
       "official_x": "https://x.com/zom_ore",
-      "episode": null
-    },
-    {
-      "id": "2cbdfdf95640",
-      "title": "アニコミ「青春のやり直しは異世界で」",
-      "title_zh": null,
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-03",
-      "missing_fields": [
-        "time_begin_clock",
-        "episode",
-        "title_zh",
-        "official_x"
-      ],
-      "bgm_id": 700276,
-      "syoboi_tid": null,
-      "official_site": "https://renta.papy.co.jp/renta/sc/frm/page/original/c_anicomitv-seishun.htm",
-      "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "258d13c8cc07",
@@ -195,7 +193,9 @@
       "syoboi_tid": 8132,
       "official_site": "https://himehimo.jp/",
       "official_x": "https://x.com/himehimo0410",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "5330944ff755",
@@ -211,7 +211,9 @@
       "syoboi_tid": null,
       "official_site": "https://hagureidol.deregula.com/",
       "official_x": "https://x.com/hagure_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "AnimeFesta"
     },
     {
       "id": "167685fe869a",
@@ -227,7 +229,29 @@
       "syoboi_tid": null,
       "official_site": "https://onnashisho.deregula.com/",
       "official_x": "https://x.com/shisho_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "2cbdfdf95640",
+      "title": "アニコミ「青春のやり直しは異世界で」",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-03 25:20:00",
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 700276,
+      "syoboi_tid": null,
+      "official_site": "https://renta.papy.co.jp/renta/sc/frm/page/original/c_anicomitv-seishun.htm",
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8b586e3f38d8",
@@ -244,7 +268,9 @@
       "syoboi_tid": null,
       "official_site": "https://zatsuyofuyo-pr.com/",
       "official_x": "https://x.com/zatsuyofuyo_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7959d117109a",
@@ -261,7 +287,9 @@
       "syoboi_tid": 8131,
       "official_site": "https://arafo-kenja.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "a503d8905292",
@@ -278,7 +306,9 @@
       "syoboi_tid": null,
       "official_site": "https://animationid.com/haruandgen/",
       "official_x": "https://x.com/haruandgen",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "c84fd101cbdd",
@@ -294,7 +324,9 @@
       "syoboi_tid": null,
       "official_site": "http://shin-oishinbo-anime.com/",
       "official_x": "https://x.com/oishinbo_ch",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "b16f7e5574b5",
@@ -311,7 +343,9 @@
       "syoboi_tid": null,
       "official_site": "https://anime.monster-strike.com/meradeath/",
       "official_x": "https://x.com/monst_animation",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ee6362ace735",
@@ -327,7 +361,9 @@
       "syoboi_tid": null,
       "official_site": "https://marriagetoxin-anime.com/",
       "official_x": "https://x.com/marritoxi_PR",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "5aaee15c2636",
@@ -343,7 +379,9 @@
       "syoboi_tid": 8119,
       "official_site": "https://monaxmedaka.com/",
       "official_x": "https://x.com/monaxmedaka",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ab68addae108",
@@ -360,7 +398,9 @@
       "syoboi_tid": null,
       "official_site": "https://touken-ranbu.athree3pr.com/",
       "official_x": "https://x.com/wnpk_tkrb_s",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "15f77a23bbe2",
@@ -376,7 +416,9 @@
       "syoboi_tid": 8099,
       "official_site": "https://www.soudouki.com/",
       "official_x": "https://x.com/soudouki_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "9c674b105528",
@@ -392,7 +434,10 @@
       "syoboi_tid": null,
       "official_site": "https://kekkaishi-ichirinka-anime.com/",
       "official_x": "https://x.com/ichirinka_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null,
+      "broadcast_note": "初回1小时特别篇"
     },
     {
       "id": "511378254450",
@@ -408,7 +453,9 @@
       "syoboi_tid": 8121,
       "official_site": "https://gachanime.jp/",
       "official_x": "https://x.com/gachanime_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "b8459bc3548a",
@@ -426,7 +473,9 @@
       "syoboi_tid": null,
       "official_site": "https://mobugao-reijo.aniplex.co.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "00558db56da6",
@@ -443,7 +492,9 @@
       "syoboi_tid": null,
       "official_site": "https://toratsugumi.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "bc3c8c6c28a9",
@@ -459,7 +510,9 @@
       "syoboi_tid": null,
       "official_site": "https://anime.charisma-house.com/",
       "official_x": "https://x.com/charisma__house",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "00f67bdb9d04",
@@ -475,7 +528,9 @@
       "syoboi_tid": 8122,
       "official_site": "https://boukensha-license-anime.com/",
       "official_x": "https://x.com/BokenshaLicense",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "d66a35e9abb2",
@@ -493,7 +548,9 @@
       "syoboi_tid": null,
       "official_site": "https://isekai-douraku.aniplex.co.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "4a683ff9de78",
@@ -509,7 +566,9 @@
       "syoboi_tid": 8133,
       "official_site": "https://chiharasan-anime.com/",
       "official_x": "https://x.com/chihara_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "スーパーアニメイズムTURBO"
     },
     {
       "id": "5aa8759025c4",
@@ -525,7 +584,9 @@
       "syoboi_tid": 8114,
       "official_site": "https://isekai-munchkin.com/",
       "official_x": "https://x.com/isekai_munchkin",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "3a96d6749502",
@@ -541,7 +602,9 @@
       "syoboi_tid": 8115,
       "official_site": "https://kinioto-anime.com/",
       "official_x": "https://x.com/kinioto_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "フラアニ"
     },
     {
       "id": "15951f7341e4",
@@ -558,7 +621,9 @@
       "syoboi_tid": 8123,
       "official_site": "https://anime.bang-dream.com/mygo-avemujica/",
       "official_x": "https://x.com/bang_dream_info",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "d49623825c68",
@@ -574,7 +639,9 @@
       "syoboi_tid": null,
       "official_site": "https://bless-anime.com/",
       "official_x": "https://x.com/bless_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7a97bce46178",
@@ -590,7 +657,9 @@
       "syoboi_tid": 8111,
       "official_site": "https://kakunaru-anime.com/",
       "official_x": "https://x.com/kakunaru_anime/",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "19bdaa5d533e",
@@ -606,7 +675,10 @@
       "syoboi_tid": null,
       "official_site": "https://www.historie.info/",
       "official_x": "https://x.com/historie_off",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null,
+      "broadcast_note": "首播连续播出2集"
     },
     {
       "id": "acbdfe58cb7a",
@@ -623,7 +695,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.yaiba-pr.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "39a1d74f8025",
@@ -639,7 +713,9 @@
       "syoboi_tid": 8104,
       "official_site": "https://asley-anime.com/",
       "official_x": "https://x.com/asley_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "aac50a073d26",
@@ -655,7 +731,9 @@
       "syoboi_tid": null,
       "official_site": "https://murcielago-anime.com/",
       "official_x": "https://x.com/murcielago_anm",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7b87ae2530dd",
@@ -671,7 +749,9 @@
       "syoboi_tid": 8110,
       "official_site": "https://akane-banashi.com/",
       "official_x": "https://x.com/akanebanashi_PR",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "IMAnimation"
     },
     {
       "id": "cadf7b703a34",
@@ -687,7 +767,9 @@
       "syoboi_tid": null,
       "official_site": "https://dengeki-daisy.com/",
       "official_x": "https://x.com/daisy_anime_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": "2cour",
+      "broadcast_slot": null
     },
     {
       "id": "34b0316cc0f6",
@@ -703,7 +785,9 @@
       "syoboi_tid": null,
       "official_site": "https://hirayasumi-anime.jp/",
       "official_x": "https://x.com/hirayasumi0426",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "6bd83fcb299c",
@@ -720,7 +804,9 @@
       "syoboi_tid": null,
       "official_site": "https://mashle.pw/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "719dbee3f375",
@@ -736,7 +822,9 @@
       "syoboi_tid": 8105,
       "official_site": "https://www.vap.co.jp/the-fable-anime/",
       "official_x": "https://x.com/the_fable_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "5f59897af1fb",
@@ -752,7 +840,9 @@
       "syoboi_tid": 8112,
       "official_site": "https://pentowappa-anime.com/",
       "official_x": "https://x.com/pentowappa_PR",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "937fbf770297",
@@ -768,7 +858,9 @@
       "syoboi_tid": null,
       "official_site": "https://houtaidoumei.com/",
       "official_x": "https://x.com/houtaidoumei",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7f9a299b3cdb",
@@ -784,26 +876,9 @@
       "syoboi_tid": 8130,
       "official_site": "https://dankatsu.com/",
       "official_x": "https://x.com/dankatsu_anime",
-      "episode": null
-    },
-    {
-      "id": "3272fbc3c074",
-      "title": "モモモ！ニニモ",
-      "title_zh": null,
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-10",
-      "missing_fields": [
-        "time_begin_clock",
-        "episode",
-        "title_zh",
-        "official_x"
-      ],
-      "bgm_id": 664283,
-      "syoboi_tid": null,
-      "official_site": "https://www.tv-asahi.co.jp/momomo_ninimo/",
-      "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ed4ea61629c0",
@@ -820,7 +895,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/",
       "official_x": "https://x.com/peroperoanime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "0df7f515c385",
@@ -837,7 +914,29 @@
       "syoboi_tid": null,
       "official_site": "https://www.tv-asahi.co.jp/josemaru/",
       "official_x": "https://x.com/josemaru_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "3272fbc3c074",
+      "title": "モモモ！ニニモ",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 10:00:00",
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_x"
+      ],
+      "bgm_id": 664283,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-asahi.co.jp/momomo_ninimo/",
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "PicoAniTime"
     },
     {
       "id": "50ab8bfea74b",
@@ -853,7 +952,9 @@
       "syoboi_tid": null,
       "official_site": "https://mercedes-anime.com/",
       "official_x": "https://x.com/mercedes_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "d56806790d5e",
@@ -869,7 +970,9 @@
       "syoboi_tid": 8103,
       "official_site": "https://anime.shangrilafrontier.com/",
       "official_x": "https://x.com/ShanFro_Comic",
-      "episode": null
+      "episode": null,
+      "cour_type": "2cour",
+      "broadcast_slot": null
     },
     {
       "id": "db9cf8d4fa0b",
@@ -885,7 +988,9 @@
       "syoboi_tid": 8120,
       "official_site": "https://ramenakaneko.com/",
       "official_x": "https://x.com/ramenakaneko",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "f133681dc310",
@@ -901,7 +1006,9 @@
       "syoboi_tid": null,
       "official_site": "https://kaze-tsugu.com/",
       "official_x": null,
-      "episode": 13
+      "episode": 13,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "39460c535c05",
@@ -917,7 +1024,9 @@
       "syoboi_tid": 8129,
       "official_site": "https://akazukin-anime.com/",
       "official_x": "https://x.com/akazukin_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7bb9ec62981a",
@@ -933,7 +1042,30 @@
       "syoboi_tid": 8128,
       "official_site": "https://giant-ojosama-anime.com/",
       "official_x": "https://x.com/giant_ojosama",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "ee4edd74d7ec",
+      "title": "狼と香辛料 2期",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-13 24:00:00",
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "2c015e53f8c1",
@@ -949,7 +1081,9 @@
       "syoboi_tid": null,
       "official_site": "https://spice-and-wolf.com/",
       "official_x": "https://x.com/Spicy_Wolf_Prj",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8160413786c2",
@@ -966,7 +1100,9 @@
       "syoboi_tid": null,
       "official_site": "https://sangokushi.neco-neco.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "3253a03f7bc3",
@@ -982,7 +1118,9 @@
       "syoboi_tid": null,
       "official_site": "https://sakamotodays.jp/",
       "official_x": "https://x.com/SAKAMOTODAYS_PR",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8890b1d84853",
@@ -999,7 +1137,9 @@
       "syoboi_tid": null,
       "official_site": "https://sekiro-anime.jp/",
       "official_x": null,
-      "episode": 8
+      "episode": 8,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "81199c725293",
@@ -1016,7 +1156,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.tv-tokyo.co.jp/anime/everydayhost/",
       "official_x": "https://x.com/ebuhosu_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7b0a101b4b5c",
@@ -1034,7 +1176,9 @@
       "syoboi_tid": null,
       "official_site": "https://mofmofparade.bn-ent.net/",
       "official_x": "https://x.com/mofmof_parade",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "229254efb9fe",
@@ -1051,7 +1195,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.sudachi-anime.com/",
       "official_x": "https://x.com/sudachi_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7c4f4550b7f6",
@@ -1069,7 +1215,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.anime-chiikawa.jp/info.html",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "24ee692935f5",
@@ -1086,7 +1234,9 @@
       "syoboi_tid": null,
       "official_site": "https://futsutsuka.net/",
       "official_x": "https://x.com/futsutsuka_PR",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "f634ff447af8",
@@ -1103,7 +1253,9 @@
       "syoboi_tid": null,
       "official_site": "https://animationid.com/aoharuoncemore/",
       "official_x": "https://x.com/BALOON_project",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "c0250e5cd3b2",
@@ -1120,7 +1272,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.arcanadea-anime.com/",
       "official_x": "https://x.com/arcanadea_info/",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "NUMAnimation"
     },
     {
       "id": "d83d8b8dd968",
@@ -1138,7 +1292,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.kamuy-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "09584c1cda96",
@@ -1154,7 +1310,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.spiritcircle.jp/",
       "official_x": "https://x.com/spiritcircle_pr",
-      "episode": 18
+      "episode": 18,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "209f09ad1ac5",
@@ -1171,7 +1329,9 @@
       "syoboi_tid": null,
       "official_site": "https://isshikisan-anime.com/",
       "official_x": "https://x.com/isshikisan_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "6b21f8c12f78",
@@ -1188,7 +1348,9 @@
       "syoboi_tid": null,
       "official_site": "https://ansatsu-kizoku.jp/",
       "official_x": "https://twitter.com/ansatsu_kizoku",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "4636f3578d8a",
@@ -1205,7 +1367,9 @@
       "syoboi_tid": null,
       "official_site": "https://oretoyunii.com/",
       "official_x": "https://x.com/oretoyunii",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "70acf3439d4d",
@@ -1222,7 +1386,9 @@
       "syoboi_tid": null,
       "official_site": "https://sss-revival.com/",
       "official_x": "https://x.com/SSShunter_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "+Ultra"
     },
     {
       "id": "d76b2496d31d",
@@ -1239,7 +1405,9 @@
       "syoboi_tid": null,
       "official_site": "https://nekoryuu-pr.com/",
       "official_x": "https://x.com/NekoRyuu_PR",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "c9dbebbb81f3",
@@ -1256,7 +1424,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.iseleve.com/",
       "official_x": "https://x.com/iseleve_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "e83fbc63e4ca",
@@ -1273,7 +1443,9 @@
       "syoboi_tid": null,
       "official_site": "https://shinnoseijo-anime.com/",
       "official_x": "https://x.com/shinnoseijo",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "dc31d5060af7",
@@ -1290,7 +1462,9 @@
       "syoboi_tid": null,
       "official_site": "https://matsurika-anime.com/",
       "official_x": "https://x.com/matsurika_info",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "17dca17b2bdb",
@@ -1307,7 +1481,9 @@
       "syoboi_tid": null,
       "official_site": "https://nabetama.asmik-ace.co.jp/",
       "official_x": "https://x.com/nabenitama",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "948ed9a4a39f",
@@ -1324,7 +1500,9 @@
       "syoboi_tid": null,
       "official_site": "https://lona-animation.com/",
       "official_x": "https://x.com/LONA_animation",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "スーパーアニメイズムTURBO"
     },
     {
       "id": "4ffd889cde64",
@@ -1342,7 +1520,9 @@
       "syoboi_tid": null,
       "official_site": "https://maiden-blood.com/",
       "official_x": "https://x.com/maidenblood_x",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "アニメイズム"
     },
     {
       "id": "cdeed4bda482",
@@ -1360,7 +1540,9 @@
       "syoboi_tid": null,
       "official_site": "https://bokusuki.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "669754e78dfd",
@@ -1377,7 +1559,9 @@
       "syoboi_tid": null,
       "official_site": "https://minami-ke-5.com/",
       "official_x": "https://x.com/Minamike_YM",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "704d8f36b6f8",
@@ -1395,7 +1579,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.yurayura-queen.com/",
       "official_x": "https://x.com/yurayuraQ_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "2bebb185f434",
@@ -1412,7 +1598,9 @@
       "syoboi_tid": null,
       "official_site": "https://yurucamp.jp/fourth/",
       "official_x": "https://x.com/yurucamp_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ab04129224b3",
@@ -1430,7 +1618,9 @@
       "syoboi_tid": null,
       "official_site": "https://eleceed-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "9ee99da73e01",
@@ -1447,7 +1637,9 @@
       "syoboi_tid": null,
       "official_site": "https://anime.kagurabachi.jp/",
       "official_x": "https://x.com/kb_anime_jp",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "91e46a36aaf2",
@@ -1464,7 +1656,9 @@
       "syoboi_tid": null,
       "official_site": "https://skip-and-loafer.com/",
       "official_x": "https://x.com/skip_and_loafer",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "6be483df1119",
@@ -1482,7 +1676,9 @@
       "syoboi_tid": null,
       "official_site": "https://tenkaichi-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "cbc5dba57a82",
@@ -1499,7 +1695,9 @@
       "syoboi_tid": null,
       "official_site": "https://biblia-anime.com/",
       "official_x": "https://x.com/biblia_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "43de400d9c4a",
@@ -1516,7 +1714,9 @@
       "syoboi_tid": null,
       "official_site": "https://otasukebu.com/",
       "official_x": "https://x.com/otasukebu_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "0178eae17ac2",
@@ -1526,14 +1726,15 @@
       "bucket": "2027-04",
       "time_begin": "2027-04-31",
       "missing_fields": [
-        "time_begin_date",
-        "episode"
+        "time_begin_date"
       ],
       "bgm_id": 717930,
       "syoboi_tid": null,
       "official_site": "https://romelia-senki.com/",
       "official_x": "https://x.com/romelia_senki",
-      "episode": null
+      "episode": 12,
+      "cour_type": "split_2cour_2",
+      "broadcast_slot": null
     },
     {
       "id": "e83d90853019",
@@ -1551,7 +1752,9 @@
       "syoboi_tid": null,
       "official_site": "https://bokuyaba-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8882954618f3",
@@ -1568,7 +1771,9 @@
       "syoboi_tid": null,
       "official_site": "https://senren.deregula.com/",
       "official_x": "https://x.com/senren_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "9dc34ea10253",
@@ -1588,7 +1793,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "B8station"
     },
     {
       "id": "939ab25ed26b",
@@ -1605,7 +1812,9 @@
       "syoboi_tid": null,
       "official_site": "https://happy-kanako-anime.jp/",
       "official_x": "https://x.com/kanako__anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "cceab76eca3c",
@@ -1622,7 +1831,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.youchienwars.com/",
       "official_x": "https://x.com/youchienwars",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8b32d8b8308a",
@@ -1640,7 +1851,9 @@
       "syoboi_tid": null,
       "official_site": "https://boukyaku-battery.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7171f18ace76",
@@ -1657,7 +1870,9 @@
       "syoboi_tid": null,
       "official_site": "https://idol-afterschool.com/",
       "official_x": "https://x.com/idolafterschool",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "c45c088f25f1",
@@ -1674,7 +1889,9 @@
       "syoboi_tid": null,
       "official_site": "https://hokabiyo.com/",
       "official_x": "https://x.com/hokabiyo_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "981aee68e453",
@@ -1692,7 +1909,9 @@
       "syoboi_tid": null,
       "official_site": "https://bousyoku-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "6038317d0e52",
@@ -1710,7 +1929,9 @@
       "syoboi_tid": null,
       "official_site": "https://the-vermilion-mask.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": "split_2cour_2",
+      "broadcast_slot": null
     },
     {
       "id": "4c891d3337ec",
@@ -1727,7 +1948,9 @@
       "syoboi_tid": null,
       "official_site": "https://tougenanki-anime.com/",
       "official_x": null,
-      "episode": 12
+      "episode": 12,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ae5225268f5d",
@@ -1744,7 +1967,9 @@
       "syoboi_tid": null,
       "official_site": "https://kusunokisan-debut.com/",
       "official_x": "https://x.com/kusunokisan_off",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8a1704a9c101",
@@ -1762,7 +1987,9 @@
       "syoboi_tid": null,
       "official_site": "https://gundam-official.com/titles/rg-project/xarx-zero/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "cf6a5fc21a22",
@@ -1779,7 +2006,9 @@
       "syoboi_tid": null,
       "official_site": "https://namidaame-anime.com/",
       "official_x": "https://x.com/anime_namidaame",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "3116e8b651b2",
@@ -1796,7 +2025,9 @@
       "syoboi_tid": null,
       "official_site": "https://kadokawa-animation.jp/lineup/aria_corto",
       "official_x": "https://x.com/ariaanniversary",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ceae8e5a45c7",
@@ -1816,7 +2047,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "453de326c359",
@@ -1833,7 +2066,9 @@
       "syoboi_tid": null,
       "official_site": "https://kusuriyanohitorigoto.jp/",
       "official_x": null,
-      "episode": 12
+      "episode": 12,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "15ad522ce66e",
@@ -1850,7 +2085,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.ten-sura.com/anime/clayman-revenge",
       "official_x": "https://x.com/ten_sura_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "547ba5a99e25",
@@ -1867,7 +2104,9 @@
       "syoboi_tid": null,
       "official_site": "https://makimodosi.com/",
       "official_x": "https://x.com/MAKIMODOSIanime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "IMAnimation"
     },
     {
       "id": "7b994dbb9cc2",
@@ -1884,7 +2123,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.anime-witch-mercenary-official.com/",
       "official_x": "https://x.com/anime_majyohei",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "35266dd5bc62",
@@ -1902,7 +2143,9 @@
       "syoboi_tid": null,
       "official_site": "https://shibatsukibukken.com/",
       "official_x": "https://x.com/shiba_inu_muu",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "840031a80aa2",
@@ -1919,7 +2162,9 @@
       "syoboi_tid": null,
       "official_site": "https://otosaba-anime.com/",
       "official_x": "https://x.com/otosaba_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "a42dad207327",
@@ -1936,7 +2181,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.ten-sura.com/anime/tensura",
       "official_x": "https://x.com/ten_sura_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "3775dc597d9f",
@@ -1953,7 +2200,9 @@
       "syoboi_tid": null,
       "official_site": "https://koimaho-anime.com/",
       "official_x": "https://x.com/koimaho_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "eab431fc89bf",
@@ -1971,7 +2220,9 @@
       "syoboi_tid": null,
       "official_site": "https://delicious-in-dungeon.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "dccc33aad5d5",
@@ -1988,7 +2239,9 @@
       "syoboi_tid": null,
       "official_site": "https://frieren-anime.jp/",
       "official_x": "https://x.com/Anime_Frieren",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "b2c338e9b4cb",
@@ -1999,7 +2252,6 @@
       "time_begin": "2025-01-17",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 526817,
@@ -2007,7 +2259,7 @@
       "official_site": "https://www.gundam.info/feature/gquuuuuux/theater/",
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-05-27"
     },
     {
       "id": "7cc507e7b301",
@@ -2017,16 +2269,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-01-31",
       "missing_fields": [
-        "release_date",
-        "web",
-        "disc_release"
+        "release_date"
       ],
       "bgm_id": 400216,
       "syoboi_tid": null,
       "official_site": "https://verbara-movie.jp",
       "official_x": "https://twitter.com/verbara_movie",
-      "web": null,
-      "disc_release": null
+      "web": "2025-04-30",
+      "disc_release": "2025-11-26"
     },
     {
       "id": "f610d364da6c",
@@ -2037,15 +2287,14 @@
       "time_begin": "2025-01-31",
       "missing_fields": [
         "release_date",
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 398556,
       "syoboi_tid": null,
       "official_site": "https://make-a-girl.com/",
       "official_x": "https://twitter.com/make_a_girl_pr",
       "web": null,
-      "disc_release": null
+      "disc_release": "2025-08-27"
     },
     {
       "id": "40aaeda0f507",
@@ -2056,7 +2305,6 @@
       "time_begin": "2025-02-14",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 515392,
@@ -2064,25 +2312,7 @@
       "official_site": "https://senpaiha-otokonoko.com/",
       "official_x": null,
       "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "53c2d7bfb6a3",
-      "title": "映画 ヒプノシスマイク -Division Rap Battle-",
-      "title_zh": "电影 催眠麦克风",
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-02-21",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 523821,
-      "syoboi_tid": null,
-      "official_site": "https://hypnosismic-movie.com/",
-      "official_x": "https://x.com/hyp_mv",
-      "web": null,
-      "disc_release": null
+      "disc_release": "2025-08-27"
     },
     {
       "id": "e02def9acf46",
@@ -2110,15 +2340,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-03-14",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 513089,
       "syoboi_tid": null,
       "official_site": "http://konosuba.com/3rd/",
       "official_x": "https://x.com/konosubaanime",
       "web": null,
-      "disc_release": null
+      "disc_release": "2025-04-25"
     },
     {
       "id": "945e24490f88",
@@ -2128,8 +2357,6 @@
       "bucket": "movies-2025",
       "time_begin": "2025-03-14",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2137,8 +2364,8 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2025-08-14",
+      "disc_release": "2025-09-10"
     },
     {
       "id": "9dd7ebc6930b",
@@ -2148,15 +2375,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-03-19",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": null,
       "syoboi_tid": null,
       "official_site": "https://sk8-project.com/ova/",
       "official_x": "https://x.com/sk8_project",
       "web": null,
-      "disc_release": null
+      "disc_release": "2025-03-19"
     },
     {
       "id": "2c91f7ca8468",
@@ -2166,16 +2392,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-04-11",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 473413,
       "syoboi_tid": null,
       "official_site": "https://starblazers-yamato.net/index.html",
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2025-05-09",
+      "disc_release": "2025-06-25"
     },
     {
       "id": "d354602bb587",
@@ -2185,14 +2409,13 @@
       "bucket": "movies-2025",
       "time_begin": "2025-05-23",
       "missing_fields": [
-        "web",
         "disc_release"
       ],
       "bgm_id": 461307,
       "syoboi_tid": null,
       "official_site": "https://miragequeen.jp/",
       "official_x": "https://twitter.com/miragequeen_",
-      "web": null,
+      "web": "2025-11-01",
       "disc_release": null
     },
     {
@@ -2203,8 +2426,6 @@
       "bucket": "movies-2025",
       "time_begin": "2025-06-27",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2212,8 +2433,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2026-03-18",
+      "disc_release": "2026-03-25",
+      "web_note": "3/18限时免费公开，常规配信 2026/11/01"
     },
     {
       "id": "5a6782e482c9",
@@ -2223,7 +2445,6 @@
       "bucket": "movies-2025",
       "time_begin": "2025-07-18",
       "missing_fields": [
-        "web",
         "disc_release",
         "official_site",
         "official_x"
@@ -2232,7 +2453,7 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "web": null,
+      "web": "2025-12-11",
       "disc_release": null
     },
     {
@@ -2244,7 +2465,6 @@
       "time_begin": "2025-07-18",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2253,7 +2473,7 @@
       "official_site": null,
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-07-29"
     },
     {
       "id": "0313b6a7076d",
@@ -2285,7 +2505,6 @@
       "missing_fields": [
         "release_date",
         "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 541539,
@@ -2293,7 +2512,7 @@
       "official_site": "https://gaga.ne.jp/asone/",
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-02-04"
     },
     {
       "id": "2e67cc17484e",
@@ -2304,7 +2523,6 @@
       "time_begin": "2025-08-15",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2313,7 +2531,7 @@
       "official_site": null,
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-02-04"
     },
     {
       "id": "6f570ba8c85a",
@@ -2323,15 +2541,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-08-15",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 533246,
       "syoboi_tid": null,
       "official_site": "https://chao-movie.com/",
       "official_x": "https://x.com/chaomovie",
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-04-22"
     },
     {
       "id": "b44f7ca4678b",
@@ -2341,33 +2558,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-08-29",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 533335,
       "syoboi_tid": null,
       "official_site": "https://sh-anime.shochiku.co.jp/alice-movie/",
       "official_x": "https://x.com/alice_movie2025",
       "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "1c82d9691e29",
-      "title": "ひゃくえむ。",
-      "title_zh": "百米。",
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-09-19",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 496135,
-      "syoboi_tid": null,
-      "official_site": "https://hyakuemu-anime.com/",
-      "official_x": "https://x.com/hyakuemu_anime",
-      "web": null,
-      "disc_release": null
+      "disc_release": "2026-03-25"
     },
     {
       "id": "60a63a66397e",
@@ -2377,14 +2575,13 @@
       "bucket": "movies-2025",
       "time_begin": "2025-09-19",
       "missing_fields": [
-        "web",
         "disc_release"
       ],
       "bgm_id": null,
       "syoboi_tid": null,
       "official_site": "https://chainsawman.dog/movie_reze/",
       "official_x": "https://x.com/CHAINSAWMAN_PR",
-      "web": null,
+      "web": "2026-09-19",
       "disc_release": null
     },
     {
@@ -2395,8 +2592,6 @@
       "bucket": "movies-2025",
       "time_begin": "2025-10-03",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2404,44 +2599,8 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "ef785cc29f01",
-      "title": "ゾンビランドサガ ゆめぎんがパラダイス",
-      "title_zh": "佐贺偶像是传奇 梦想银河乐园",
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-10-24",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 353181,
-      "syoboi_tid": null,
-      "official_site": "https://zombielandsaga-movie.com/",
-      "official_x": "https://x.com/zombielandsaga",
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "b0899399d2e2",
-      "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第2章",
-      "title_zh": null,
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-11-07",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": null,
-      "syoboi_tid": null,
-      "official_site": "https://www.lovelive-anime.jp/nijigasaki/movie/",
-      "official_x": "https://x.com/Nijigaku_movie",
-      "web": null,
-      "disc_release": null
+      "web": "2026-04-06",
+      "disc_release": "2026-07-22"
     },
     {
       "id": "1c558cc8a31e",
@@ -2451,8 +2610,6 @@
       "bucket": "movies-2025",
       "time_begin": "2025-11-14",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2460,26 +2617,8 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "6e1cf22d2423",
-      "title": "ペリリュー-楽園のゲルニカ-",
-      "title_zh": "贝里琉岛 -乐园的格尔尼卡",
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-12-05",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 332677,
-      "syoboi_tid": null,
-      "official_site": "https://peleliu-movie.jp/",
-      "official_x": "https://x.com/peleliu_movie",
-      "web": null,
-      "disc_release": null
+      "web": "2026-04-06",
+      "disc_release": "2026-07-22"
     },
     {
       "id": "354186c3a979",
@@ -2489,15 +2628,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-12-26",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 562099,
       "syoboi_tid": null,
       "official_site": "https://kononusu.com/",
       "official_x": "https://x.com/kononusu_anime",
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-10-28"
     },
     {
       "id": "d49a4eaa5876",
@@ -2507,16 +2645,14 @@
       "bucket": "movies-2025",
       "time_begin": "2025-12-26",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 544624,
       "syoboi_tid": null,
       "official_site": "https://gup-mottolovelove.jp/",
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2026-01-30",
+      "disc_release": "2027-01-27"
     },
     {
       "id": "4316df870252",
@@ -2527,8 +2663,6 @@
       "time_begin": "2025-12-31",
       "missing_fields": [
         "release_date",
-        "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2536,8 +2670,8 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2026-03-26",
+      "disc_release": "2026-03-25"
     },
     {
       "id": "2ae7c5dada50",
@@ -2548,53 +2682,14 @@
       "time_begin": "2025-12-31",
       "missing_fields": [
         "release_date",
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 514353,
       "syoboi_tid": null,
       "official_site": "https://maidragon.jp/movie",
       "official_x": null,
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "bb34d7bcf1b7",
-      "title": "果てしなきスカーレット",
-      "title_zh": "无尽的斯嘉丽",
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-12-31",
-      "missing_fields": [
-        "release_date",
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 530158,
-      "syoboi_tid": null,
-      "official_site": "https://scarlet-movie.jp/",
-      "official_x": "https://x.com/studio_chizu",
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "ce350a181d83",
-      "title": "迷宮のしおり",
-      "title_zh": "迷宫的栞",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-01-01",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 567684,
-      "syoboi_tid": null,
-      "official_site": "https://gaga.ne.jp/meikyu-shiori/",
-      "official_x": "https://x.com/meikyu_shiori",
-      "web": null,
-      "disc_release": null
+      "web": "2026-04-21",
+      "disc_release": "2026-01-21"
     },
     {
       "id": "dbeac048f46a",
@@ -2604,14 +2699,13 @@
       "bucket": "movies-2026",
       "time_begin": "2026-01-09",
       "missing_fields": [
-        "web",
         "disc_release"
       ],
       "bgm_id": 543589,
       "syoboi_tid": null,
       "official_site": "https://aynk-anime.com/",
       "official_x": "https://x.com/aynk_anime",
-      "web": null,
+      "web": "2026-04-08",
       "disc_release": null
     },
     {
@@ -2622,52 +2716,14 @@
       "bucket": "movies-2026",
       "time_begin": "2026-01-30",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 544626,
       "syoboi_tid": null,
       "official_site": "https://gup-mottolovelove.jp/",
       "official_x": null,
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "4b757332247c",
-      "title": "クスノキの番人",
-      "title_zh": "祈念守护人",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-01-30",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 550937,
-      "syoboi_tid": null,
-      "official_site": "https://kusunoki-movie.com/",
-      "official_x": "https://x.com/movie_kusunoki",
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "34b1a5819a99",
-      "title": "機動戦士ガンダム 閃光のハサウェイ キルケーの魔女",
-      "title_zh": "机动战士高达 闪光的哈萨维 喀耳刻的魔女",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-01-30",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 243430,
-      "syoboi_tid": null,
-      "official_site": "https://www.gundam.info/feature/hathaway/",
-      "official_x": "https://x.com/gundam_hathaway",
-      "web": null,
-      "disc_release": null
+      "web": "2026-03-06",
+      "disc_release": "2027-01-27"
     },
     {
       "id": "e52aeb9eb6e2",
@@ -2678,7 +2734,6 @@
       "time_begin": "2026-02-06",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2687,43 +2742,7 @@
       "official_site": null,
       "official_x": null,
       "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "4c56574c658f",
-      "title": "銀河特急 ミルキー☆サブウェイ 各駅停車劇場行き",
-      "title_zh": "银河特急 Milky✩Subway 各站停车前往剧场",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-02-06",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 586102,
-      "syoboi_tid": null,
-      "official_site": "https://milkygalacticuniverse.com/movie/",
-      "official_x": "https://x.com/MGUJapan",
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "5e3adec9bae3",
-      "title": "劇場版 僕の心のヤバイやつ",
-      "title_zh": "剧场版 我心里危险的东西",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-02-13",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 515869,
-      "syoboi_tid": null,
-      "official_site": "https://bokuyaba-anime-movie.com/",
-      "official_x": "https://x.com/bokuyaba_anime",
-      "web": null,
-      "disc_release": null
+      "disc_release": "2026-08-19"
     },
     {
       "id": "f6aba09d3d35",
@@ -2733,16 +2752,14 @@
       "bucket": "movies-2026",
       "time_begin": "2026-03-06",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 544627,
       "syoboi_tid": null,
       "official_site": "https://gup-mottolovelove.jp/",
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2026-04-10",
+      "disc_release": "2027-01-27"
     },
     {
       "id": "19445af964a0",
@@ -2752,33 +2769,14 @@
       "bucket": "movies-2026",
       "time_begin": "2026-03-06",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 491656,
       "syoboi_tid": null,
       "official_site": "https://hanaroku.asmik-ace.co.jp/",
       "official_x": "https://x.com/hanaroku_movie",
       "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "5268c97df8ee",
-      "title": "パリに咲くエトワール",
-      "title_zh": "绽放的巴黎之星",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-03-13",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 576669,
-      "syoboi_tid": null,
-      "official_site": "https://sh-anime.shochiku.co.jp/parieto-movie/",
-      "official_x": "https://x.com/parieto_movie",
-      "web": null,
-      "disc_release": null
+      "disc_release": "2026-09-11"
     },
     {
       "id": "6a407b422edf",
@@ -2788,16 +2786,14 @@
       "bucket": "movies-2026",
       "time_begin": "2026-04-10",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 544628,
       "syoboi_tid": null,
       "official_site": "https://gup-mottolovelove.jp/",
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2026-05-15",
+      "disc_release": "2027-01-27"
     },
     {
       "id": "053e874adaca",
@@ -2807,54 +2803,14 @@
       "bucket": "movies-2026",
       "time_begin": "2026-04-10",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 581920,
       "syoboi_tid": null,
       "official_site": "https://www.conan-movie.jp/2026/",
       "official_x": "https://x.com/conan_movie",
       "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "2f5e71bd1c13",
-      "title": "最終楽章 響け！ユーフォニアム 前編",
-      "title_zh": "最终乐章 吹响吧！上低音号 前篇",
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-04-24",
-      "missing_fields": [
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 544816,
-      "syoboi_tid": null,
-      "official_site": "https://anime-eupho.com/",
-      "official_x": "https://x.com/anime_eupho",
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "d03952199366",
-      "title": "劇場版モノノ怪 第三章 蛇神",
-      "title_zh": null,
-      "category": "MOV",
-      "bucket": "movies-2026",
-      "time_begin": "2026-04-31",
-      "missing_fields": [
-        "release_date",
-        "web",
-        "disc_release",
-        "official_site",
-        "official_x"
-      ],
-      "bgm_id": null,
-      "syoboi_tid": null,
-      "official_site": null,
-      "official_x": null,
-      "web": null,
-      "disc_release": null
+      "disc_release": "2026-11-25"
     },
     {
       "id": "07e6839dfa3a",
@@ -2865,7 +2821,6 @@
       "time_begin": "2026-05-08",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_site",
         "official_x"
       ],
@@ -2874,7 +2829,7 @@
       "official_site": null,
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2027-03-03"
     },
     {
       "id": "4d8077541996",
@@ -2884,16 +2839,33 @@
       "bucket": "movies-2026",
       "time_begin": "2026-05-15",
       "missing_fields": [
-        "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 217071,
       "syoboi_tid": null,
       "official_site": "https://ezy.patlabor.tokyo",
       "official_x": null,
-      "web": null,
-      "disc_release": null
+      "web": "2026-08-14",
+      "disc_release": "2026-05-15",
+      "broadcast_note": "剧场先行BD，一般发售 2026/05/22"
+    },
+    {
+      "id": "d03952199366",
+      "title": "劇場版モノノ怪 第三章 蛇神",
+      "title_zh": null,
+      "category": "MOV",
+      "bucket": "movies-2026",
+      "time_begin": "2026-05-29",
+      "missing_fields": [
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "web": "2026-09-29",
+      "disc_release": "2026-10-21"
     },
     {
       "id": "73858a349340",
@@ -2940,7 +2912,6 @@
       "time_begin": "2026-08-14",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 622412,
@@ -2948,7 +2919,8 @@
       "official_site": "https://ezy.patlabor.tokyo/",
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-08-14",
+      "broadcast_note": "剧场先行BD，一般发售 2026/08/21"
     },
     {
       "id": "55c2dfc83e25",
@@ -3067,15 +3039,14 @@
       "bucket": "movies-2026",
       "time_begin": "2026-10-16",
       "missing_fields": [
-        "web",
-        "disc_release"
+        "web"
       ],
       "bgm_id": 578262,
       "syoboi_tid": null,
       "official_site": "https://avemujica-movie.bang-dream.com/",
       "official_x": "https://x.com/bang_dream_info",
       "web": null,
-      "disc_release": null
+      "disc_release": "2026-12-23"
     },
     {
       "id": "6b84904cf970",
@@ -3436,7 +3407,6 @@
       "time_begin": "2027-03-05",
       "missing_fields": [
         "web",
-        "disc_release",
         "official_x"
       ],
       "bgm_id": 622413,
@@ -3444,7 +3414,8 @@
       "official_site": "https://ezy.patlabor.tokyo",
       "official_x": null,
       "web": null,
-      "disc_release": null
+      "disc_release": "2027-03-05",
+      "broadcast_note": "剧场先行BD，一般发售 2027/03/12"
     },
     {
       "id": "9c0ce656adde",
@@ -3638,7 +3609,9 @@
       "syoboi_tid": 8124,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "f5166170a553",
@@ -3655,7 +3628,9 @@
       "syoboi_tid": null,
       "official_site": "https://99times-loop.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ca80614269b4",
@@ -3673,7 +3648,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "d9f951fbb8a7",
@@ -3689,7 +3666,9 @@
       "syoboi_tid": null,
       "official_site": "https://spy-family.net/",
       "official_x": "https://twitter.com/spyfamily_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "c40028ed21a2",
@@ -3707,7 +3686,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.tv-asahi.co.jp/obocchamakun-reborn/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "9a805d32b9fc",
@@ -3723,7 +3704,9 @@
       "syoboi_tid": null,
       "official_site": "https://noasenpai-anime.com/",
       "official_x": "https://x.com/noasenpai_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "092296b70f05",
@@ -3739,7 +3722,9 @@
       "syoboi_tid": null,
       "official_site": "https://witchwatch-anime.com/",
       "official_x": "https://x.com/WITCHWATCHanime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "f13df86d3e45",
@@ -3756,7 +3741,9 @@
       "syoboi_tid": null,
       "official_site": "https://kanachoro-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "f424c5d7af80",
@@ -3772,7 +3759,9 @@
       "syoboi_tid": null,
       "official_site": "https://geass.jp/aspal/",
       "official_x": "https://x.com/GEASS_Aspal",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "2c941078515c",
@@ -3789,7 +3778,9 @@
       "syoboi_tid": null,
       "official_site": "https://thunder3-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "a40343ef7c62",
@@ -3806,7 +3797,9 @@
       "syoboi_tid": null,
       "official_site": "https://studio-cabana.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "6f9d666074b6",
@@ -3823,7 +3816,9 @@
       "syoboi_tid": null,
       "official_site": "https://soara-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "bbf0b5e2fe9e",
@@ -3840,7 +3835,9 @@
       "syoboi_tid": null,
       "official_site": "https://anime-dandadan.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "3a738619ef05",
@@ -3857,7 +3854,9 @@
       "syoboi_tid": null,
       "official_site": "https://darkgathering.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "e3f8155063d4",
@@ -3875,7 +3874,9 @@
       "syoboi_tid": null,
       "official_site": "https://www.toei-anim.co.jp/tv/dualshadow/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "4317577619a2",
@@ -3892,7 +3893,9 @@
       "syoboi_tid": null,
       "official_site": "https://haikyu.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ec66161271f8",
@@ -3908,7 +3911,9 @@
       "syoboi_tid": null,
       "official_site": "https://phanbus-anime.jp/",
       "official_x": "https://x.com/phanbus_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "481cfa3defce",
@@ -3926,7 +3931,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "bef19247d7af",
@@ -3943,7 +3950,9 @@
       "syoboi_tid": null,
       "official_site": "https://mon-niku.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "46ec304e297b",
@@ -3959,7 +3968,9 @@
       "syoboi_tid": null,
       "official_site": "https://rebelrobotica-anime.com/",
       "official_x": "https://x.com/robotica_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ab3bbe8fe67c",
@@ -3975,7 +3986,9 @@
       "syoboi_tid": null,
       "official_site": "https://vampirex-anime.com/",
       "official_x": "https://x.com/VampireX_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "2fdfb3ce229b",
@@ -3991,7 +4004,9 @@
       "syoboi_tid": null,
       "official_site": "https://nanatsuya-shinobu-anime.com/",
       "official_x": "https://x.com/nanatsuya_pr",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "0f49f73205f7",
@@ -4008,7 +4023,9 @@
       "syoboi_tid": null,
       "official_site": "https://fuunsaikyo.asmik-ace.co.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "868f66b991a0",
@@ -4026,7 +4043,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "cff3c97ca880",
@@ -4043,7 +4062,9 @@
       "syoboi_tid": null,
       "official_site": "https://ijihaji-anime.com/",
       "official_x": "https://x.com/ijihaji_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "b2bf12e8e95f",
@@ -4060,7 +4081,9 @@
       "syoboi_tid": null,
       "official_site": "https://monalisa-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "0850eb2ee5e7",
@@ -4077,7 +4100,9 @@
       "syoboi_tid": null,
       "official_site": "https://koidomo-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "fb25de4afd98",
@@ -4094,7 +4119,9 @@
       "syoboi_tid": null,
       "official_site": "https://nakanohito-pr.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "505670ffd2aa",
@@ -4112,7 +4139,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "3ec5cadc8ed7",
@@ -4128,7 +4157,9 @@
       "syoboi_tid": null,
       "official_site": "https://thebuglecall-anime.com/",
       "official_x": "https://x.com/BugleCall_anime",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "cd035f9511bf",
@@ -4145,7 +4176,9 @@
       "syoboi_tid": null,
       "official_site": "https://kochikame-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "266aa07b688b",
@@ -4161,7 +4194,9 @@
       "syoboi_tid": null,
       "official_site": "https://roshidere.com/",
       "official_x": "https://x.com/roshidere",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ebf9db720e4d",
@@ -4180,7 +4215,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "aa404bb74e57",
@@ -4197,26 +4234,9 @@
       "syoboi_tid": null,
       "official_site": "https://saikyo-mahoushi.com/",
       "official_x": null,
-      "episode": null
-    },
-    {
-      "id": "ee4edd74d7ec",
-      "title": "狼と香辛料 2期",
-      "title_zh": null,
-      "category": "TVA",
-      "bucket": "tba-2027",
-      "time_begin": "2027-12-31",
-      "missing_fields": [
-        "time_begin_date",
-        "title_zh",
-        "official_site",
-        "official_x"
-      ],
-      "bgm_id": null,
-      "syoboi_tid": null,
-      "official_site": null,
-      "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "7e286ab5225a",
@@ -4233,7 +4253,9 @@
       "syoboi_tid": null,
       "official_site": "https://kingpropose.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "af1783c13efc",
@@ -4250,7 +4272,9 @@
       "syoboi_tid": null,
       "official_site": "http://shieldhero-anime.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "d4507697eb18",
@@ -4267,7 +4291,9 @@
       "syoboi_tid": null,
       "official_site": "https://mayochu-anime.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "e01bcf3541b2",
@@ -4284,7 +4310,9 @@
       "syoboi_tid": null,
       "official_site": "https://juheiso.jp/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "de6eec1fef3a",
@@ -4300,7 +4328,9 @@
       "syoboi_tid": null,
       "official_site": "https://amayonotsuki.jp/",
       "official_x": "https://x.com/anime_amayo",
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "8da4956f89bd",
@@ -4317,7 +4347,9 @@
       "syoboi_tid": null,
       "official_site": "https://honedora.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "cb93185dd684",
@@ -4334,7 +4366,9 @@
       "syoboi_tid": null,
       "official_site": "https://7-sleepingbeauties.com/",
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     },
     {
       "id": "ddd829d7db5a",
@@ -4353,7 +4387,9 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
-      "episode": null
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
     }
   ]
 }

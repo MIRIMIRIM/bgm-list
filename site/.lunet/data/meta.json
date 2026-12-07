@@ -1,8 +1,8 @@
 {
   "default_season": "2027-01",
   "default_movie_year": "2027",
-  "updated_at": "2026-12-07T14:50:59+09:00",
-  "updated_at_display": "2026-12-07 14:50",
+  "updated_at": "2026-12-07T15:57:12+09:00",
+  "updated_at_display": "2026-12-07 15:57",
   "seasons": [
     {
       "season": "2027-10",
@@ -28,7 +28,7 @@
     {
       "season": "2027-01",
       "label": "2027 冬季",
-      "schedule_count": 82,
+      "schedule_count": 83,
       "schedule_url": "/2027-01/",
       "movies_url": "/movies/2027/"
     },

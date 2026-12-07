@@ -71,7 +71,12 @@
       "show_category_tag": false,
       "title_ja": "LONA",
       "title_zh": "LONA",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "スーパーアニメイズムTURBO",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
@@ -105,7 +110,12 @@
       "show_category_tag": false,
       "title_ja": "Maiden Blood",
       "title_zh": null,
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "アニメイズム",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
@@ -483,6 +493,10 @@
         {
           "label": "分割半年·下",
           "tone": "split"
+        },
+        {
+          "label": "12集",
+          "tone": "ep"
         }
       ],
       "broadcast_note": null,
@@ -586,7 +600,12 @@
       "show_category_tag": false,
       "title_ja": "尚善",
       "title_zh": null,
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "B8station",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
@@ -1145,7 +1164,12 @@
       "show_category_tag": false,
       "title_ja": "運命の巻戻士",
       "title_zh": "命运的倒带士",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "IMAnimation",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
