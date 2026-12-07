@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T11:23:21+09:00",
+  "generated_at": "2026-12-07T12:02:08+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -431,14 +431,13 @@
     {
       "id": "00558db56da6",
       "title": "虎鶫",
-      "title_zh": null,
+      "title_zh": "虎鸫",
       "category": "TVA",
       "bucket": "2027-01",
       "time_begin": "2027-01-07 23:30:00",
       "episode": null,
       "missing_fields": [
         "episode",
-        "title_zh",
         "official_x"
       ],
       "bgm_id": 668372,
