@@ -53,6 +53,7 @@
         </td>
         <td class="cell-time cell-movie-date{{ if !e.has_disc_release_date }} is-tbd is-empty-mobile{{ end }}">
           <span class="time-label">发售</span>{{ e.disc_release_date_display }}
+          {{- if e.broadcast_note }}<div class="broadcast-note">{{ e.broadcast_note | html.escape }}</div>{{ end -}}
         </td>
         <td class="cell-links{{ if !e.has_links }} is-empty{{ end }}">
           {{- if e.official_site_url -}}

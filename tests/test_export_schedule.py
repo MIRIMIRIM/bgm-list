@@ -212,6 +212,8 @@ class ExportScheduleTests(unittest.TestCase):
                     "has_date": True,
                     "has_time": True,
                     "episode": None,
+                    "cour_type": "2cour",
+                    "broadcast_slot": "IMAnimation",
                     "bgm_id": 100,
                     "syoboi_tid": 8110,
                     "official_site": "https://a.jp",
@@ -261,6 +263,8 @@ class ExportScheduleTests(unittest.TestCase):
         self.assertEqual(wl_seasons, ["2027-01"])
         self.assertEqual([i["id"] for i in wl_items], ["cur1", "mov2025", "tba2027"])
         self.assertEqual(wl_items[0]["missing_fields"], ["episode"])
+        self.assertEqual(wl_items[0]["cour_type"], "2cour")
+        self.assertEqual(wl_items[0]["broadcast_slot"], "IMAnimation")
         self.assertNotIn("web", wl_items[0])
         self.assertNotIn("disc_release", wl_items[0])
         self.assertEqual(wl_items[1]["missing_fields"], ["disc_release"])

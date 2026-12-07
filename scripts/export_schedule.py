@@ -635,8 +635,14 @@ def build_watchlist_items(
         if kind == "movie":
             item["web"] = r.get("streaming_date")
             item["disc_release"] = r.get("disc_release_date")
+            if r.get("broadcast_note"):
+                item["broadcast_note"] = r["broadcast_note"]
         else:
             item["episode"] = r["episode"]
+            item["cour_type"] = r.get("cour_type")
+            item["broadcast_slot"] = r.get("broadcast_slot")
+            if r.get("broadcast_note"):
+                item["broadcast_note"] = r["broadcast_note"]
 
         items.append(item)
 
@@ -823,6 +829,9 @@ def export_site(
                 "has_date": view["has_date"],
                 "has_time": view["has_time"],
                 "episode": episode if isinstance(episode, int) and episode > 0 else None,
+                "cour_type": cour_type,
+                "broadcast_slot": normalize_text(broadcast_slot),
+                "broadcast_note": note_text,
                 "streaming_date": streaming_date,
                 "disc_release_date": disc_release_date,
                 "bgm_id": int(bgm_id) if bgm_id is not None else None,

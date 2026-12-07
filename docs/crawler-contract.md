@@ -29,6 +29,8 @@
       "bucket": "2027-01",
       "time_begin": "2026-12-11",
       "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "AnimeFesta",
       "missing_fields": ["time_begin_clock", "episode", "title_zh"],
       "bgm_id": 699329,
       "syoboi_tid": null,
@@ -40,7 +42,7 @@
 ```
 
 - 仅收录**当季及未来季度、未来年份 TBA、以及近一年及未来年份（`current_year - 1` 起）的剧场版/OVA** 中至少缺失一项关键字段的条目。
-- 字段按作品类型区分：TV/WEB/TBA 条目附带 `episode`（不含 `web`/`disc_release`）；剧场版/OVA 条目附带 `web`（最快配信日期）与 `disc_release`（日本 BD 发售日期），并在 `missing_fields` 中追踪 `release_date`、`web`、`disc_release`。
+- 字段按作品类型区分：TV/WEB/TBA 条目附带 `episode`、`cour_type`、`broadcast_slot` 现值（已有值时外部任务可跳过重复查证，不含 `web`/`disc_release`）；剧场版/OVA 条目附带 `web`（最快配信日期）与 `disc_release`（日本 BD 发售日期），并在 `missing_fields` 中追踪 `release_date`、`web`、`disc_release`。已有 `broadcast_note` 时也会附带。
 - 每次正式表落库并重新导出后，已补齐的条目会自动移出 `watchlist.json`，避免重复抓取。
 
 ---
@@ -99,7 +101,7 @@
 | `official_site` | `official_site` | 规范 `https://...` 官网链接。 |
 | `official_x` / `official_twi` | `official_twi` | 规范 `https://x.com/<handle>` 官 X 链接。 |
 | `web` / `streaming_date` | `web` | **仅限剧场版 / OVA**：日本最快网络配信日期（`YYYY-MM-DD`，含见放题独占、Prime Video / Netflix / U-NEXT 等最速正片配信，不含先行预告）。 |
-| `disc_release` / `bd_release` | `disc_release` | **仅限剧场版 / OVA**：日本 Blu-ray / DVD 发售日期（`YYYY-MM-DD`，以日本本土发售日为准）。 |
+| `disc_release` / `bd_release` | `disc_release` | **仅限剧场版 / OVA**：日本 Blu-ray / DVD 最早可购发售日期（`YYYY-MM-DD`，以日本本土发售日为准）。若有早于一般发售的剧场先行版 BD，`disc_release` 填较早的剧场先行日，并附带一条 `broadcast_note` 注明 `剧场先行BD，一般发售 YYYY/MM/DD`。 |
 
 ### 置信度分级 (`confidence`)
 
@@ -151,7 +153,7 @@
 2. 筛选 category 为 "MOV" 或 "OVA"（bucket 为 movies-YYYY）、且 missing_fields 包含 "web" 或 "disc_release" 的已上映/近期上映条目。
 3. 依次核查其 official_site（News / Blu-ray / 配信情報页）、official_x 或主流日区平台（Prime Video / Netflix / U-NEXT / dアニメストア / Amazon.co.jp）：
    - web：日本本土最早正片网络配信开始日期（YYYY-MM-DD，若是租赁/购买先行配信且官方公布日期，请在 evidence_quote 注明平台与配信形式；仅预告片/特别节目不算）。
-   - disc_release：日本本土 Blu-ray / DVD 正式发售日期（YYYY-MM-DD，以日版发售日为准）。
+   - disc_release：日本本土 Blu-ray / DVD 最早可购发售日期（YYYY-MM-DD，以日版发售日为准）；若存在早于一般发售的剧场先行版 BD，disc_release 填较早的剧场先行日，并同时输出一条 field="broadcast_note" 填「剧场先行BD，一般发售 YYYY/MM/DD」。
    - 若同时发现原本未定档的剧场版公布了上映日期，可额外输出一条 field="time_begin"（YYYY-MM-DD）。
    - 无确凿官方出处直接跳过，绝不猜测。
 4. 仅输出一个 JSON 数组（无新发现则输出 []），每条包含：
