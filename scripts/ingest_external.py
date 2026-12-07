@@ -57,6 +57,8 @@ FIELD_ALIASES: dict[str, str] = {
     "web": "web",
     "web_date": "web",
     "streaming_date": "web",
+    "web_note": "web_note",
+    "streaming_note": "web_note",
     "disc_release": "disc_release",
     "disc_release_date": "disc_release",
     "bd_release": "disc_release",
@@ -77,6 +79,7 @@ PLAN_COLUMN_MAP: dict[str, str] = {
     "bgm_id": "new_bgm_id",
     "syoboi_tid": "new_syoboi_tid",
     "web": "new_web",
+    "web_note": "new_web_note",
     "disc_release": "new_disc_release",
 }
 
@@ -96,6 +99,7 @@ UPDATE_PLAN_FIELDS = [
     "new_bgm_id",
     "new_syoboi_tid",
     "new_web",
+    "new_web_note",
     "new_disc_release",
     "evidence",
 ]
@@ -404,8 +408,8 @@ def ingest_findings(
             )
             continue
 
-        # Enforce MOV/OVA scope for web (streaming_date) and disc_release (JP BD release date)
-        if field in ("web", "disc_release"):
+        # Enforce MOV/OVA scope for web / web_note / disc_release
+        if field in ("web", "web_note", "disc_release"):
             atype = (live.get("atype") or "").strip().upper()
             if atype not in ("MOV", "OVA", "OAD"):
                 review_rows.append(
@@ -535,6 +539,7 @@ def fetch_live_rows(env_path: Path, titles: list[str]) -> dict[str, dict[str, An
         "bgm_id",
         "syoboi_tid",
         "web",
+        "web_note",
         "disc_release",
     ]
     col_names = [c.split("::")[0] for c in cols]

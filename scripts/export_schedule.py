@@ -635,6 +635,8 @@ def build_watchlist_items(
         if kind == "movie":
             item["web"] = r.get("streaming_date")
             item["disc_release"] = r.get("disc_release_date")
+            if r.get("web_note"):
+                item["web_note"] = r["web_note"]
             if r.get("broadcast_note"):
                 item["broadcast_note"] = r["broadcast_note"]
         else:
@@ -693,6 +695,7 @@ def export_site(
             slot_col_expr = "broadcast_slot" if has_column(cur, "anime_list", "broadcast_slot") else "NULL::text"
             plat_col_expr = "stream_platform" if has_column(cur, "anime_list", "stream_platform") else "NULL::text"
             note_col_expr = "broadcast_note" if has_column(cur, "anime_list", "broadcast_note") else "NULL::text"
+            web_note_col_expr = "web_note" if has_column(cur, "anime_list", "web_note") else "NULL::text"
             bgm_col_expr = "bgm_id" if has_column(cur, "anime_list", "bgm_id") else "NULL::integer"
             syoboi_col_expr = "syoboi_tid" if has_column(cur, "anime_list", "syoboi_tid") else "NULL::integer"
             cur.execute(
@@ -700,7 +703,7 @@ def export_site(
                 SELECT title, title_chi, atype, time_begin, web, {disc_col_expr},
                        official_site, official_twi, episode,
                        {cour_col_expr}, {release_col_expr}, {slot_col_expr}, {plat_col_expr}, {note_col_expr},
-                       {bgm_col_expr}, {syoboi_col_expr}
+                       {web_note_col_expr}, {bgm_col_expr}, {syoboi_col_expr}
                 FROM anime_list
                 ORDER BY time_begin ASC NULLS LAST, title ASC
                 """
@@ -722,6 +725,7 @@ def export_site(
         broadcast_slot,
         stream_platform,
         broadcast_note,
+        web_note,
         bgm_id,
         syoboi_tid,
     ) in rows:
@@ -774,6 +778,7 @@ def export_site(
             )
         )
         note_text = normalize_text(broadcast_note)
+        web_note_text = normalize_text(web_note)
 
         entry = {
             "id": entry_id,
@@ -799,6 +804,8 @@ def export_site(
             "has_links": bool(site_url or x_url),
             **view,
         }
+        if web_note_text:
+            entry["web_note"] = web_note_text
 
         tba_year: int | None = None
         if kind == "tba":
@@ -832,6 +839,7 @@ def export_site(
                 "cour_type": cour_type,
                 "broadcast_slot": normalize_text(broadcast_slot),
                 "broadcast_note": note_text,
+                "web_note": web_note_text,
                 "streaming_date": streaming_date,
                 "disc_release_date": disc_release_date,
                 "bgm_id": int(bgm_id) if bgm_id is not None else None,

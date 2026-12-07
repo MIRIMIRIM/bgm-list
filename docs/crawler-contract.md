@@ -101,6 +101,7 @@
 | `official_site` | `official_site` | 规范 `https://...` 官网链接。 |
 | `official_x` / `official_twi` | `official_twi` | 规范 `https://x.com/<handle>` 官 X 链接。 |
 | `web` / `streaming_date` | `web` | **仅限剧场版 / OVA**：日本最快网络配信日期（`YYYY-MM-DD`，含见放题独占、Prime Video / Netflix / U-NEXT 等最速正片配信，不含先行预告）。 |
+| `web_note` | `web_note` | **仅限剧场版 / OVA**：配信日期补充说明（≤25 字，如 `3/18限时免费公开，常规配信 2026/11/01`）。 |
 | `disc_release` / `bd_release` | `disc_release` | **仅限剧场版 / OVA**：日本 Blu-ray / DVD 最早可购发售日期（`YYYY-MM-DD`，以日本本土发售日为准）。若有早于一般发售的剧场先行版 BD，`disc_release` 填较早的剧场先行日，并附带一条 `broadcast_note` 注明 `剧场先行BD，一般发售 YYYY/MM/DD`。 |
 
 ### 置信度分级 (`confidence`)
@@ -152,7 +153,7 @@
 1. 拉取目标清单：https://mirimirim.github.io/bgm-list/watchlist.json
 2. 筛选 category 为 "MOV" 或 "OVA"（bucket 为 movies-YYYY）、且 missing_fields 包含 "web" 或 "disc_release" 的已上映/近期上映条目。
 3. 依次核查其 official_site（News / Blu-ray / 配信情報页）、official_x 或主流日区平台（Prime Video / Netflix / U-NEXT / dアニメストア / Amazon.co.jp）：
-   - web：日本本土最早正片网络配信开始日期（YYYY-MM-DD，若是租赁/购买先行配信且官方公布日期，请在 evidence_quote 注明平台与配信形式；仅预告片/特别节目不算）。
+   - web：日本本土最早正片网络配信开始日期（YYYY-MM-DD，若是租赁/购买先行配信或限时免费公开且官方公布日期，请在 evidence_quote 注明平台与配信形式，必要时可附带一条 field="web_note" 简短说明；仅预告片/特别节目不算）。
    - disc_release：日本本土 Blu-ray / DVD 最早可购发售日期（YYYY-MM-DD，以日版发售日为准）；若存在早于一般发售的剧场先行版 BD，disc_release 填较早的剧场先行日，并同时输出一条 field="broadcast_note" 填「剧场先行BD，一般发售 YYYY/MM/DD」。
    - 若同时发现原本未定档的剧场版公布了上映日期，可额外输出一条 field="time_begin"（YYYY-MM-DD）。
    - 无确凿官方出处直接跳过，绝不猜测。

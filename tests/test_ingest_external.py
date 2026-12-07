@@ -156,6 +156,7 @@ class IngestExternalTests(unittest.TestCase):
                 "atype": "MOV",
                 "time_begin": "2026-12-11",
                 "web": None,
+                "web_note": None,
                 "disc_release": None,
             },
             "TV作品": {
@@ -163,6 +164,7 @@ class IngestExternalTests(unittest.TestCase):
                 "atype": "TVA",
                 "time_begin": "2027-01-10 24:00:00",
                 "web": None,
+                "web_note": None,
                 "disc_release": None,
             },
         }
@@ -171,6 +173,14 @@ class IngestExternalTests(unittest.TestCase):
                 "db_title": "劇場版テスト",
                 "field": "streaming_date",
                 "value": "2027-04-01",
+                "confidence": "high",
+                "evidence_url": "https://movie.jp/stream/",
+                "source": "movie-check",
+            },
+            {
+                "db_title": "劇場版テスト",
+                "field": "web_note",
+                "value": "限时免费公开",
                 "confidence": "high",
                 "evidence_url": "https://movie.jp/stream/",
                 "source": "movie-check",
@@ -195,6 +205,7 @@ class IngestExternalTests(unittest.TestCase):
         res = ingest_findings(findings, live, min_confidence="high")
         self.assertEqual(len(res["plan_rows"]), 1)
         self.assertEqual(res["plan_rows"][0]["new_web"], "2027-04-01")
+        self.assertEqual(res["plan_rows"][0]["new_web_note"], "限时免费公开")
         self.assertEqual(res["plan_rows"][0]["new_disc_release"], "2027-06-23")
         self.assertEqual(len(res["review_rows"]), 1)
         self.assertIn("only tracked for MOV/OVA", res["review_rows"][0]["reason"])

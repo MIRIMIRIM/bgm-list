@@ -50,6 +50,7 @@
         </td>
         <td class="cell-time cell-movie-date{{ if !e.has_streaming_date }} is-tbd is-empty-mobile{{ end }}">
           <span class="time-label">配信</span>{{ e.streaming_date_display }}
+          {{- if e.web_note }}<div class="broadcast-note">{{ e.web_note | html.escape }}</div>{{ end -}}
         </td>
         <td class="cell-time cell-movie-date{{ if !e.has_disc_release_date }} is-tbd is-empty-mobile{{ end }}">
           <span class="time-label">发售</span>{{ e.disc_release_date_display }}

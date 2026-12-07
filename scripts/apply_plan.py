@@ -43,6 +43,7 @@ EMPTY_GUARDED_COLUMNS: list[tuple[str, str, str]] = [
     ("bgm_id", "new_bgm_id", "int"),
     ("syoboi_tid", "new_syoboi_tid", "int"),
     ("web", "new_web", "date"),
+    ("web_note", "new_web_note", "text"),
     ("disc_release", "new_disc_release", "date"),
 ]
 
@@ -51,6 +52,7 @@ REPLACE_GUARDED_COLUMNS: list[tuple[str, str, str, str]] = [
     ("official_twi", "old_official_twi", "replace_official_twi", "text"),
     ("atype", "old_atype", "replace_atype", "text"),
     ("stream_platform", "old_stream_platform", "replace_stream_platform", "text"),
+    ("broadcast_note", "old_broadcast_note", "replace_broadcast_note", "text"),
     ("episode", "old_episode", "replace_episode", "int"),
     ("web", "old_web", "replace_web", "date"),
     ("disc_release", "old_disc_release", "replace_disc_release", "date"),
@@ -69,6 +71,7 @@ INSERT_COLUMNS: list[tuple[str, str]] = [
     ("cour_type", "enum"),
     ("release_mode", "enum"),
     ("broadcast_note", "text"),
+    ("web_note", "text"),
     ("bgm_id", "int"),
     ("syoboi_tid", "int"),
     ("comm", "text"),
@@ -95,6 +98,7 @@ ALL_VERIFY_COLS = [
     "bgm_id",
     "syoboi_tid",
     "web",
+    "web_note",
     "disc_release",
 ]
 
