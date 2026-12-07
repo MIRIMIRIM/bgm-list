@@ -260,11 +260,15 @@
       "anchor": "item-a228bb38139b",
       "category": "WEB",
       "category_label": "WEB",
-      "category_tag_label": "WEB",
+      "category_tag_label": "WEB · Netflix",
       "show_category_tag": true,
       "title_ja": "スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE",
       "title_zh": "飙马野郎 JOJO的奇妙冒险 第二&第三赛段",
       "meta_tags": [
+        {
+          "label": "全集上线",
+          "tone": "binge"
+        },
         {
           "label": "11集",
           "tone": "ep"

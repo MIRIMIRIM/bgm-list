@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T15:57:12+09:00",
+  "generated_at": "2026-12-07T19:02:25+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 234,
+  "total_items": 236,
   "items": [
     {
       "id": "f5a002de0877",
@@ -306,6 +306,24 @@
       "syoboi_tid": null,
       "official_site": "https://animationid.com/haruandgen/",
       "official_x": "https://x.com/haruandgen",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "229254efb9fe",
+      "title": "すだちの魔王城",
+      "title_zh": "离巢的魔王城",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-04 23:30:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 663525,
+      "syoboi_tid": null,
+      "official_site": "https://www.sudachi-anime.com/",
+      "official_x": "https://x.com/sudachi_anime",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -681,6 +699,27 @@
       "broadcast_note": "首播连续播出2集"
     },
     {
+      "id": "2d26d4e1add9",
+      "title": "カードファイト!! ヴァンガード ベールリフト",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 08:00:00",
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "acbdfe58cb7a",
       "title": "真･侍伝 YAIBA 2期",
       "title_zh": "真･武士传 剑勇传说 2期",
@@ -993,6 +1032,24 @@
       "broadcast_slot": null
     },
     {
+      "id": "e83fbc63e4ca",
+      "title": "真の聖女である私は追放されました。だからこの国はもう終わりです",
+      "title_zh": "我这个真正的圣女遭到放逐。所以这个国家要完蛋了",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 23:00:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 677162,
+      "syoboi_tid": null,
+      "official_site": "https://shinnoseijo-anime.com/",
+      "official_x": "https://x.com/shinnoseijo",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "f133681dc310",
       "title": "風を継ぐもの",
       "title_zh": "风之继承者",
@@ -1176,25 +1233,6 @@
       "syoboi_tid": null,
       "official_site": "https://mofmofparade.bn-ent.net/",
       "official_x": "https://x.com/mofmof_parade",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "229254efb9fe",
-      "title": "すだちの魔王城",
-      "title_zh": "离巢的魔王城",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 663525,
-      "syoboi_tid": null,
-      "official_site": "https://www.sudachi-anime.com/",
-      "official_x": "https://x.com/sudachi_anime",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -1424,25 +1462,6 @@
       "syoboi_tid": null,
       "official_site": "https://www.iseleve.com/",
       "official_x": "https://x.com/iseleve_anime",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "e83fbc63e4ca",
-      "title": "真の聖女である私は追放されました。だからこの国はもう終わりです",
-      "title_zh": "我这个真正的圣女遭到放逐。所以这个国家要完蛋了",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 677162,
-      "syoboi_tid": null,
-      "official_site": "https://shinnoseijo-anime.com/",
-      "official_x": "https://x.com/shinnoseijo",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -4365,6 +4384,26 @@
       "bgm_id": 666849,
       "syoboi_tid": null,
       "official_site": "https://7-sleepingbeauties.com/",
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "6b225220e845",
+      "title": "アンデッドアンラック 2期",
+      "title_zh": "不死不幸 2期",
+      "category": "TVA",
+      "bucket": "tba-2028",
+      "time_begin": "2028-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
       "official_x": null,
       "episode": null,
       "cour_type": null,
