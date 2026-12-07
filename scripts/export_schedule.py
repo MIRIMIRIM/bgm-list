@@ -602,33 +602,43 @@ def build_watchlist_items(
                 missing.append("official_site")
             if not r["official_x"]:
                 missing.append("official_x")
-        elif kind == "movie" and bucket >= default_movie_year:
+        elif kind == "movie" and int(bucket) >= current_year - 1:
             if not r["has_date"]:
                 missing.append("release_date")
+            if not r.get("streaming_date"):
+                missing.append("web")
+            if not r.get("disc_release_date"):
+                missing.append("disc_release")
             if not r["official_site"]:
                 missing.append("official_site")
+            if not r["official_x"]:
+                missing.append("official_x")
         else:
             continue
 
         if not missing:
             continue
 
-        items.append(
-            {
-                "id": r["id"],
-                "title": r["title_ja"],
-                "title_zh": r["title_zh"],
-                "category": cat,
-                "bucket": f"tba-{r['tba_year']}" if kind == "tba" else (f"movies-{bucket}" if kind == "movie" else bucket),
-                "time_begin": r["raw_time_begin"],
-                "episode": r["episode"],
-                "missing_fields": missing,
-                "bgm_id": r["bgm_id"],
-                "syoboi_tid": r["syoboi_tid"],
-                "official_site": r["official_site"],
-                "official_x": r["official_x"],
-            }
-        )
+        item: dict[str, Any] = {
+            "id": r["id"],
+            "title": r["title_ja"],
+            "title_zh": r["title_zh"],
+            "category": cat,
+            "bucket": f"tba-{r['tba_year']}" if kind == "tba" else (f"movies-{bucket}" if kind == "movie" else bucket),
+            "time_begin": r["raw_time_begin"],
+            "missing_fields": missing,
+            "bgm_id": r["bgm_id"],
+            "syoboi_tid": r["syoboi_tid"],
+            "official_site": r["official_site"],
+            "official_x": r["official_x"],
+        }
+        if kind == "movie":
+            item["web"] = r.get("streaming_date")
+            item["disc_release"] = r.get("disc_release_date")
+        else:
+            item["episode"] = r["episode"]
+
+        items.append(item)
 
     items.sort(key=lambda x: (x["bucket"], x["time_begin"] or "", x["title"]))
     return window_seasons, items
@@ -813,6 +823,8 @@ def export_site(
                 "has_date": view["has_date"],
                 "has_time": view["has_time"],
                 "episode": episode if isinstance(episode, int) and episode > 0 else None,
+                "streaming_date": streaming_date,
+                "disc_release_date": disc_release_date,
                 "bgm_id": int(bgm_id) if bgm_id is not None else None,
                 "syoboi_tid": int(syoboi_tid) if syoboi_tid is not None else None,
                 "official_site": site_url,

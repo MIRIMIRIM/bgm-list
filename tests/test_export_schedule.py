@@ -234,15 +234,40 @@ class ExportScheduleTests(unittest.TestCase):
                     "official_site": "https://b.jp",
                     "official_x": None,
                 },
+                {
+                    "id": "mov2025",
+                    "kind": "movie",
+                    "bucket": "2025",
+                    "tba_year": None,
+                    "title_ja": "劇場版テスト",
+                    "title_zh": "剧场版测试",
+                    "category": "MOV",
+                    "raw_time_begin": "2025-11-01",
+                    "has_date": True,
+                    "has_time": False,
+                    "episode": None,
+                    "streaming_date": "2026-04-01",
+                    "disc_release_date": None,
+                    "bgm_id": 300,
+                    "syoboi_tid": None,
+                    "official_site": "https://m.jp",
+                    "official_x": "https://x.com/m",
+                },
             ],
             default_season="2027-01",
             default_movie_year="2027",
             current_year=2026,
         )
         self.assertEqual(wl_seasons, ["2027-01"])
-        self.assertEqual([i["id"] for i in wl_items], ["cur1", "tba2027"])
+        self.assertEqual([i["id"] for i in wl_items], ["cur1", "mov2025", "tba2027"])
         self.assertEqual(wl_items[0]["missing_fields"], ["episode"])
-        self.assertEqual(wl_items[1]["missing_fields"], ["time_begin_date", "title_zh", "official_x"])
+        self.assertNotIn("web", wl_items[0])
+        self.assertNotIn("disc_release", wl_items[0])
+        self.assertEqual(wl_items[1]["missing_fields"], ["disc_release"])
+        self.assertEqual(wl_items[1]["web"], "2026-04-01")
+        self.assertIsNone(wl_items[1]["disc_release"])
+        self.assertNotIn("episode", wl_items[1])
+        self.assertEqual(wl_items[2]["missing_fields"], ["time_begin_date", "title_zh", "official_x"])
 
 
 if __name__ == "__main__":

@@ -42,6 +42,8 @@ EMPTY_GUARDED_COLUMNS: list[tuple[str, str, str]] = [
     ("broadcast_note", "new_broadcast_note", "text"),
     ("bgm_id", "new_bgm_id", "int"),
     ("syoboi_tid", "new_syoboi_tid", "int"),
+    ("web", "new_web", "date"),
+    ("disc_release", "new_disc_release", "date"),
 ]
 
 REPLACE_GUARDED_COLUMNS: list[tuple[str, str, str, str]] = [
@@ -90,6 +92,8 @@ ALL_VERIFY_COLS = [
     "broadcast_note",
     "bgm_id",
     "syoboi_tid",
+    "web",
+    "disc_release",
 ]
 
 
@@ -177,7 +181,7 @@ def apply_plan(
                         typed_val: Any = int(val) if col_type == "int" else val
                         empty_guard = (
                             f"{col} IS NULL"
-                            if col_type in ("int", "enum")
+                            if col_type in ("int", "enum", "date")
                             else f"({col} IS NULL OR {col} = '')"
                         )
                         sql = f"UPDATE anime_list SET {col} = %(v)s WHERE {guards} AND {empty_guard}"
@@ -273,7 +277,7 @@ def apply_plan(
                         want = (row.get(field) or "").strip()
                         is_empty = (
                             db_map[col] is None
-                            if col_type in ("int", "enum")
+                            if col_type in ("int", "enum", "date")
                             else not (db_map[col] or "").strip()
                         )
                         if want and is_empty:
@@ -323,7 +327,7 @@ def apply_plan(
                             skipped.append((title, f"{col}[tb-mismatch:{live['time_begin']}]", val, 0))
                         elif (
                             live[col] is not None
-                            if col_type in ("int", "enum")
+                            if col_type in ("int", "enum", "date")
                             else bool((live[col] or "").strip())
                         ):
                             skipped.append((title, f"{col}[non-empty]", val, 0))
