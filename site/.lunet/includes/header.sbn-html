@@ -2,15 +2,15 @@
 {{- is_tba = page.page_mode == "tba" -}}
 {{- bp = site.basepath ?? "" -}}
 {{- if is_movies -}}
-  {{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
+  {{- movie_group = site.data.movies[page.movie_year] -}}
   {{- schedule_nav_url = bp + movie_group.schedule_url -}}
   {{- movies_nav_url = bp + "/movies/" + movie_group.year + "/" -}}
 {{- else if is_tba -}}
-  {{- tba = site.data.schedule.tba -}}
+  {{- tba = site.data.tba -}}
   {{- schedule_nav_url = bp + tba.schedule_url -}}
   {{- movies_nav_url = bp + tba.movies_url -}}
 {{- else -}}
-  {{- season = site.data.schedule.by_season[page.season_id] -}}
+  {{- season = site.data.seasons[page.season_id] -}}
   {{- schedule_nav_url = bp + "/" + season.season + "/" -}}
   {{- movies_nav_url = bp + season.movies_url -}}
 {{- end -}}
@@ -64,7 +64,7 @@
       <label class="control-picker" for="season-select">
         <span class="sr-only">选择季度</span>
         <select id="season-select" aria-label="选择季度">
-          {{- for s in site.data.schedule.seasons -}}
+          {{- for s in site.data.meta.seasons -}}
           <option
             value="{{ bp }}{{ s.schedule_url }}"
             {{ if s.season == season.season }}selected{{ end }}
@@ -76,7 +76,7 @@
       <label class="control-picker" for="season-select">
         <span class="sr-only">选择年份</span>
         <select id="season-select" aria-label="选择年份">
-          {{- for y in site.data.schedule.movie_years -}}
+          {{- for y in site.data.meta.movie_years -}}
           <option
             value="{{ bp }}{{ y.movies_url }}"
             {{ if y.year == movie_group.year }}selected{{ end }}
@@ -92,11 +92,11 @@
   <div class="header-sub">
     <p class="meta">
       {{- if is_movies -}}
-        日本日期（JST）· 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ movie_group.movie_count }} 部
+        日本日期（JST）· 更新 {{ site.data.meta.updated_at_display }} JST · 共 {{ movie_group.movie_count }} 部
       {{- else if is_tba -}}
-        日期未定作品汇总 · 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ tba.count }} 部
+        日期未定作品汇总 · 更新 {{ site.data.meta.updated_at_display }} JST · 共 {{ tba.count }} 部
       {{- else -}}
-        <span id="meta-tz-label">日本时间（JST）</span> · 更新 {{ site.data.schedule.updated_at_display }} JST · 共 {{ season.schedule_count }} 部
+        <span id="meta-tz-label">日本时间（JST）</span> · 更新 {{ site.data.meta.updated_at_display }} JST · 共 {{ season.schedule_count }} 部
       {{- end -}}
     </p>
 

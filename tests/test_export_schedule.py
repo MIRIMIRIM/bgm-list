@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -8,9 +9,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.export_schedule import (  # noqa: E402
     build_category_tag_label,
     build_meta_tags,
+    build_watchlist_items,
     classify_bucket,
     compute_actual_sort_key,
     compute_schedule_view,
+    format_search_index_json,
     month_to_season_code,
     normalize_category,
     normalize_url,
@@ -167,6 +170,79 @@ class ExportScheduleTests(unittest.TestCase):
         fully_tbd = {"title_ja": "C", "broadcast_date_jst": None, "broadcast_time_30h": None}
         ordered = sorted([fully_tbd, time_only, dated], key=compute_actual_sort_key)
         self.assertEqual([e["title_ja"] for e in ordered], ["A", "B", "C"])
+
+    def test_line_per_entry_search_index_and_watchlist(self) -> None:
+        raw = format_search_index_json(
+            "2026-12-07T10:00:00+09:00",
+            [["2027 1月", "/2027-01/"]],
+            [["id1", "テストA", "测试A", "TV", 0, "2027/01/01"], ["id2", "テストB", "", "WEB", 0, "待定"]],
+        )
+        parsed = json.loads(raw)
+        self.assertEqual(len(parsed["i"]), 2)
+        self.assertIn('\n["id1","テストA","测试A","TV",0,"2027/01/01"],\n', raw)
+
+        wl_seasons, wl_items = build_watchlist_items(
+            raw_records=[
+                {
+                    "id": "old1",
+                    "kind": "season",
+                    "bucket": "2025-01",
+                    "tba_year": None,
+                    "title_ja": "旧番",
+                    "title_zh": None,
+                    "category": "TVA",
+                    "raw_time_begin": "2025-01-01",
+                    "has_date": True,
+                    "has_time": False,
+                    "episode": None,
+                    "bgm_id": None,
+                    "syoboi_tid": None,
+                    "official_site": None,
+                    "official_x": None,
+                },
+                {
+                    "id": "cur1",
+                    "kind": "season",
+                    "bucket": "2027-01",
+                    "tba_year": None,
+                    "title_ja": "新番A",
+                    "title_zh": "新番A中",
+                    "category": "TVA",
+                    "raw_time_begin": "2027-01-09 23:30:00",
+                    "has_date": True,
+                    "has_time": True,
+                    "episode": None,
+                    "bgm_id": 100,
+                    "syoboi_tid": 8110,
+                    "official_site": "https://a.jp",
+                    "official_x": "https://x.com/a",
+                },
+                {
+                    "id": "tba2027",
+                    "kind": "tba",
+                    "bucket": "2027",
+                    "tba_year": 2027,
+                    "title_ja": "定档年番",
+                    "title_zh": None,
+                    "category": "TVA",
+                    "raw_time_begin": "2027-12-31",
+                    "has_date": False,
+                    "has_time": False,
+                    "episode": None,
+                    "bgm_id": 200,
+                    "syoboi_tid": None,
+                    "official_site": "https://b.jp",
+                    "official_x": None,
+                },
+            ],
+            default_season="2027-01",
+            default_movie_year="2027",
+            current_year=2026,
+        )
+        self.assertEqual(wl_seasons, ["2027-01"])
+        self.assertEqual([i["id"] for i in wl_items], ["cur1", "tba2027"])
+        self.assertEqual(wl_items[0]["missing_fields"], ["episode"])
+        self.assertEqual(wl_items[1]["missing_fields"], ["time_begin_date", "title_zh", "official_x"])
 
 
 if __name__ == "__main__":

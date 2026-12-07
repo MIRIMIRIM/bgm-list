@@ -1,4 +1,4 @@
-{{- movie_group = site.data.schedule.movies_by_year[page.movie_year] -}}
+{{- movie_group = site.data.movies[page.movie_year] -}}
 {{ include "header.sbn-html" }}
 
 {{- if movie_group.category_filters.size > 0 -}}

@@ -1,4 +1,4 @@
-{{- tba = site.data.schedule.tba -}}
+{{- tba = site.data.tba -}}
 {{ include "header.sbn-html" }}
 
 {{- if tba.category_filters.size > 0 -}}

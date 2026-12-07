@@ -527,6 +527,113 @@ def cleanup_stale_routes(site_dir: Path, valid_seasons: set[str], valid_years: s
                 shutil.rmtree(child)
 
 
+def cleanup_stale_json_dir(directory: Path, valid_stems: set[str]) -> None:
+    if not directory.exists():
+        return
+    for child in directory.iterdir():
+        if child.is_file() and child.suffix == ".json" and child.stem not in valid_stems:
+            child.unlink()
+
+
+def format_search_index_json(
+    updated_at: str,
+    pages: list[list[str]],
+    items: list[list[Any]],
+) -> str:
+    """Format search-index.json with one compact JSON line per entry for clean git diffs."""
+    lines: list[str] = [
+        "{",
+        f'"u":{json.dumps(updated_at, ensure_ascii=False)},',
+        '"p":[',
+    ]
+    for idx, page in enumerate(pages):
+        comma = "," if idx + 1 < len(pages) else ""
+        lines.append(json.dumps(page, ensure_ascii=False, separators=(",", ":")) + comma)
+    lines.append("],")
+    lines.append('"i":[')
+    for idx, item in enumerate(items):
+        comma = "," if idx + 1 < len(items) else ""
+        lines.append(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + comma)
+    lines.append("]")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def build_watchlist_items(
+    *,
+    raw_records: list[dict[str, Any]],
+    default_season: str,
+    default_movie_year: str,
+    current_year: int,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Build lightweight target watchlist for external crawlers (Dot/Cue) without DB access."""
+    window_seasons = sorted(
+        {
+            r["bucket"]
+            for r in raw_records
+            if r["kind"] == "season" and r["bucket"] >= default_season
+        }
+    )
+    items: list[dict[str, Any]] = []
+    for r in raw_records:
+        kind = r["kind"]
+        bucket = r["bucket"]
+        cat = r["category"]
+        missing: list[str] = []
+
+        if kind == "season" and bucket >= default_season:
+            if not r["has_date"]:
+                missing.append("time_begin_date")
+            elif not r["has_time"] and cat == "TVA":
+                missing.append("time_begin_clock")
+            if r["episode"] is None:
+                missing.append("episode")
+            if not r["title_zh"]:
+                missing.append("title_zh")
+            if not r["official_site"]:
+                missing.append("official_site")
+            if not r["official_x"]:
+                missing.append("official_x")
+        elif kind == "tba" and r["tba_year"] is not None and current_year <= r["tba_year"] < 9999:
+            missing.append("time_begin_date")
+            if not r["title_zh"]:
+                missing.append("title_zh")
+            if not r["official_site"]:
+                missing.append("official_site")
+            if not r["official_x"]:
+                missing.append("official_x")
+        elif kind == "movie" and bucket >= default_movie_year:
+            if not r["has_date"]:
+                missing.append("release_date")
+            if not r["official_site"]:
+                missing.append("official_site")
+        else:
+            continue
+
+        if not missing:
+            continue
+
+        items.append(
+            {
+                "id": r["id"],
+                "title": r["title_ja"],
+                "title_zh": r["title_zh"],
+                "category": cat,
+                "bucket": f"tba-{r['tba_year']}" if kind == "tba" else (f"movies-{bucket}" if kind == "movie" else bucket),
+                "time_begin": r["raw_time_begin"],
+                "episode": r["episode"],
+                "missing_fields": missing,
+                "bgm_id": r["bgm_id"],
+                "syoboi_tid": r["syoboi_tid"],
+                "official_site": r["official_site"],
+                "official_x": r["official_x"],
+            }
+        )
+
+    items.sort(key=lambda x: (x["bucket"], x["time_begin"] or "", x["title"]))
+    return window_seasons, items
+
+
 def choose_default_season(season_codes: list[str], now_jst: dt.datetime, requested: str | None) -> str:
     if requested and requested in season_codes:
         return requested
@@ -556,6 +663,7 @@ def export_site(
     season_buckets: dict[str, list[dict[str, Any]]] = {}
     movie_buckets: dict[str, list[dict[str, Any]]] = {}
     tba_entries: list[dict[str, Any]] = []
+    watchlist_candidates: list[dict[str, Any]] = []
 
     skipped_counts = {"empty_time": 0, "pre_min_year": 0, "invalid_url": 0}
     seen_ids: set[str] = set()
@@ -569,11 +677,14 @@ def export_site(
             slot_col_expr = "broadcast_slot" if has_column(cur, "anime_list", "broadcast_slot") else "NULL::text"
             plat_col_expr = "stream_platform" if has_column(cur, "anime_list", "stream_platform") else "NULL::text"
             note_col_expr = "broadcast_note" if has_column(cur, "anime_list", "broadcast_note") else "NULL::text"
+            bgm_col_expr = "bgm_id" if has_column(cur, "anime_list", "bgm_id") else "NULL::integer"
+            syoboi_col_expr = "syoboi_tid" if has_column(cur, "anime_list", "syoboi_tid") else "NULL::integer"
             cur.execute(
                 f"""
                 SELECT title, title_chi, atype, time_begin, web, {disc_col_expr},
                        official_site, official_twi, episode,
-                       {cour_col_expr}, {release_col_expr}, {slot_col_expr}, {plat_col_expr}, {note_col_expr}
+                       {cour_col_expr}, {release_col_expr}, {slot_col_expr}, {plat_col_expr}, {note_col_expr},
+                       {bgm_col_expr}, {syoboi_col_expr}
                 FROM anime_list
                 ORDER BY time_begin ASC NULLS LAST, title ASC
                 """
@@ -595,6 +706,8 @@ def export_site(
         broadcast_slot,
         stream_platform,
         broadcast_note,
+        bgm_id,
+        syoboi_tid,
     ) in rows:
         title_ja = normalize_text(title)
         if not title_ja:
@@ -671,18 +784,41 @@ def export_site(
             **view,
         }
 
+        tba_year: int | None = None
         if kind == "tba":
             if key != "tba":
-                entry["tba_year"] = int(key)
+                tba_year = int(key)
+                entry["tba_year"] = tba_year
                 entry["orig_display"] = f"{key}年 待定"
                 entry["actual_display_jst"] = f"{key}年 待定"
             else:
+                tba_year = 9999
                 entry["tba_year"] = 9999
             tba_entries.append(entry)
         elif kind == "movie":
             movie_buckets.setdefault(key, []).append(entry)
         else:
             season_buckets.setdefault(key, []).append(entry)
+
+        watchlist_candidates.append(
+            {
+                "id": entry_id,
+                "kind": kind,
+                "bucket": key,
+                "tba_year": tba_year,
+                "title_ja": title_ja,
+                "title_zh": title_zh,
+                "category": category,
+                "raw_time_begin": normalize_text(time_begin),
+                "has_date": view["has_date"],
+                "has_time": view["has_time"],
+                "episode": episode if isinstance(episode, int) and episode > 0 else None,
+                "bgm_id": int(bgm_id) if bgm_id is not None else None,
+                "syoboi_tid": int(syoboi_tid) if syoboi_tid is not None else None,
+                "official_site": site_url,
+                "official_x": x_url,
+            }
+        )
 
     sorted_seasons = sorted(season_buckets.keys(), reverse=True)
     sorted_movie_years = sorted(movie_buckets.keys(), reverse=True)
@@ -877,31 +1013,74 @@ def export_site(
         include_name="tba_page.sbn-html",
     )
 
-    payload = {
+    # Write split Lunet data files (meta.json + seasons/<YYYY-MM>.json + movies/<YYYY>.json + tba.json)
+    legacy_schedule = data_dir / "schedule.json"
+    if legacy_schedule.exists():
+        legacy_schedule.unlink()
+
+    meta_payload = {
         "default_season": chosen_default_season,
         "default_movie_year": chosen_default_movie_year,
         "updated_at": updated_at,
         "updated_at_display": updated_at_display,
         "seasons": season_list,
-        "by_season": by_season,
         "movie_years": movie_year_list,
-        "movies_by_year": movies_by_year,
-        "tba": tba_data,
     }
-    data_file = data_dir / "schedule.json"
-    data_file.write_text(
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+    meta_file = data_dir / "meta.json"
+    meta_file.write_text(
+        json.dumps(meta_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    seasons_data_dir = data_dir / "seasons"
+    seasons_data_dir.mkdir(parents=True, exist_ok=True)
+    cleanup_stale_json_dir(seasons_data_dir, set(sorted_seasons))
+    seasons_bytes = 0
+    for season_code, season_obj in by_season.items():
+        sf = seasons_data_dir / f"{season_code}.json"
+        text = json.dumps(season_obj, ensure_ascii=False, indent=2) + "\n"
+        sf.write_text(text, encoding="utf-8")
+        seasons_bytes += len(text.encode("utf-8"))
+
+    movies_data_dir = data_dir / "movies"
+    movies_data_dir.mkdir(parents=True, exist_ok=True)
+    cleanup_stale_json_dir(movies_data_dir, set(sorted_movie_years))
+    movies_bytes = 0
+    for year, movie_obj in movies_by_year.items():
+        mf = movies_data_dir / f"{year}.json"
+        text = json.dumps(movie_obj, ensure_ascii=False, indent=2) + "\n"
+        mf.write_text(text, encoding="utf-8")
+        movies_bytes += len(text.encode("utf-8"))
+
+    tba_file = data_dir / "tba.json"
+    tba_file.write_text(
+        json.dumps(tba_data, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
     search_file = site_dir / "search-index.json"
     search_file.write_text(
-        json.dumps(
-            {"u": updated_at, "p": search_pages, "i": search_items},
-            ensure_ascii=False,
-            separators=(",", ":"),
-        )
-        + "\n",
+        format_search_index_json(updated_at, search_pages, search_items),
+        encoding="utf-8",
+    )
+
+    wl_seasons, wl_items = build_watchlist_items(
+        raw_records=watchlist_candidates,
+        default_season=chosen_default_season,
+        default_movie_year=chosen_default_movie_year,
+        current_year=now_jst.year,
+    )
+    watchlist_file = site_dir / "watchlist.json"
+    watchlist_payload = {
+        "schema_version": 1,
+        "generated_at": updated_at,
+        "default_season": chosen_default_season,
+        "window_seasons": wl_seasons,
+        "total_items": len(wl_items),
+        "items": wl_items,
+    }
+    watchlist_file.write_text(
+        json.dumps(watchlist_payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -913,10 +1092,20 @@ def export_site(
         f"TBA={len(tba_entries)}"
     )
     print(f"Skipped/cleaned: {skipped_counts}")
-    print(f"Wrote Lunet data -> {data_file} ({data_file.stat().st_size / 1024:.1f} KB)")
     print(
-        f"Wrote compact search index ({len(search_items)} items) -> "
+        f"Wrote split Lunet data -> {data_dir} "
+        f"(meta={meta_file.stat().st_size / 1024:.1f} KB, "
+        f"{len(by_season)} seasons={seasons_bytes / 1024:.1f} KB, "
+        f"{len(movies_by_year)} movies={movies_bytes / 1024:.1f} KB, "
+        f"tba={tba_file.stat().st_size / 1024:.1f} KB)"
+    )
+    print(
+        f"Wrote line-per-entry search index ({len(search_items)} items) -> "
         f"{search_file} ({search_file.stat().st_size / 1024:.1f} KB)"
+    )
+    print(
+        f"Wrote crawler watchlist ({len(wl_items)} items across {wl_seasons}) -> "
+        f"{watchlist_file} ({watchlist_file.stat().st_size / 1024:.1f} KB)"
     )
 
 

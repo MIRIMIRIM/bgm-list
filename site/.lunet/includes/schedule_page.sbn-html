@@ -1,4 +1,4 @@
-{{- season = site.data.schedule.by_season[page.season_id] -}}
+{{- season = site.data.seasons[page.season_id] -}}
 {{ include "header.sbn-html" }}
 
 <section class="toolbar" aria-label="筛选">

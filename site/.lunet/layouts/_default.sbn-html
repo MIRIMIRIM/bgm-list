@@ -1,6 +1,6 @@
 {{- is_movies = page.page_mode == "movies" -}}
 {{- is_tba = page.page_mode == "tba" -}}
-{{- ref_date = (is_movies || is_tba) ? "" : site.data.schedule.by_season[page.season_id].ref_date_iso -}}
+{{- ref_date = (is_movies || is_tba) ? "" : site.data.seasons[page.season_id].ref_date_iso -}}
 {{- bp = site.basepath ?? "" -}}
 <!doctype html>
 <html lang="zh-CN">
