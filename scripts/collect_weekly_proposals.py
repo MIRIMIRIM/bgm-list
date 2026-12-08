@@ -244,6 +244,8 @@ def proposals_from_anime_proposals(
         matched_title = (row.get("matched_anime_title") or "").strip() or None
         source_tier = int(row.get("source_tier") or 2)
         extractor = (row.get("extractor_kind") or row.get("source_kind") or "feed_manager").strip()
+        if extractor == "rule_atx":
+            source_tier = max(source_tier, 3)
         confidence = (row.get("confidence") or "medium").strip().lower()
         evidence_url = (row.get("evidence_url") or "").strip()
         evidence_quote = (row.get("evidence_quote") or "").replace("\n", " ").strip()
@@ -274,6 +276,9 @@ def proposals_from_anime_proposals(
                 continue
 
             eff_conf = confidence
+            if extractor == "rule_atx" and CONFIDENCE_RANK.get(eff_conf, 0) > CONFIDENCE_RANK["medium"]:
+                # AT-X schedule is accurate for AT-X only, not guaranteed fastest across Japan.
+                eff_conf = "medium"
             if not is_exact and matched_title is None and CONFIDENCE_RANK.get(eff_conf, 0) > CONFIDENCE_RANK["medium"]:
                 # Fuzzy/normalized-only title match never skips human verification
                 eff_conf = "medium"
@@ -376,7 +381,7 @@ def proposals_from_anime_proposals(
                     "syoboi_tid": "" if syoboi_tid is None else str(syoboi_tid),
                     "source": extractor,
                     "source_tier": source_tier,
-                    "confidence": confidence,
+                    "confidence": "medium" if extractor == "rule_atx" and CONFIDENCE_RANK.get(confidence, 0) > CONFIDENCE_RANK["medium"] else confidence,
                     "evidence_url": evidence_url,
                     "evidence_quote": evidence_quote,
                     "proposal_id": pid,
@@ -732,11 +737,35 @@ def merge_weekly_proposals(
             chosen_val = distinct_vals[0]
             adopted_pids = list(all_pids)
         elif field == "time_begin":
-            # Check if values form a strict compatible refinement chain (e.g. date-only -> 30h HH:MM)
-            most_specific = max(distinct_vals, key=lambda v: (time_specificity(v), v))
-            if all(_time_values_compatible(v, most_specific) for v in distinct_vals):
+            # If a non-AT-X source provides an earlier or equal full HH:MM than AT-X, AT-X airing
+            # later is expected (not a conflict) and should be superseded by the earlier source.
+            effective_group = group
+            pre_superseded: list[str] = []
+            non_atx = [c for c in group if c["source"] != "rule_atx"]
+            atx_items = [c for c in group if c["source"] == "rule_atx"]
+            non_atx_full = [c["value"] for c in non_atx if time_specificity(c["value"]) == 4]
+            atx_full = [c["value"] for c in atx_items if time_specificity(c["value"]) == 4]
+            if non_atx_full and atx_full and min(non_atx_full) <= min(atx_full):
+                earliest_non_atx = min(non_atx_full)
+                if all(v >= earliest_non_atx for v in atx_full):
+                    effective_group = non_atx
+                    for c in atx_items:
+                        pid = c.get("proposal_id")
+                        if pid:
+                            if c["value"] == earliest_non_atx:
+                                adopted_pids.append(pid)
+                            else:
+                                pre_superseded.append(pid)
+
+            eff_distinct = sorted({c["value"] for c in effective_group})
+            most_specific = max(eff_distinct, key=lambda v: (time_specificity(v), v))
+            if len(eff_distinct) == 1:
+                chosen_val = eff_distinct[0]
+                adopted_pids.extend(c["proposal_id"] for c in effective_group if c.get("proposal_id"))
+                superseded_pids.extend(pre_superseded)
+            elif all(_time_values_compatible(v, most_specific) for v in eff_distinct):
                 chosen_val = most_specific
-                for c in group:
+                for c in effective_group:
                     pid = c.get("proposal_id")
                     if not pid:
                         continue
@@ -744,6 +773,7 @@ def merge_weekly_proposals(
                         adopted_pids.append(pid)
                     else:
                         superseded_pids.append(pid)
+                superseded_pids.extend(pre_superseded)
             else:
                 competing = " | ".join(
                     f"{v} [{_join_unique([c['source'] for c in group if c['value'] == v], ',')}]"
@@ -912,6 +942,29 @@ def merge_weekly_proposals(
             continue
 
         chosen_group = [c for c in group if c["value"] == chosen_val]
+        if field == "time_begin" and chosen_group and all(c["source"] == "rule_atx" for c in chosen_group):
+            chosen_tier = min(int(c.get("source_tier") or 3) for c in chosen_group)
+            review_rows.append(
+                {
+                    "severity": "REVIEW",
+                    "conflict_flag": "",
+                    "kind": "update",
+                    "db_title": title,
+                    "field": field,
+                    "db_value": db_val_str,
+                    "proposed_value": chosen_val,
+                    "competing_values": "",
+                    "sources": all_sources,
+                    "confidence": "medium",
+                    "source_tier": str(chosen_tier),
+                    "proposal_ids": ",".join(all_pids),
+                    "evidence_urls": all_urls,
+                    "evidence_quotes": all_quotes,
+                    "reason": "atx_not_guaranteed_fastest (verify earliest Japan premiere)",
+                }
+            )
+            continue
+
         best_for_chosen = max(chosen_group, key=lambda g: CONFIDENCE_RANK.get(g["confidence"], 0))
         if CONFIDENCE_RANK.get(best_for_chosen["confidence"], 0) < min_rank:
             review_rows.append(

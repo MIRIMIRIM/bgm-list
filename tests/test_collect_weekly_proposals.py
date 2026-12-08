@@ -287,10 +287,14 @@ class CollectWeeklyProposalsTests(unittest.TestCase):
 
         by_title = {r["db_title"]: r for r in res["update_plan_rows"]}
         self.assertIn("あかね噺 2期", by_title)
-        self.assertEqual(by_title["あかね噺 2期"]["new_time_begin"], "2027-01-09 23:30:00")
+        self.assertEqual(by_title["あかね噺 2期"]["new_time_begin"], "")
         self.assertEqual(by_title["あかね噺 2期"]["new_official_twi"], "https://x.com/akanebanashi_PR")
-        self.assertIn("time_begin:11111111-1111-1111-1111-111111111111", by_title["あかね噺 2期"]["proposal_ids"])
         self.assertIn("official_twi:22222222-2222-2222-2222-222222222222", by_title["あかね噺 2期"]["proposal_ids"])
+        atx_reviews = [r for r in res["review_rows"] if r["db_title"] == "あかね噺 2期" and r["field"] == "time_begin"]
+        self.assertEqual(len(atx_reviews), 1)
+        self.assertEqual(atx_reviews[0]["severity"], "REVIEW")
+        self.assertIn("atx_not_guaranteed_fastest", atx_reviews[0]["reason"])
+        self.assertEqual(atx_reviews[0]["source_tier"], "3")
 
         # 作品B has new_bgm_id=600 in ready plan, while episode (12 vs 24) and official_twi (DB vs external) are RED_CONFLICT
         self.assertEqual(by_title["作品B"]["new_bgm_id"], "600")
@@ -314,6 +318,118 @@ class CollectWeeklyProposalsTests(unittest.TestCase):
         )
         self.assertIn("🔴 CONFLICT", md)
         self.assertIn("作品B", md)
+
+    def test_rule_atx_priority_and_earliest_time_resolution(self) -> None:
+        live = {
+            t: {
+                "title": t,
+                "atype": "TVA",
+                "time_begin": "2027-01-31",
+                "episode": None,
+                "official_site": None,
+                "official_twi": None,
+                "cour_type": None,
+                "release_mode": None,
+                "broadcast_slot": None,
+                "stream_platform": None,
+                "bgm_id": None,
+                "syoboi_tid": None,
+            }
+            for t in ("SoloATX", "LaterATX", "EarlierATX")
+        }
+        dedup_idx = build_db_dedup_index([(t, None, None, None, "2027-01-31") for t in live])
+
+        raw_proposals = [
+            {
+                "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+                "source_kind": "entry",
+                "source_tier": 1,
+                "action": "update",
+                "target_title": "SoloATX",
+                "matched_anime_title": "SoloATX",
+                "field_name": "time_begin",
+                "proposed_value": "2027-01-12 21:00:00",
+                "payload_json": {},
+                "confidence": "high",
+                "evidence_url": "https://www.at-x.com/program/detail/1",
+                "evidence_quote": "2027年1月12日 21:00スタート",
+                "extractor_kind": "rule_atx",
+            },
+            {
+                "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+                "source_kind": "entry",
+                "source_tier": 3,
+                "action": "update",
+                "target_title": "LaterATX",
+                "matched_anime_title": "LaterATX",
+                "field_name": "time_begin",
+                "proposed_value": "2027-01-12 21:00:00",
+                "payload_json": {},
+                "confidence": "medium",
+                "evidence_url": "https://www.at-x.com/program/detail/2",
+                "evidence_quote": "2027年1月12日 21:00スタート",
+                "extractor_kind": "rule_atx",
+            },
+            {
+                "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+                "source_kind": "entry",
+                "source_tier": 3,
+                "action": "update",
+                "target_title": "EarlierATX",
+                "matched_anime_title": "EarlierATX",
+                "field_name": "time_begin",
+                "proposed_value": "2027-01-08 21:00:00",
+                "payload_json": {},
+                "confidence": "medium",
+                "evidence_url": "https://www.at-x.com/program/detail/3",
+                "evidence_quote": "2027年1月8日 21:00スタート",
+                "extractor_kind": "rule_atx",
+            },
+        ]
+        p_upd, _, p_rev = cwp.proposals_from_anime_proposals(raw_proposals, live, dedup_idx)
+
+        ext_upd, ext_rev = cwp.proposals_from_external(
+            [
+                {
+                    "db_title": "LaterATX",
+                    "field": "time_begin",
+                    "value": "2027-01-09 24:00:00",
+                    "confidence": "high",
+                    "evidence_url": "https://cal.syoboi.jp/tid/1",
+                    "source": "syoboi",
+                },
+                {
+                    "db_title": "EarlierATX",
+                    "field": "time_begin",
+                    "value": "2027-01-09 24:00:00",
+                    "confidence": "high",
+                    "evidence_url": "https://cal.syoboi.jp/tid/2",
+                    "source": "syoboi",
+                },
+            ]
+        )
+
+        # Even with min_confidence='medium', solo AT-X must stay in REVIEW.
+        res = cwp.merge_weekly_proposals(
+            live_by_title=live,
+            update_candidates=[*p_upd, *ext_upd],
+            insert_candidates=[],
+            extra_review=[*p_rev, *ext_rev],
+            min_confidence="medium",
+        )
+
+        by_title = {r["db_title"]: r for r in res["update_plan_rows"]}
+        self.assertNotIn("SoloATX", by_title)
+        self.assertIn("LaterATX", by_title)
+        self.assertEqual(by_title["LaterATX"]["new_time_begin"], "2027-01-09 24:00:00")
+        self.assertIn("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb", by_title["LaterATX"]["superseded_proposal_ids"])
+        self.assertNotIn("EarlierATX", by_title)
+
+        reviews = {r["db_title"]: r for r in res["review_rows"]}
+        self.assertEqual(reviews["SoloATX"]["severity"], "REVIEW")
+        self.assertIn("atx_not_guaranteed_fastest", reviews["SoloATX"]["reason"])
+        self.assertEqual(reviews["EarlierATX"]["severity"], "RED_CONFLICT")
+        self.assertIn("multi_source_time_conflict", reviews["EarlierATX"]["reason"])
 
     def test_apply_plan_writeback_marks_approved_superseded_and_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
