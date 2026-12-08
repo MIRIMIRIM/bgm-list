@@ -455,7 +455,12 @@
       "show_category_tag": false,
       "title_ja": "メガネ、時々、ヤンキーくん",
       "title_zh": "眼镜仔、偶尔、是不良",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "ANiMAZiNG!!!",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T19:02:25+09:00",
+  "generated_at": "2026-12-08T10:25:38+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -1445,7 +1445,8 @@
       "official_x": "https://x.com/NekoRyuu_PR",
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
+      "broadcast_slot": null,
+      "broadcast_note": "dアニメストア/ABEMA 提前1周先行"
     },
     {
       "id": "c9dbebbb81f3",
@@ -1735,7 +1736,7 @@
       "official_x": "https://x.com/otasukebu_anime",
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
+      "broadcast_slot": "ANiMAZiNG!!!"
     },
     {
       "id": "0178eae17ac2",
