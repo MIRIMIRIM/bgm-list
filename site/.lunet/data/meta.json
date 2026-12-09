@@ -1,8 +1,8 @@
 {
   "default_season": "2027-01",
   "default_movie_year": "2027",
-  "updated_at": "2026-12-08T10:25:38+09:00",
-  "updated_at_display": "2026-12-08 10:25",
+  "updated_at": "2026-12-09T09:27:06+09:00",
+  "updated_at_display": "2026-12-09 09:27",
   "seasons": [
     {
       "season": "2027-10",
@@ -21,7 +21,7 @@
     {
       "season": "2027-04",
       "label": "2027 春季",
-      "schedule_count": 33,
+      "schedule_count": 34,
       "schedule_url": "/2027-04/",
       "movies_url": "/movies/2027/"
     },

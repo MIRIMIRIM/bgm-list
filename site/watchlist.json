@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T10:25:38+09:00",
+  "generated_at": "2026-12-09T09:27:06+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 236,
+  "total_items": 237,
   "items": [
     {
       "id": "f5a002de0877",
@@ -254,25 +254,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "8b586e3f38d8",
-      "title": "雑用付与術師が自分の最強に気付くまで",
-      "title_zh": "杂用赋与术师发现自己是最强之前",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-04",
-      "missing_fields": [
-        "time_begin_clock",
-        "episode"
-      ],
-      "bgm_id": 636493,
-      "syoboi_tid": null,
-      "official_site": "https://zatsuyofuyo-pr.com/",
-      "official_x": "https://x.com/zatsuyofuyo_pr",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "7959d117109a",
       "title": "アラフォー賢者の異世界生活日記",
       "title_zh": "贤者大叔的异世界生活日记",
@@ -309,6 +290,25 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
+    },
+    {
+      "id": "8b586e3f38d8",
+      "title": "雑用付与術師が自分の最強に気付くまで",
+      "title_zh": "杂用赋与术师发现自己是最强之前",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-04 22:00:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 636493,
+      "syoboi_tid": null,
+      "official_site": "https://zatsuyofuyo-pr.com/",
+      "official_x": "https://x.com/zatsuyofuyo_pr",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null,
+      "broadcast_note": "Netflix 首周上1·2集，之后领先1集"
     },
     {
       "id": "229254efb9fe",
@@ -1335,24 +1335,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "09584c1cda96",
-      "title": "スピリットサークル",
-      "title_zh": "魂环",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date"
-      ],
-      "bgm_id": 718694,
-      "syoboi_tid": null,
-      "official_site": "https://www.spiritcircle.jp/",
-      "official_x": "https://x.com/spiritcircle_pr",
-      "episode": 18,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "209f09ad1ac5",
       "title": "一式さんは恋を知りたい。",
       "title_zh": "一式小姐想要知晓恋爱。",
@@ -1506,6 +1488,28 @@
       "broadcast_slot": null
     },
     {
+      "id": "9b0afdcfa8b4",
+      "title": "Free Fire: Daybreak",
+      "title_zh": null,
+      "category": "WEB",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "948ed9a4a39f",
       "title": "LONA",
       "title_zh": "LONA",
@@ -1579,26 +1583,6 @@
       "syoboi_tid": null,
       "official_site": "https://minami-ke-5.com/",
       "official_x": "https://x.com/Minamike_YM",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "704d8f36b6f8",
-      "title": "ゆらゆらQ",
-      "title_zh": null,
-      "category": "TVA",
-      "bucket": "2027-04",
-      "time_begin": "2027-04-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode",
-        "title_zh"
-      ],
-      "bgm_id": 672301,
-      "syoboi_tid": null,
-      "official_site": "https://www.yurayura-queen.com/",
-      "official_x": "https://x.com/yurayuraQ_anime",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -2143,6 +2127,26 @@
       "syoboi_tid": null,
       "official_site": "https://www.anime-witch-mercenary-official.com/",
       "official_x": "https://x.com/anime_majyohei",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "704d8f36b6f8",
+      "title": "ゆらゆらQ",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31 16:30:00",
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 672301,
+      "syoboi_tid": null,
+      "official_site": "https://www.yurayura-queen.com/",
+      "official_x": "https://x.com/yurayuraQ_anime",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -3435,7 +3439,7 @@
       "official_x": null,
       "web": null,
       "disc_release": "2027-03-05",
-      "broadcast_note": "剧场先行BD，一般发售 2027/03/12"
+      "broadcast_note": "剧场先行BD，正式发售 2027/03/12"
     },
     {
       "id": "9c0ce656adde",
@@ -3800,7 +3804,7 @@
       "official_x": null,
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
+      "broadcast_slot": "+Ultra"
     },
     {
       "id": "a40343ef7c62",
@@ -4256,7 +4260,7 @@
       "official_x": null,
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
+      "broadcast_slot": "アガルアニメ"
     },
     {
       "id": "7e286ab5225a",
@@ -4386,6 +4390,26 @@
       "syoboi_tid": null,
       "official_site": "https://7-sleepingbeauties.com/",
       "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "08ee2be10b19",
+      "title": "Ghost of Tsushima 冥人奇譚",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2028",
+      "time_begin": "2028-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": "https://x.com/HYTGhostLegends",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null

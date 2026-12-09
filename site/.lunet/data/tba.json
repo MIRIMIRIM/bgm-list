@@ -1,18 +1,18 @@
 {
-  "count": 190,
+  "count": 192,
   "schedule_url": "/2027-01/",
   "movies_url": "/movies/2027/",
   "category_filters": [
     {
       "key": "all",
       "label": "全分类",
-      "count": 190,
+      "count": 192,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 157,
+      "count": 159,
       "show_count": true
     },
     {
@@ -359,7 +359,12 @@
       "show_category_tag": false,
       "title_ja": "サンダー3 Season2",
       "title_zh": "雷霆三人行 第二季",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "+Ultra",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
@@ -1199,7 +1204,12 @@
       "show_category_tag": false,
       "title_ja": "最強魔法師の隠遁計画",
       "title_zh": "最强魔法师的隐遁计划",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "アガルアニメ",
+          "tone": "slot"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
@@ -1469,6 +1479,41 @@
       "time_only_minutes_jst": null,
       "actual_weekday_jst": "tbd",
       "tba_year": 2027
+    },
+    {
+      "id": "08ee2be10b19",
+      "anchor": "item-08ee2be10b19",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "Ghost of Tsushima 冥人奇譚",
+      "title_zh": null,
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": null,
+      "official_x_url": "https://x.com/HYTGhostLegends",
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "2028年 待定",
+      "actual_display_jst": "2028年 待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd",
+      "tba_year": 2028
     },
     {
       "id": "6b225220e845",
@@ -5428,6 +5473,41 @@
       "category_tag_label": "TV",
       "show_category_tag": false,
       "title_ja": "鋼鉄城アイアン・キャッスル",
+      "title_zh": null,
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": null,
+      "official_x_url": null,
+      "has_links": false,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd",
+      "tba_year": 9999
+    },
+    {
+      "id": "efa74b593fb9",
+      "anchor": "item-efa74b593fb9",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "隻眼・隻腕・隻脚の魔術師",
       "title_zh": null,
       "meta_tags": [],
       "broadcast_note": null,
