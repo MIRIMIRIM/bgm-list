@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T09:27:06+09:00",
+  "generated_at": "2026-12-10T09:28:41+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -241,7 +241,6 @@
       "bucket": "2027-01",
       "time_begin": "2027-01-03 25:20:00",
       "missing_fields": [
-        "episode",
         "title_zh",
         "official_x"
       ],
@@ -249,7 +248,7 @@
       "syoboi_tid": null,
       "official_site": "https://renta.papy.co.jp/renta/sc/frm/page/original/c_anicomitv-seishun.htm",
       "official_x": null,
-      "episode": null,
+      "episode": 13,
       "cour_type": null,
       "broadcast_slot": null
     },
@@ -458,6 +457,24 @@
       "broadcast_note": "初回1小时特别篇"
     },
     {
+      "id": "70acf3439d4d",
+      "title": "死して生きるSSS級ハンター",
+      "title_zh": "SSS级重生猎人",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-06 24:45:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 700399,
+      "syoboi_tid": null,
+      "official_site": "https://sss-revival.com/",
+      "official_x": "https://x.com/SSShunter_anime",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "+Ultra"
+    },
+    {
       "id": "511378254450",
       "title": "ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ",
       "title_zh": "通过扭蛋增加同伴 建立最强美少女军团",
@@ -639,24 +656,6 @@
       "syoboi_tid": 8123,
       "official_site": "https://anime.bang-dream.com/mygo-avemujica/",
       "official_x": "https://x.com/bang_dream_info",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "d49623825c68",
-      "title": "ブレス",
-      "title_zh": "祝福",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-08 23:30:00",
-      "missing_fields": [
-        "episode"
-      ],
-      "bgm_id": 633697,
-      "syoboi_tid": null,
-      "official_site": "https://bless-anime.com/",
-      "official_x": "https://x.com/bless_anime",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -965,7 +964,6 @@
       "bucket": "2027-01",
       "time_begin": "2027-01-10 10:00:00",
       "missing_fields": [
-        "episode",
         "title_zh",
         "official_x"
       ],
@@ -973,8 +971,8 @@
       "syoboi_tid": null,
       "official_site": "https://www.tv-asahi.co.jp/momomo_ninimo/",
       "official_x": null,
-      "episode": null,
-      "cour_type": null,
+      "episode": 36,
+      "cour_type": "3cour",
       "broadcast_slot": "PicoAniTime"
     },
     {
@@ -1273,7 +1271,7 @@
       "official_site": "https://futsutsuka.net/",
       "official_x": "https://x.com/futsutsuka_PR",
       "episode": null,
-      "cour_type": null,
+      "cour_type": "split_2cour_2",
       "broadcast_slot": null
     },
     {
@@ -1313,26 +1311,6 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": "NUMAnimation"
-    },
-    {
-      "id": "d83d8b8dd968",
-      "title": "ゴールデンカムイ 最終章「暴走列車編」",
-      "title_zh": "黄金神威 最终章 暴走列车篇",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode",
-        "official_x"
-      ],
-      "bgm_id": 638700,
-      "syoboi_tid": null,
-      "official_site": "https://www.kamuy-anime.com/",
-      "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
     },
     {
       "id": "209f09ad1ac5",
@@ -1390,25 +1368,6 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
-    },
-    {
-      "id": "70acf3439d4d",
-      "title": "死して生きるSSS級ハンター",
-      "title_zh": "SSS级重生猎人",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 700399,
-      "syoboi_tid": null,
-      "official_site": "https://sss-revival.com/",
-      "official_x": "https://x.com/SSShunter_anime",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": "+Ultra"
     },
     {
       "id": "d76b2496d31d",
@@ -3442,6 +3401,26 @@
       "broadcast_note": "剧场先行BD，正式发售 2027/03/12"
     },
     {
+      "id": "d83d8b8dd968",
+      "title": "ゴールデンカムイ 最終章「暴走列車編」",
+      "title_zh": "黄金神威 最终章 暴走列车篇",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-03-26",
+      "missing_fields": [
+        "web",
+        "disc_release",
+        "official_x"
+      ],
+      "bgm_id": 638700,
+      "syoboi_tid": null,
+      "official_site": "https://www.kamuy-anime.com/",
+      "official_x": null,
+      "web": null,
+      "disc_release": null,
+      "broadcast_note": "剧场先行；TV特别篇2027年夏"
+    },
+    {
       "id": "9c0ce656adde",
       "title": "デート・ア・ライブF Last Date",
       "title_zh": "约会大作战F Last Date",
@@ -3519,6 +3498,25 @@
       "disc_release": null
     },
     {
+      "id": "0f6795820272",
+      "title": "ポケモン：ワイルドカード",
+      "title_zh": "宝可梦：狂野卡牌",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-07-31",
+      "missing_fields": [
+        "release_date",
+        "web",
+        "disc_release"
+      ],
+      "bgm_id": 698630,
+      "syoboi_tid": null,
+      "official_site": "https://www.pokemon.co.jp/ex/wildcard/",
+      "official_x": "https://x.com/pokemoncard_mov",
+      "web": null,
+      "disc_release": null
+    },
+    {
       "id": "f3c48e5fc2b8",
       "title": "鵺の陰陽師",
       "title_zh": "鵺之阴阳师",
@@ -3574,25 +3572,6 @@
       "syoboi_tid": null,
       "official_site": "https://kadokawa-animation.jp/wasted-chef/",
       "official_x": "https://x.com/wastedchef_pj",
-      "web": null,
-      "disc_release": null
-    },
-    {
-      "id": "0f6795820272",
-      "title": "ポケモン：ワイルドカード",
-      "title_zh": "宝可梦：狂野卡牌",
-      "category": "MOV",
-      "bucket": "movies-2027",
-      "time_begin": "2027-12-31",
-      "missing_fields": [
-        "release_date",
-        "web",
-        "disc_release"
-      ],
-      "bgm_id": 698630,
-      "syoboi_tid": null,
-      "official_site": "https://www.pokemon.co.jp/ex/wildcard/",
-      "official_x": "https://x.com/pokemoncard_mov",
       "web": null,
       "disc_release": null
     },
@@ -4086,6 +4065,25 @@
       "syoboi_tid": null,
       "official_site": "https://ijihaji-anime.com/",
       "official_x": "https://x.com/ijihaji_anime",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "0f6888cc42af",
+      "title": "尾守つみきと奇日常。",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://tsumiki-ogami.com/",
+      "official_x": "https://x.com/tsumiki_anime/",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null

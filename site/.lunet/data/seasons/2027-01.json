@@ -2,13 +2,13 @@
   "season": "2027-01",
   "label": "2027 冬季",
   "ref_date_iso": "2027-01-15",
-  "schedule_count": 84,
+  "schedule_count": 83,
   "movies_url": "/movies/2027/",
   "weekday_filters": [
     {
       "key": "all",
       "label": "全部",
-      "count": 84,
+      "count": 83,
       "show_count": false
     },
     {
@@ -32,7 +32,7 @@
     {
       "key": "4",
       "label": "周四",
-      "count": 9,
+      "count": 10,
       "show_count": true
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "tbd",
       "label": "待定",
-      "count": 16,
+      "count": 14,
       "show_count": true
     }
   ],
@@ -64,13 +64,13 @@
     {
       "key": "all",
       "label": "全分类",
-      "count": 84,
+      "count": 83,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 80,
+      "count": 79,
       "show_count": true
     },
     {
@@ -527,7 +527,12 @@
       "show_category_tag": false,
       "title_ja": "アニコミ「青春のやり直しは異世界で」",
       "title_zh": null,
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "13集",
+          "tone": "ep"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": "2027-01-03",
       "broadcast_time_30h": "25:20",
@@ -966,6 +971,45 @@
       "actual_weekday_jst": "3"
     },
     {
+      "id": "70acf3439d4d",
+      "anchor": "item-70acf3439d4d",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "死して生きるSSS級ハンター",
+      "title_zh": "SSS级重生猎人",
+      "meta_tags": [
+        {
+          "label": "+Ultra",
+          "tone": "slot"
+        }
+      ],
+      "broadcast_note": null,
+      "broadcast_date_jst": "2027-01-06",
+      "broadcast_time_30h": "24:45",
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://sss-revival.com/",
+      "official_x_url": "https://x.com/SSShunter_anime",
+      "has_links": true,
+      "has_date": true,
+      "has_time": true,
+      "is_cross_day": true,
+      "is_cross_year": false,
+      "day_shift_jst": 1,
+      "orig_display": "2027/01/06 24:45（周三）",
+      "actual_display_jst": "2027/01/07 00:45（周四）",
+      "movie_date_display": "2027/01/07（周四）",
+      "actual_utc_ms": 1799250300000,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "4"
+    },
+    {
       "id": "511378254450",
       "anchor": "item-511378254450",
       "category": "TVA",
@@ -1363,7 +1407,12 @@
       "show_category_tag": false,
       "title_ja": "ブレス",
       "title_zh": "祝福",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "12集",
+          "tone": "ep"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": "2027-01-08",
       "broadcast_time_30h": "23:30",
@@ -1995,6 +2044,14 @@
       "title_ja": "モモモ！ニニモ",
       "title_zh": null,
       "meta_tags": [
+        {
+          "label": "连续三季",
+          "tone": "cour"
+        },
+        {
+          "label": "36集",
+          "tone": "ep"
+        },
         {
           "label": "PicoAniTime",
           "tone": "slot"
@@ -2640,7 +2697,12 @@
       "show_category_tag": false,
       "title_ja": "ふつつかな悪女ではございますが ~雛宮蝶鼠とりかえ伝~ 第二幕 はじめての外遊編",
       "title_zh": "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "分割半年·下",
+          "tone": "split"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": null,
       "broadcast_time_30h": null,
@@ -2725,40 +2787,6 @@
       "has_disc_release_date": false,
       "official_site_url": "https://www.arcanadea-anime.com/",
       "official_x_url": "https://x.com/arcanadea_info/",
-      "has_links": true,
-      "has_date": false,
-      "has_time": false,
-      "is_cross_day": false,
-      "is_cross_year": false,
-      "day_shift_jst": 0,
-      "orig_display": "待定",
-      "actual_display_jst": "待定",
-      "movie_date_display": "待定",
-      "actual_utc_ms": null,
-      "time_only_minutes_jst": null,
-      "actual_weekday_jst": "tbd"
-    },
-    {
-      "id": "d83d8b8dd968",
-      "anchor": "item-d83d8b8dd968",
-      "category": "TVA",
-      "category_label": "TV",
-      "category_tag_label": "TV",
-      "show_category_tag": false,
-      "title_ja": "ゴールデンカムイ 最終章「暴走列車編」",
-      "title_zh": "黄金神威 最终章 暴走列车篇",
-      "meta_tags": [],
-      "broadcast_note": null,
-      "broadcast_date_jst": null,
-      "broadcast_time_30h": null,
-      "streaming_date_jst": null,
-      "streaming_date_display": "—",
-      "has_streaming_date": false,
-      "disc_release_date_jst": null,
-      "disc_release_date_display": "—",
-      "has_disc_release_date": false,
-      "official_site_url": "https://www.kamuy-anime.com/",
-      "official_x_url": null,
       "has_links": true,
       "has_date": false,
       "has_time": false,
@@ -2861,45 +2889,6 @@
       "has_disc_release_date": false,
       "official_site_url": "https://oretoyunii.com/",
       "official_x_url": "https://x.com/oretoyunii",
-      "has_links": true,
-      "has_date": false,
-      "has_time": false,
-      "is_cross_day": false,
-      "is_cross_year": false,
-      "day_shift_jst": 0,
-      "orig_display": "待定",
-      "actual_display_jst": "待定",
-      "movie_date_display": "待定",
-      "actual_utc_ms": null,
-      "time_only_minutes_jst": null,
-      "actual_weekday_jst": "tbd"
-    },
-    {
-      "id": "70acf3439d4d",
-      "anchor": "item-70acf3439d4d",
-      "category": "TVA",
-      "category_label": "TV",
-      "category_tag_label": "TV",
-      "show_category_tag": false,
-      "title_ja": "死して生きるSSS級ハンター",
-      "title_zh": "SSS级重生猎人",
-      "meta_tags": [
-        {
-          "label": "+Ultra",
-          "tone": "slot"
-        }
-      ],
-      "broadcast_note": null,
-      "broadcast_date_jst": null,
-      "broadcast_time_30h": null,
-      "streaming_date_jst": null,
-      "streaming_date_display": "—",
-      "has_streaming_date": false,
-      "disc_release_date_jst": null,
-      "disc_release_date_display": "—",
-      "has_disc_release_date": false,
-      "official_site_url": "https://sss-revival.com/",
-      "official_x_url": "https://x.com/SSShunter_anime",
       "has_links": true,
       "has_date": false,
       "has_time": false,
