@@ -2,13 +2,13 @@
   "season": "2027-04",
   "label": "2027 春季",
   "ref_date_iso": "2027-04-15",
-  "schedule_count": 34,
+  "schedule_count": 35,
   "movies_url": "/movies/2027/",
   "weekday_filters": [
     {
       "key": "all",
       "label": "全部",
-      "count": 34,
+      "count": 35,
       "show_count": false
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "tbd",
       "label": "待定",
-      "count": 34,
+      "count": 35,
       "show_count": true
     }
   ],
@@ -64,13 +64,13 @@
     {
       "key": "all",
       "label": "全分类",
-      "count": 34,
+      "count": 35,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 33,
+      "count": 34,
       "show_count": true
     },
     {
@@ -214,6 +214,40 @@
       "has_disc_release_date": false,
       "official_site_url": "https://maiden-blood.com/",
       "official_x_url": "https://x.com/maidenblood_x",
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
+    },
+    {
+      "id": "3c7066ab5982",
+      "anchor": "item-3c7066ab5982",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "すみだペンギン恋愛白書",
+      "title_zh": null,
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://sumipen-anime.jp",
+      "official_x_url": "https://x.com/sumipen_anime",
       "has_links": true,
       "has_date": false,
       "has_time": false,
