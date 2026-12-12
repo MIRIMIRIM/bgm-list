@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T19:18:11+09:00",
+  "generated_at": "2026-12-12T09:23:07+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 241,
+  "total_items": 240,
   "items": [
     {
       "id": "f5a002de0877",
@@ -902,6 +902,24 @@
       "broadcast_slot": null
     },
     {
+      "id": "c0250e5cd3b2",
+      "title": "アルカナディア",
+      "title_zh": "阿尔卡纳蒂亚",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-09 25:30:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 529682,
+      "syoboi_tid": null,
+      "official_site": "https://www.arcanadea-anime.com/",
+      "official_x": "https://x.com/arcanadea_info/",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "NUMAnimation"
+    },
+    {
       "id": "937fbf770297",
       "title": "傷口と包帯",
       "title_zh": "伤口和绷带",
@@ -936,6 +954,25 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
+    },
+    {
+      "id": "7b0a101b4b5c",
+      "title": "こまどり モフモフパレード",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 07:00:00",
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": 620916,
+      "syoboi_tid": null,
+      "official_site": "https://mofmofparade.bn-ent.net/",
+      "official_x": "https://x.com/mofmof_parade",
+      "episode": null,
+      "cour_type": "2cour",
+      "broadcast_slot": "アニもり！"
     },
     {
       "id": "ed4ea61629c0",
@@ -1049,6 +1086,24 @@
       "broadcast_slot": null
     },
     {
+      "id": "4636f3578d8a",
+      "title": "俺と悠兄",
+      "title_zh": "我与悠兄！",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 22:00:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 545967,
+      "syoboi_tid": null,
+      "official_site": "https://oretoyunii.com/",
+      "official_x": "https://x.com/oretoyunii",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "e83fbc63e4ca",
       "title": "真の聖女である私は追放されました。だからこの国はもう終わりです",
       "title_zh": "我这个真正的圣女遭到放逐。所以这个国家要完蛋了",
@@ -1085,6 +1140,24 @@
       "broadcast_slot": null
     },
     {
+      "id": "24ee692935f5",
+      "title": "ふつつかな悪女ではございますが ~雛宮蝶鼠とりかえ伝~ 第二幕 はじめての外遊編",
+      "title_zh": "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-10 23:45:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 705345,
+      "syoboi_tid": null,
+      "official_site": "https://futsutsuka.net/",
+      "official_x": "https://x.com/futsutsuka_PR",
+      "episode": null,
+      "cour_type": "split_2cour_2",
+      "broadcast_slot": null
+    },
+    {
       "id": "39460c535c05",
       "title": "赤ずきん、旅の途中で死体と出会う。",
       "title_zh": "小红帽，在旅途中遇见尸体",
@@ -1100,24 +1173,6 @@
       "official_x": "https://x.com/akazukin_anime",
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "24ee692935f5",
-      "title": "ふつつかな悪女ではございますが ~雛宮蝶鼠とりかえ伝~ 第二幕 はじめての外遊編",
-      "title_zh": "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-11 23:45:00",
-      "missing_fields": [
-        "episode"
-      ],
-      "bgm_id": 705345,
-      "syoboi_tid": null,
-      "official_site": "https://futsutsuka.net/",
-      "official_x": "https://x.com/futsutsuka_PR",
-      "episode": null,
-      "cour_type": "split_2cour_2",
       "broadcast_slot": null
     },
     {
@@ -1253,26 +1308,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "7b0a101b4b5c",
-      "title": "こまどり モフモフパレード",
-      "title_zh": null,
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode",
-        "title_zh"
-      ],
-      "bgm_id": 620916,
-      "syoboi_tid": null,
-      "official_site": "https://mofmofparade.bn-ent.net/",
-      "official_x": "https://x.com/mofmof_parade",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "7c4f4550b7f6",
       "title": "ちいかわ 第3期",
       "title_zh": "吉伊卡哇 第3期",
@@ -1312,25 +1347,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "c0250e5cd3b2",
-      "title": "アルカナディア",
-      "title_zh": "阿尔卡纳蒂亚",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 529682,
-      "syoboi_tid": null,
-      "official_site": "https://www.arcanadea-anime.com/",
-      "official_x": "https://x.com/arcanadea_info/",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": "NUMAnimation"
-    },
-    {
       "id": "209f09ad1ac5",
       "title": "一式さんは恋を知りたい。",
       "title_zh": "一式小姐想要知晓恋爱。",
@@ -1338,14 +1354,13 @@
       "bucket": "2027-01",
       "time_begin": "2027-01-31",
       "missing_fields": [
-        "time_begin_date",
-        "episode"
+        "time_begin_date"
       ],
       "bgm_id": 598013,
       "syoboi_tid": null,
       "official_site": "https://isshikisan-anime.com/",
       "official_x": "https://x.com/isshikisan_pr",
-      "episode": null,
+      "episode": 12,
       "cour_type": null,
       "broadcast_slot": null
     },
@@ -1357,33 +1372,13 @@
       "bucket": "2027-01",
       "time_begin": "2027-01-31",
       "missing_fields": [
-        "time_begin_date",
-        "episode"
+        "time_begin_date"
       ],
       "bgm_id": 456077,
       "syoboi_tid": null,
       "official_site": "https://ansatsu-kizoku.jp/",
       "official_x": "https://twitter.com/ansatsu_kizoku",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "4636f3578d8a",
-      "title": "俺と悠兄",
-      "title_zh": "我与悠兄！",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 545967,
-      "syoboi_tid": null,
-      "official_site": "https://oretoyunii.com/",
-      "official_x": "https://x.com/oretoyunii",
-      "episode": null,
+      "episode": 12,
       "cour_type": null,
       "broadcast_slot": null
     },
@@ -1408,25 +1403,6 @@
       "broadcast_note": "dアニメストア/ABEMA 提前1周先行"
     },
     {
-      "id": "c9dbebbb81f3",
-      "title": "異世界でチート能力を手にした俺は、現実世界をも無双する～レベルアップは人生を変えた～ 2期",
-      "title_zh": "在异世界获得超强能力的我，在现实世界照样无敌～等级提升改变人生命运～ 第二季",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 638290,
-      "syoboi_tid": null,
-      "official_site": "https://www.iseleve.com/",
-      "official_x": "https://x.com/iseleve_anime",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "dc31d5060af7",
       "title": "茉莉花官吏伝",
       "title_zh": "茉莉花官吏传",
@@ -1443,7 +1419,8 @@
       "official_x": "https://x.com/matsurika_info",
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
+      "broadcast_slot": null,
+      "broadcast_note": "12月13日约14:15首集线上Youtube先行，无回放"
     },
     {
       "id": "4bd54fbc5ecf",

@@ -279,7 +279,12 @@
       "show_category_tag": true,
       "title_ja": "異世界でチート能力を手にした俺は、現実世界をも無双する〜レベルアップは人生を変えた〜 TVSP",
       "title_zh": null,
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "1集",
+          "tone": "ep"
+        }
+      ],
       "broadcast_note": null,
       "broadcast_date_jst": "2026-03-30",
       "broadcast_time_30h": "24:00",
