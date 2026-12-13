@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T09:23:07+09:00",
+  "generated_at": "2026-12-13T20:52:07+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 240,
+  "total_items": 241,
   "items": [
     {
       "id": "f5a002de0877",
@@ -179,6 +179,25 @@
       "cour_type": null,
       "broadcast_slot": "AnimeFesta",
       "broadcast_note": "限界突破版：AT-X、AnimeFesta、アニメタイムズ"
+    },
+    {
+      "id": "d76b2496d31d",
+      "title": "猫と竜 2期",
+      "title_zh": "猫与龙 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-02 21:30:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 703539,
+      "syoboi_tid": null,
+      "official_site": "https://nekoryuu-pr.com/",
+      "official_x": "https://x.com/NekoRyuu_PR",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null,
+      "broadcast_note": "dアニメストア/ABEMA 提前1周先行"
     },
     {
       "id": "258d13c8cc07",
@@ -454,7 +473,8 @@
       "official_x": "https://x.com/soudouki_anime",
       "episode": null,
       "cour_type": null,
-      "broadcast_slot": null
+      "broadcast_slot": null,
+      "broadcast_note": "ABEMA首播连续播出第1、2集"
     },
     {
       "id": "9c674b105528",
@@ -1158,24 +1178,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "39460c535c05",
-      "title": "赤ずきん、旅の途中で死体と出会う。",
-      "title_zh": "小红帽，在旅途中遇见尸体",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-11 23:00:00",
-      "missing_fields": [
-        "episode"
-      ],
-      "bgm_id": 694505,
-      "syoboi_tid": 8129,
-      "official_site": "https://akazukin-anime.com/",
-      "official_x": "https://x.com/akazukin_anime",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "7bb9ec62981a",
       "title": "ジャイアントお嬢様",
       "title_zh": "巨人大小姐",
@@ -1381,26 +1383,6 @@
       "episode": 12,
       "cour_type": null,
       "broadcast_slot": null
-    },
-    {
-      "id": "d76b2496d31d",
-      "title": "猫と竜 2期",
-      "title_zh": "猫与龙 2期",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 703539,
-      "syoboi_tid": null,
-      "official_site": "https://nekoryuu-pr.com/",
-      "official_x": "https://x.com/NekoRyuu_PR",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null,
-      "broadcast_note": "dアニメストア/ABEMA 提前1周先行"
     },
     {
       "id": "dc31d5060af7",
@@ -1892,6 +1874,25 @@
       "broadcast_slot": null
     },
     {
+      "id": "531b740a0230",
+      "title": "望まぬ不死の冒険者 2期",
+      "title_zh": "事与愿违的不死冒险者 2期",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 528829,
+      "syoboi_tid": null,
+      "official_site": "https://nozomanufushi-anime.jp/",
+      "official_x": "https://x.com/nozomanufushiPR",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "6038317d0e52",
       "title": "朱色の仮面 第2クール",
       "title_zh": "朱色的面具 第2部分",
@@ -2121,6 +2122,27 @@
       "syoboi_tid": null,
       "official_site": "https://www.yurayura-queen.com/",
       "official_x": "https://x.com/yurayuraQ_anime",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "974b26f4b51e",
+      "title": "ふつうの軽音部",
+      "title_zh": "普通轻音社",
+      "category": "TVA",
+      "bucket": "2027-07",
+      "time_begin": "2027-07-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -3108,15 +3130,15 @@
       "bucket": "movies-2026",
       "time_begin": "2026-11-06",
       "missing_fields": [
-        "web",
         "disc_release"
       ],
       "bgm_id": 502499,
       "syoboi_tid": null,
       "official_site": "https://movie-gtq123.com/",
       "official_x": "https://x.com/grotesqqque",
-      "web": null,
-      "disc_release": null
+      "web": "2026-12-25",
+      "disc_release": null,
+      "web_note": "Netflix"
     },
     {
       "id": "a31e72906bea",

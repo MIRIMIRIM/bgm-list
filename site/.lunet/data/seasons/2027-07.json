@@ -2,13 +2,13 @@
   "season": "2027-07",
   "label": "2027 夏季",
   "ref_date_iso": "2027-07-15",
-  "schedule_count": 5,
+  "schedule_count": 6,
   "movies_url": "/movies/2027/",
   "weekday_filters": [
     {
       "key": "all",
       "label": "全部",
-      "count": 5,
+      "count": 6,
       "show_count": false
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "tbd",
       "label": "待定",
-      "count": 3,
+      "count": 4,
       "show_count": true
     }
   ],
@@ -64,13 +64,13 @@
     {
       "key": "all",
       "label": "全分类",
-      "count": 5,
+      "count": 6,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 4,
+      "count": 5,
       "show_count": true
     },
     {
@@ -157,6 +157,40 @@
       "actual_utc_ms": 1817045100000,
       "time_only_minutes_jst": null,
       "actual_weekday_jst": "6"
+    },
+    {
+      "id": "974b26f4b51e",
+      "anchor": "item-974b26f4b51e",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "ふつうの軽音部",
+      "title_zh": "普通轻音社",
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": null,
+      "official_x_url": null,
+      "has_links": false,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
     },
     {
       "id": "35266dd5bc62",

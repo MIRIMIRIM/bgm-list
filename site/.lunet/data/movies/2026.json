@@ -1057,9 +1057,9 @@
       "broadcast_note": null,
       "broadcast_date_jst": "2026-11-06",
       "broadcast_time_30h": null,
-      "streaming_date_jst": null,
-      "streaming_date_display": "—",
-      "has_streaming_date": false,
+      "streaming_date_jst": "2026-12-25",
+      "streaming_date_display": "2026/12/25（周五）",
+      "has_streaming_date": true,
       "disc_release_date_jst": null,
       "disc_release_date_display": "—",
       "has_disc_release_date": false,
@@ -1076,7 +1076,8 @@
       "movie_date_display": "2026/11/06（周五）",
       "actual_utc_ms": null,
       "time_only_minutes_jst": null,
-      "actual_weekday_jst": "5"
+      "actual_weekday_jst": "5",
+      "web_note": "Netflix"
     },
     {
       "id": "a31e72906bea",

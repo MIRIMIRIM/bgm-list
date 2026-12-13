@@ -2,13 +2,13 @@
   "season": "2027-04",
   "label": "2027 春季",
   "ref_date_iso": "2027-04-15",
-  "schedule_count": 35,
+  "schedule_count": 36,
   "movies_url": "/movies/2027/",
   "weekday_filters": [
     {
       "key": "all",
       "label": "全部",
-      "count": 35,
+      "count": 36,
       "show_count": false
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "tbd",
       "label": "待定",
-      "count": 35,
+      "count": 36,
       "show_count": true
     }
   ],
@@ -64,13 +64,13 @@
     {
       "key": "all",
       "label": "全分类",
-      "count": 35,
+      "count": 36,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 34,
+      "count": 35,
       "show_count": true
     },
     {
@@ -913,6 +913,40 @@
       "has_disc_release_date": false,
       "official_site_url": "https://bousyoku-anime.com/",
       "official_x_url": null,
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
+    },
+    {
+      "id": "531b740a0230",
+      "anchor": "item-531b740a0230",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "望まぬ不死の冒険者 2期",
+      "title_zh": "事与愿违的不死冒险者 2期",
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://nozomanufushi-anime.jp/",
+      "official_x_url": "https://x.com/nozomanufushiPR",
       "has_links": true,
       "has_date": false,
       "has_time": false,
