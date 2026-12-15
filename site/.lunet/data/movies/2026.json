@@ -1023,9 +1023,9 @@
       "broadcast_note": null,
       "broadcast_date_jst": "2026-10-23",
       "broadcast_time_30h": null,
-      "streaming_date_jst": null,
-      "streaming_date_display": "—",
-      "has_streaming_date": false,
+      "streaming_date_jst": "2026-12-19",
+      "streaming_date_display": "2026/12/19（周六）",
+      "has_streaming_date": true,
       "disc_release_date_jst": null,
       "disc_release_date_display": "—",
       "has_disc_release_date": false,
@@ -1042,7 +1042,8 @@
       "movie_date_display": "2026/10/23（周五）",
       "actual_utc_ms": null,
       "time_only_minutes_jst": null,
-      "actual_weekday_jst": "5"
+      "actual_weekday_jst": "5",
+      "web_note": "限时先行租购，常规租赁2027/07/07"
     },
     {
       "id": "ab91c68cd8ee",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T20:52:07+09:00",
+  "generated_at": "2026-12-15T23:30:48+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 241,
+  "total_items": 243,
   "items": [
     {
       "id": "f5a002de0877",
@@ -383,6 +383,25 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
+    },
+    {
+      "id": "dc31d5060af7",
+      "title": "茉莉花官吏伝",
+      "title_zh": "茉莉花官吏传",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-05 22:30:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 590392,
+      "syoboi_tid": null,
+      "official_site": "https://matsurika-anime.com/",
+      "official_x": "https://x.com/matsurika_info",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null,
+      "broadcast_note": "12月13日约14:15首集线上Youtube先行，无回放"
     },
     {
       "id": "ee6362ace735",
@@ -1349,62 +1368,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "209f09ad1ac5",
-      "title": "一式さんは恋を知りたい。",
-      "title_zh": "一式小姐想要知晓恋爱。",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date"
-      ],
-      "bgm_id": 598013,
-      "syoboi_tid": null,
-      "official_site": "https://isshikisan-anime.com/",
-      "official_x": "https://x.com/isshikisan_pr",
-      "episode": 12,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "6b21f8c12f78",
-      "title": "世界最高の暗殺者、異世界貴族に転生する 2期",
-      "title_zh": "世界顶尖的暗杀者转生为异世界贵族 2期",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date"
-      ],
-      "bgm_id": 456077,
-      "syoboi_tid": null,
-      "official_site": "https://ansatsu-kizoku.jp/",
-      "official_x": "https://twitter.com/ansatsu_kizoku",
-      "episode": 12,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "dc31d5060af7",
-      "title": "茉莉花官吏伝",
-      "title_zh": "茉莉花官吏传",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 590392,
-      "syoboi_tid": null,
-      "official_site": "https://matsurika-anime.com/",
-      "official_x": "https://x.com/matsurika_info",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null,
-      "broadcast_note": "12月13日约14:15首集线上Youtube先行，无回放"
-    },
-    {
       "id": "4bd54fbc5ecf",
       "title": "闇芝居 十八期",
       "title_zh": "暗芝居 18期",
@@ -1421,6 +1384,25 @@
       "official_x": "https://x.com/yamishibai_TX",
       "episode": null,
       "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "bc66c57f168d",
+      "title": "デジモンアオノアカシ",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-04 09:00:00",
+      "missing_fields": [
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://www.toei-anim.co.jp/tv/digimon_aonoakashi/",
+      "official_x": "https://x.com/aonoakashi_tv",
+      "episode": null,
+      "cour_type": "4cour",
       "broadcast_slot": null
     },
     {
@@ -1444,25 +1426,6 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
-    },
-    {
-      "id": "948ed9a4a39f",
-      "title": "LONA",
-      "title_zh": "LONA",
-      "category": "TVA",
-      "bucket": "2027-04",
-      "time_begin": "2027-04-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 664369,
-      "syoboi_tid": null,
-      "official_site": "https://lona-animation.com/",
-      "official_x": "https://x.com/LONA_animation",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": "スーパーアニメイズムTURBO"
     },
     {
       "id": "4ffd889cde64",
@@ -1990,6 +1953,26 @@
       "broadcast_slot": null
     },
     {
+      "id": "6ab91158c60d",
+      "title": "税金で買った本",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://zeikinhon-anime.com/",
+      "official_x": "https://x.com/zeikinhon_anime",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "3116e8b651b2",
       "title": "緋弾のアリアCorto",
       "title_zh": "绯弹的亚里亚 Corto",
@@ -2088,6 +2071,25 @@
       "broadcast_slot": "IMAnimation"
     },
     {
+      "id": "e01bcf3541b2",
+      "title": "重兵装型女子高生",
+      "title_zh": "重兵装型女高中生",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 658111,
+      "syoboi_tid": null,
+      "official_site": "https://juheiso.jp/",
+      "official_x": "https://x.com/juheiso_anime",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "7b994dbb9cc2",
       "title": "魔女と傭兵",
       "title_zh": "魔女与佣兵",
@@ -2125,6 +2127,25 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
+    },
+    {
+      "id": "948ed9a4a39f",
+      "title": "LONA",
+      "title_zh": "LONA",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31 24:26:00",
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 664369,
+      "syoboi_tid": null,
+      "official_site": "https://lona-animation.com/",
+      "official_x": "https://x.com/LONA_animation",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "スーパーアニメイズムTURBO"
     },
     {
       "id": "974b26f4b51e",
@@ -2516,25 +2537,6 @@
       "disc_release": null
     },
     {
-      "id": "d3f738332f15",
-      "title": "アズワン／AS ONE",
-      "title_zh": "AS ONE",
-      "category": "MOV",
-      "bucket": "movies-2025",
-      "time_begin": "2025-07-31",
-      "missing_fields": [
-        "release_date",
-        "web",
-        "official_x"
-      ],
-      "bgm_id": 541539,
-      "syoboi_tid": null,
-      "official_site": "https://gaga.ne.jp/asone/",
-      "official_x": null,
-      "web": null,
-      "disc_release": "2026-02-04"
-    },
-    {
       "id": "2e67cc17484e",
       "title": "BULLET/BULLET 弾丸決戦編",
       "title_zh": null,
@@ -2571,21 +2573,22 @@
       "disc_release": "2026-04-22"
     },
     {
-      "id": "b44f7ca4678b",
-      "title": "不思議の国でアリスと –Dive in Wonderland-",
-      "title_zh": "与爱丽丝梦游仙境 -Dive in Wonderland-",
+      "id": "d3f738332f15",
+      "title": "アズワン／AS ONE",
+      "title_zh": "AS ONE",
       "category": "MOV",
       "bucket": "movies-2025",
-      "time_begin": "2025-08-29",
+      "time_begin": "2025-08-22",
       "missing_fields": [
-        "web"
+        "official_x"
       ],
-      "bgm_id": 533335,
+      "bgm_id": 541539,
       "syoboi_tid": null,
-      "official_site": "https://sh-anime.shochiku.co.jp/alice-movie/",
-      "official_x": "https://x.com/alice_movie2025",
-      "web": null,
-      "disc_release": "2026-03-25"
+      "official_site": "https://gaga.ne.jp/asone/",
+      "official_x": null,
+      "web": "2025-12-10",
+      "disc_release": "2026-02-04",
+      "web_note": "dアニメストア等"
     },
     {
       "id": "60a63a66397e",
@@ -3112,15 +3115,15 @@
       "bucket": "movies-2026",
       "time_begin": "2026-10-23",
       "missing_fields": [
-        "web",
         "disc_release"
       ],
       "bgm_id": 636680,
       "syoboi_tid": null,
       "official_site": "https://www.maebashi-witches.com/",
       "official_x": "https://x.com/maebashiwitches",
-      "web": null,
-      "disc_release": null
+      "web": "2026-12-19",
+      "disc_release": null,
+      "web_note": "限时先行租购，常规租赁2027/07/07"
     },
     {
       "id": "ab91c68cd8ee",
@@ -3608,6 +3611,27 @@
       "syoboi_tid": null,
       "official_site": "https://kadokawa-animation.jp/wasted-chef/",
       "official_x": "https://x.com/wastedchef_pj",
+      "web": null,
+      "disc_release": null
+    },
+    {
+      "id": "6f5c94049550",
+      "title": "劇場版ハイキュー!! VS 小さな巨人",
+      "title_zh": null,
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-12-31",
+      "missing_fields": [
+        "release_date",
+        "web",
+        "disc_release",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
       "web": null,
       "disc_release": null
     },
@@ -4143,6 +4167,25 @@
       "broadcast_slot": null
     },
     {
+      "id": "0c955fb7b283",
+      "title": "報われなかった村人A",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://mura-a.com/",
+      "official_x": "https://x.com/muraA_dekiai",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "0f6888cc42af",
       "title": "尾守つみきと奇日常。",
       "title_zh": null,
@@ -4276,6 +4319,25 @@
       "broadcast_slot": null
     },
     {
+      "id": "c9fe24cb9a22",
+      "title": "春の嵐とモンスター",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://harumon-anime.com/",
+      "official_x": "https://x.com/HarumonOfficial",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "266aa07b688b",
       "title": "時々ボソッとロシア語でデレる隣のアーリャさん 2期",
       "title_zh": "不时轻声地以俄语遮羞的邻座艾莉同学 第二季",
@@ -4385,25 +4447,6 @@
       "bgm_id": 637518,
       "syoboi_tid": null,
       "official_site": "https://mayochu-anime.com/",
-      "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "e01bcf3541b2",
-      "title": "重兵装型女子高生",
-      "title_zh": "重兵装型女高中生",
-      "category": "TVA",
-      "bucket": "tba-2027",
-      "time_begin": "2027-12-31",
-      "missing_fields": [
-        "time_begin_date",
-        "official_x"
-      ],
-      "bgm_id": 658111,
-      "syoboi_tid": null,
-      "official_site": "https://juheiso.jp/",
       "official_x": null,
       "episode": null,
       "cour_type": null,
