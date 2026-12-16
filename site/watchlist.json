@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T23:30:48+09:00",
+  "generated_at": "2026-12-16T09:46:20+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 243,
+  "total_items": 242,
   "items": [
     {
       "id": "f5a002de0877",
@@ -383,25 +383,6 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
-    },
-    {
-      "id": "dc31d5060af7",
-      "title": "茉莉花官吏伝",
-      "title_zh": "茉莉花官吏传",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-05 22:30:00",
-      "missing_fields": [
-        "episode"
-      ],
-      "bgm_id": 590392,
-      "syoboi_tid": null,
-      "official_site": "https://matsurika-anime.com/",
-      "official_x": "https://x.com/matsurika_info",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null,
-      "broadcast_note": "12月13日约14:15首集线上Youtube先行，无回放"
     },
     {
       "id": "ee6362ace735",

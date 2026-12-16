@@ -848,7 +848,12 @@
       "show_category_tag": false,
       "title_ja": "茉莉花官吏伝",
       "title_zh": "茉莉花官吏传",
-      "meta_tags": [],
+      "meta_tags": [
+        {
+          "label": "13集",
+          "tone": "ep"
+        }
+      ],
       "broadcast_note": "12月13日约14:15首集线上Youtube先行，无回放",
       "broadcast_date_jst": "2027-01-05",
       "broadcast_time_30h": "22:30",
