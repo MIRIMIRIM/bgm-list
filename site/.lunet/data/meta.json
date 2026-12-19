@@ -1,34 +1,34 @@
 {
   "default_season": "2027-01",
   "default_movie_year": "2027",
-  "updated_at": "2026-12-16T09:46:20+09:00",
-  "updated_at_display": "2026-12-16 09:46",
+  "updated_at": "2026-12-19T21:40:29+09:00",
+  "updated_at_display": "2026-12-19 21:40",
   "seasons": [
     {
       "season": "2027-10",
       "label": "2027 秋季",
-      "schedule_count": 2,
+      "schedule_count": 4,
       "schedule_url": "/2027-10/",
       "movies_url": "/movies/2027/"
     },
     {
       "season": "2027-07",
       "label": "2027 夏季",
-      "schedule_count": 6,
+      "schedule_count": 7,
       "schedule_url": "/2027-07/",
       "movies_url": "/movies/2027/"
     },
     {
       "season": "2027-04",
       "label": "2027 春季",
-      "schedule_count": 39,
+      "schedule_count": 41,
       "schedule_url": "/2027-04/",
       "movies_url": "/movies/2027/"
     },
     {
       "season": "2027-01",
       "label": "2027 冬季",
-      "schedule_count": 84,
+      "schedule_count": 85,
       "schedule_url": "/2027-01/",
       "movies_url": "/movies/2027/"
     },
@@ -42,7 +42,7 @@
     {
       "season": "2026-07",
       "label": "2026 夏季",
-      "schedule_count": 76,
+      "schedule_count": 77,
       "schedule_url": "/2026-07/",
       "movies_url": "/movies/2026/"
     },
@@ -289,7 +289,7 @@
     {
       "year": "2027",
       "label": "2027 年",
-      "movie_count": 21,
+      "movie_count": 26,
       "movies_url": "/movies/2027/",
       "schedule_url": "/2027-01/"
     },

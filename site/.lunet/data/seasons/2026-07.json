@@ -2,13 +2,13 @@
   "season": "2026-07",
   "label": "2026 夏季",
   "ref_date_iso": "2026-07-15",
-  "schedule_count": 76,
+  "schedule_count": 77,
   "movies_url": "/movies/2026/",
   "weekday_filters": [
     {
       "key": "all",
       "label": "全部",
-      "count": 76,
+      "count": 77,
       "show_count": false
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "tbd",
       "label": "待定",
-      "count": 1,
+      "count": 2,
       "show_count": true
     }
   ],
@@ -64,13 +64,13 @@
     {
       "key": "all",
       "label": "全分类",
-      "count": 76,
+      "count": 77,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 74,
+      "count": 75,
       "show_count": true
     },
     {
@@ -3024,6 +3024,40 @@
       "actual_utc_ms": null,
       "time_only_minutes_jst": null,
       "actual_weekday_jst": "6"
+    },
+    {
+      "id": "b07fa4e210b3",
+      "anchor": "item-b07fa4e210b3",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "お前、タヌキにならねーか",
+      "title_zh": null,
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://www.omatanu-anime.com/",
+      "official_x_url": "https://x.com/omatanu_anime",
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
     },
     {
       "id": "3ea983ad2f1c",

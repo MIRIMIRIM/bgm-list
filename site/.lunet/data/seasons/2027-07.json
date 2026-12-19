@@ -2,13 +2,13 @@
   "season": "2027-07",
   "label": "2027 夏季",
   "ref_date_iso": "2027-07-15",
-  "schedule_count": 6,
+  "schedule_count": 7,
   "movies_url": "/movies/2027/",
   "weekday_filters": [
     {
       "key": "all",
       "label": "全部",
-      "count": 6,
+      "count": 7,
       "show_count": false
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "tbd",
       "label": "待定",
-      "count": 4,
+      "count": 5,
       "show_count": true
     }
   ],
@@ -64,13 +64,13 @@
     {
       "key": "all",
       "label": "全分类",
-      "count": 6,
+      "count": 7,
       "show_count": false
     },
     {
       "key": "TVA",
       "label": "TV",
-      "count": 5,
+      "count": 6,
       "show_count": true
     },
     {
@@ -247,6 +247,40 @@
       "has_disc_release_date": false,
       "official_site_url": "https://otosaba-anime.com/",
       "official_x_url": "https://x.com/otosaba_anime",
+      "has_links": true,
+      "has_date": false,
+      "has_time": false,
+      "is_cross_day": false,
+      "is_cross_year": false,
+      "day_shift_jst": 0,
+      "orig_display": "待定",
+      "actual_display_jst": "待定",
+      "movie_date_display": "待定",
+      "actual_utc_ms": null,
+      "time_only_minutes_jst": null,
+      "actual_weekday_jst": "tbd"
+    },
+    {
+      "id": "cda22f6d1951",
+      "anchor": "item-cda22f6d1951",
+      "category": "TVA",
+      "category_label": "TV",
+      "category_tag_label": "TV",
+      "show_category_tag": false,
+      "title_ja": "治癒魔法の間違った使い方 Season2",
+      "title_zh": "治愈魔法的错误使用方法 2期",
+      "meta_tags": [],
+      "broadcast_note": null,
+      "broadcast_date_jst": null,
+      "broadcast_time_30h": null,
+      "streaming_date_jst": null,
+      "streaming_date_display": "—",
+      "has_streaming_date": false,
+      "disc_release_date_jst": null,
+      "disc_release_date_display": "—",
+      "has_disc_release_date": false,
+      "official_site_url": "https://chiyumahou-anime.com/",
+      "official_x_url": "https://x.com/chiyumahou_PR",
       "has_links": true,
       "has_date": false,
       "has_time": false,

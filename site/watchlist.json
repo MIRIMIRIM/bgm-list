@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T09:46:20+09:00",
+  "generated_at": "2026-12-19T21:40:29+09:00",
   "default_season": "2027-01",
   "window_seasons": [
     "2027-01",
@@ -8,7 +8,7 @@
     "2027-07",
     "2027-10"
   ],
-  "total_items": 242,
+  "total_items": 252,
   "items": [
     {
       "id": "f5a002de0877",
@@ -27,6 +27,27 @@
       "official_site": null,
       "official_x": null,
       "episode": 4,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "ce770d643780",
+      "title": "ぷちきゅあ シーズン5",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2026-12-03 18:30:00",
+      "missing_fields": [
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": 8124,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
       "cour_type": null,
       "broadcast_slot": null
     },
@@ -663,6 +684,24 @@
       "broadcast_slot": null
     },
     {
+      "id": "f634ff447af8",
+      "title": "アオハル・ワンスモア",
+      "title_zh": "再一次的青春",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-07 26:00:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 699064,
+      "syoboi_tid": null,
+      "official_site": "https://animationid.com/aoharuoncemore/",
+      "official_x": "https://x.com/BALOON_project",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "3a96d6749502",
       "title": "気になってる人が男じゃなかった",
       "title_zh": "在意的人不是他",
@@ -1235,6 +1274,24 @@
       "broadcast_slot": null
     },
     {
+      "id": "81199c725293",
+      "title": "えぶりでいホスト 続編",
+      "title_zh": "每日男公关 2期",
+      "category": "TVA",
+      "bucket": "2027-01",
+      "time_begin": "2027-01-13 24:26:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 611890,
+      "syoboi_tid": null,
+      "official_site": "https://www.tv-tokyo.co.jp/anime/everydayhost/",
+      "official_x": "https://x.com/ebuhosu_anime",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "8160413786c2",
       "title": "ねこねこ三国志",
       "title_zh": "猫猫三国志",
@@ -1291,25 +1348,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "81199c725293",
-      "title": "えぶりでいホスト 続編",
-      "title_zh": "每日男公关 2期",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 611890,
-      "syoboi_tid": null,
-      "official_site": "https://www.tv-tokyo.co.jp/anime/everydayhost/",
-      "official_x": "https://x.com/ebuhosu_anime",
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "7c4f4550b7f6",
       "title": "ちいかわ 第3期",
       "title_zh": "吉伊卡哇 第3期",
@@ -1325,25 +1363,6 @@
       "syoboi_tid": null,
       "official_site": "https://www.anime-chiikawa.jp/info.html",
       "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "f634ff447af8",
-      "title": "アオハル・ワンスモア",
-      "title_zh": "再一次的青春",
-      "category": "TVA",
-      "bucket": "2027-01",
-      "time_begin": "2027-01-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 699064,
-      "syoboi_tid": null,
-      "official_site": "https://animationid.com/aoharuoncemore/",
-      "official_x": "https://x.com/BALOON_project",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -1366,6 +1385,43 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
+    },
+    {
+      "id": "453de326c359",
+      "title": "薬屋のひとりごと 第3期 第2クール",
+      "title_zh": "药屋少女的呢喃 3期 第2部分",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-02",
+      "missing_fields": [
+        "time_begin_clock"
+      ],
+      "bgm_id": 599893,
+      "syoboi_tid": null,
+      "official_site": "https://kusuriyanohitorigoto.jp/",
+      "official_x": "https://x.com/kusuriya_PR",
+      "episode": 12,
+      "cour_type": "split_2cour_2",
+      "broadcast_slot": null
+    },
+    {
+      "id": "9ee99da73e01",
+      "title": "カグラバチ",
+      "title_zh": "神乐钵",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-03 22:30:00",
+      "missing_fields": [
+        "episode"
+      ],
+      "bgm_id": 526576,
+      "syoboi_tid": null,
+      "official_site": "https://anime.kagurabachi.jp/",
+      "official_x": "https://x.com/kb_anime_jp",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "ドアニ",
+      "broadcast_note": "第1集长10min"
     },
     {
       "id": "bc66c57f168d",
@@ -1522,25 +1578,6 @@
       "syoboi_tid": null,
       "official_site": "https://eleceed-anime.com/",
       "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "9ee99da73e01",
-      "title": "カグラバチ",
-      "title_zh": "神乐钵",
-      "category": "TVA",
-      "bucket": "2027-04",
-      "time_begin": "2027-04-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode"
-      ],
-      "bgm_id": 526576,
-      "syoboi_tid": null,
-      "official_site": "https://anime.kagurabachi.jp/",
-      "official_x": "https://x.com/kb_anime_jp",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -1798,6 +1835,25 @@
       "broadcast_slot": null
     },
     {
+      "id": "cd035f9511bf",
+      "title": "新こちら葛飾区亀有公園前派出所",
+      "title_zh": "新乌龙派出所",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "official_x"
+      ],
+      "bgm_id": 616671,
+      "syoboi_tid": null,
+      "official_site": "https://kochikame-anime.com/",
+      "official_x": null,
+      "episode": 12,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "981aee68e453",
       "title": "暴食のベルセルク 2期",
       "title_zh": "暴食狂战士 第二季",
@@ -1816,6 +1872,25 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
+    },
+    {
+      "id": "aa404bb74e57",
+      "title": "最強魔法師の隠遁計画",
+      "title_zh": "最强魔法师的隐遁计划",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 659292,
+      "syoboi_tid": null,
+      "official_site": "https://saikyo-mahoushi.com/",
+      "official_x": "https://x.com/saikyo_mahoushi",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": "アガルアニメ"
     },
     {
       "id": "531b740a0230",
@@ -1973,47 +2048,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "ceae8e5a45c7",
-      "title": "薬屋のひとりごと 3期 クール2",
-      "title_zh": null,
-      "category": "TVA",
-      "bucket": "2027-04",
-      "time_begin": "2027-04-31",
-      "missing_fields": [
-        "time_begin_date",
-        "episode",
-        "title_zh",
-        "official_site",
-        "official_x"
-      ],
-      "bgm_id": null,
-      "syoboi_tid": null,
-      "official_site": null,
-      "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "453de326c359",
-      "title": "薬屋のひとりごと 第3期 第2クール",
-      "title_zh": "药屋少女的呢喃 第三季 第2部分",
-      "category": "TVA",
-      "bucket": "2027-04",
-      "time_begin": "2027-04-31",
-      "missing_fields": [
-        "time_begin_date",
-        "official_x"
-      ],
-      "bgm_id": 599893,
-      "syoboi_tid": null,
-      "official_site": "https://kusuriyanohitorigoto.jp/",
-      "official_x": null,
-      "episode": 12,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "15ad522ce66e",
       "title": "転生したらスライムだった件 クレイマンREVENGE",
       "title_zh": "关于我转生变成史莱姆这档事 克莱曼Revenge",
@@ -2085,6 +2119,25 @@
       "syoboi_tid": null,
       "official_site": "https://www.anime-witch-mercenary-official.com/",
       "official_x": "https://x.com/anime_majyohei",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "cb93185dd684",
+      "title": "７人の眠り姫",
+      "title_zh": "爱寐七公主",
+      "category": "TVA",
+      "bucket": "2027-04",
+      "time_begin": "2027-04-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": 666849,
+      "syoboi_tid": null,
+      "official_site": "https://7-sleepingbeauties.com/",
+      "official_x": "https://x.com/seven_sleeping",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -2189,6 +2242,25 @@
       "broadcast_slot": null
     },
     {
+      "id": "cda22f6d1951",
+      "title": "治癒魔法の間違った使い方 Season2",
+      "title_zh": "治愈魔法的错误使用方法 2期",
+      "category": "TVA",
+      "bucket": "2027-07",
+      "time_begin": "2027-07-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://chiyumahou-anime.com/",
+      "official_x": "https://x.com/chiyumahou_PR",
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "a42dad207327",
       "title": "転生したらスライムだった件 4期 第3クール",
       "title_zh": "关于我转生变成史莱姆这档事 第四季 第3部分",
@@ -2242,6 +2314,48 @@
       "syoboi_tid": null,
       "official_site": "https://delicious-in-dungeon.com/",
       "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "1d83d3ec5786",
+      "title": "ワールドトリガー 1stシーズン",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-10",
+      "time_begin": "2027-10-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "589c8f89ab86",
+      "title": "呪術廻戦 3期 死滅回游 後編",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "2027-10",
+      "time_begin": "2027-10-31",
+      "missing_fields": [
+        "time_begin_date",
+        "episode",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://jujutsukaisen.jp/",
+      "official_x": "https://x.com/animejujutsu",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -3384,6 +3498,24 @@
       "disc_release": null
     },
     {
+      "id": "0e8af7da510b",
+      "title": "コードギアス 星追いのアスパルⅠ",
+      "title_zh": "Code Geass 逐星的阿斯帕尔Ⅰ",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-03-05",
+      "missing_fields": [
+        "web",
+        "disc_release"
+      ],
+      "bgm_id": 613910,
+      "syoboi_tid": null,
+      "official_site": "https://geass.jp/aspal/",
+      "official_x": "https://x.com/GEASS_Aspal",
+      "web": null,
+      "disc_release": null
+    },
+    {
       "id": "af55942d85a3",
       "title": "映画ドラえもん のび太の蒸気時間車",
       "title_zh": null,
@@ -3460,6 +3592,24 @@
       "disc_release": null
     },
     {
+      "id": "9a6eef938467",
+      "title": "コードギアス 星追いのアスパルⅡ",
+      "title_zh": "Code Geass 逐星的阿斯帕尔Ⅱ",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-04-02",
+      "missing_fields": [
+        "web",
+        "disc_release"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://geass.jp/aspal/",
+      "official_x": "https://x.com/GEASS_Aspal",
+      "web": null,
+      "disc_release": null
+    },
+    {
       "id": "6084fa72e3e1",
       "title": "名探偵コナン ふたりの名探偵",
       "title_zh": "名侦探柯南 两个名侦探",
@@ -3479,6 +3629,24 @@
       "disc_release": null
     },
     {
+      "id": "2f0ca46b4831",
+      "title": "コードギアス 星追いのアスパルⅢ",
+      "title_zh": "Code Geass 逐星的阿斯帕尔Ⅲ",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-04-30",
+      "missing_fields": [
+        "web",
+        "disc_release"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://geass.jp/aspal/",
+      "official_x": "https://x.com/GEASS_Aspal",
+      "web": null,
+      "disc_release": null
+    },
+    {
       "id": "935d97083358",
       "title": "ガールズバンドクライ THE MOVIE",
       "title_zh": "少女乐队的呐喊 THE MOVIE",
@@ -3494,6 +3662,24 @@
       "syoboi_tid": null,
       "official_site": "https://girls-band-cry.com/",
       "official_x": null,
+      "web": null,
+      "disc_release": null
+    },
+    {
+      "id": "5d18ef5fff75",
+      "title": "コードギアス 星追いのアスパルⅣ",
+      "title_zh": "Code Geass 逐星的阿斯帕尔Ⅳ",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-05-28",
+      "missing_fields": [
+        "web",
+        "disc_release"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://geass.jp/aspal/",
+      "official_x": "https://x.com/GEASS_Aspal",
       "web": null,
       "disc_release": null
     },
@@ -3637,25 +3823,23 @@
       "disc_release": null
     },
     {
-      "id": "ce770d643780",
-      "title": "ぷちきゅあ シーズン5",
+      "id": "f035c560d705",
+      "title": "窓",
       "title_zh": null,
-      "category": "TVA",
-      "bucket": "tba-2026",
-      "time_begin": "2026-12-31",
+      "category": "MOV",
+      "bucket": "movies-2027",
+      "time_begin": "2027-12-31",
       "missing_fields": [
-        "time_begin_date",
-        "title_zh",
-        "official_site",
-        "official_x"
+        "release_date",
+        "web",
+        "disc_release"
       ],
       "bgm_id": null,
-      "syoboi_tid": 8124,
-      "official_site": null,
-      "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
+      "syoboi_tid": null,
+      "official_site": "https://mado-movie.com/",
+      "official_x": "https://x.com/mado___movie",
+      "web": null,
+      "disc_release": null
     },
     {
       "id": "f5166170a553",
@@ -3735,6 +3919,27 @@
       "broadcast_slot": null
     },
     {
+      "id": "6f4c30cc300d",
+      "title": "ごきげんよう、一局いかが？",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2027",
+      "time_begin": "2027-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
       "id": "9a805d32b9fc",
       "title": "のあ先輩はともだち。",
       "title_zh": "望爱前辈是朋友",
@@ -3785,24 +3990,6 @@
       "syoboi_tid": null,
       "official_site": "https://kanachoro-anime.com/",
       "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
-      "id": "f424c5d7af80",
-      "title": "コードギアス 星追いのアスパル",
-      "title_zh": "Code Geass 逐星的阿斯帕尔",
-      "category": "TVA",
-      "bucket": "tba-2027",
-      "time_begin": "2027-12-31",
-      "missing_fields": [
-        "time_begin_date"
-      ],
-      "bgm_id": 613910,
-      "syoboi_tid": null,
-      "official_site": "https://geass.jp/aspal/",
-      "official_x": "https://x.com/GEASS_Aspal",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -4281,20 +4468,20 @@
       "broadcast_slot": null
     },
     {
-      "id": "cd035f9511bf",
-      "title": "新こちら葛飾区亀有公園前派出所",
-      "title_zh": "新乌龙派出所",
+      "id": "69a14a149f10",
+      "title": "星旅少年",
+      "title_zh": null,
       "category": "TVA",
       "bucket": "tba-2027",
       "time_begin": "2027-12-31",
       "missing_fields": [
         "time_begin_date",
-        "official_x"
+        "title_zh"
       ],
-      "bgm_id": 616671,
+      "bgm_id": null,
       "syoboi_tid": null,
-      "official_site": "https://kochikame-anime.com/",
-      "official_x": null,
+      "official_site": "https://hoshitabi-pr.com",
+      "official_x": "https://x.com/hoshitabi_pr",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
@@ -4356,25 +4543,6 @@
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
-    },
-    {
-      "id": "aa404bb74e57",
-      "title": "最強魔法師の隠遁計画",
-      "title_zh": "最强魔法师的隐遁计划",
-      "category": "TVA",
-      "bucket": "tba-2027",
-      "time_begin": "2027-12-31",
-      "missing_fields": [
-        "time_begin_date",
-        "official_x"
-      ],
-      "bgm_id": 659292,
-      "syoboi_tid": null,
-      "official_site": "https://saikyo-mahoushi.com/",
-      "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": "アガルアニメ"
     },
     {
       "id": "7e286ab5225a",
@@ -4471,25 +4639,6 @@
       "broadcast_slot": null
     },
     {
-      "id": "cb93185dd684",
-      "title": "７人の眠り姫",
-      "title_zh": "爱寐七公主",
-      "category": "TVA",
-      "bucket": "tba-2027",
-      "time_begin": "2027-12-31",
-      "missing_fields": [
-        "time_begin_date",
-        "official_x"
-      ],
-      "bgm_id": 666849,
-      "syoboi_tid": null,
-      "official_site": "https://7-sleepingbeauties.com/",
-      "official_x": null,
-      "episode": null,
-      "cour_type": null,
-      "broadcast_slot": null
-    },
-    {
       "id": "08ee2be10b19",
       "title": "Ghost of Tsushima 冥人奇譚",
       "title_zh": null,
@@ -4546,6 +4695,46 @@
       "syoboi_tid": null,
       "official_site": null,
       "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "9eac450f6e11",
+      "title": "勇者召喚に巻き込まれたけど、異世界は平和でした",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2028",
+      "time_begin": "2028-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh",
+        "official_site",
+        "official_x"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": null,
+      "official_x": null,
+      "episode": null,
+      "cour_type": null,
+      "broadcast_slot": null
+    },
+    {
+      "id": "c8bf8a08f873",
+      "title": "悪祓士のキヨシくん",
+      "title_zh": null,
+      "category": "TVA",
+      "bucket": "tba-2028",
+      "time_begin": "2028-12-31",
+      "missing_fields": [
+        "time_begin_date",
+        "title_zh"
+      ],
+      "bgm_id": null,
+      "syoboi_tid": null,
+      "official_site": "https://kiyoshikun-anime.jp",
+      "official_x": "https://x.com/kiyoshikunanime",
       "episode": null,
       "cour_type": null,
       "broadcast_slot": null
